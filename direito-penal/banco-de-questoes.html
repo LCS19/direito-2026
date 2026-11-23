@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181F" media="(prefers-color-scheme: dark)">
+<title>Banco de questões: teoria da pena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F3EF;
+  --folha:#FFFFFF;
+  --folha-2:#EAEAE4;
+  --tinta:#1C2029;
+  --tinta-2:#555B66;
+  --fio:#D3D3CA;
+  --fio-forte:#8F929A;
+  --tijolo:#962E1F;
+  --tijolo-fundo:#F3E0DA;
+  --f1:#355466; --f1-fundo:#DFE8EE;
+  --f2:#8A6510; --f2-fundo:#F1E7CF;
+  --f3:#962E1F; --f3-fundo:#F3E0DA;
+  --certo:#1E6A45; --certo-fundo:#DCEEE3;
+  --errado:#A1251A; --errado-fundo:#F6DEDA;
+  --foco:#1F58B5;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --ui:"IBM Plex Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --raio:4px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --papel:#15181F; --folha:#1D212A; --folha-2:#262B35; --tinta:#E9E7E1; --tinta-2:#A9AEB8; --fio:#363C48; --fio-forte:#6E7482;
+    --tijolo:#EE8C78; --tijolo-fundo:#3B1F1A;
+    --f1:#8DB8CF; --f1-fundo:#1D2C36; --f2:#E2BE62; --f2-fundo:#352B12; --f3:#EE8C78; --f3-fundo:#3B1F1A;
+    --certo:#74D3A2; --certo-fundo:#14301F; --errado:#F2938A; --errado-fundo:#3E1A17; --foco:#86B6FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --papel:#15181F; --folha:#1D212A; --folha-2:#262B35; --tinta:#E9E7E1; --tinta-2:#A9AEB8; --fio:#363C48; --fio-forte:#6E7482;
+  --tijolo:#EE8C78; --tijolo-fundo:#3B1F1A;
+  --f1:#8DB8CF; --f1-fundo:#1D2C36; --f2:#E2BE62; --f2-fundo:#352B12; --f3:#EE8C78; --f3-fundo:#3B1F1A;
+  --certo:#74D3A2; --certo-fundo:#14301F; --errado:#F2938A; --errado-fundo:#3E1A17; --foco:#86B6FF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:19px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:2px}
+a{color:var(--tijolo);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:8px;top:-60px;background:var(--tinta);color:var(--papel);padding:8px 14px;font-family:var(--ui);z-index:20;border-radius:var(--raio)}
+.pular:focus{top:8px}
+
+/* ---------- estrutura ---------- */
+.pagina{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.lateral{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:26px 20px 30px;border-right:1px solid var(--fio);font-family:var(--ui);font-size:15px;line-height:1.3;overscroll-behavior:contain}
+.marca{font-family:var(--serif);font-weight:800;font-size:30px;line-height:.98;letter-spacing:-.015em;margin:0 0 6px;font-variation-settings:"opsz" 72}
+.marca-sub{color:var(--tinta-2);margin:0 0 22px;font-size:14.5px}
+.lateral nav ol{list-style:none;margin:0;padding:0;counter-reset:cap}
+.lateral nav li{margin:0}
+.lateral nav a{display:grid;grid-template-columns:24px 1fr;gap:4px;padding:6px 8px;margin:0 -8px;border-radius:var(--raio);color:var(--tinta);text-decoration:none}
+.lateral nav li.cap a::before{counter-increment:cap;content:counter(cap);color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.lateral nav li.extra a{grid-template-columns:1fr}
+.lateral nav a:hover{background:var(--folha-2)}
+.lateral nav a[aria-current="true"]{background:var(--folha);box-shadow:inset 3px 0 0 var(--tijolo);font-weight:600}
+.lateral nav .grupo{margin:18px 0 6px;color:var(--tinta-2);font-size:13.5px}
+.placar{margin-top:22px;padding-top:16px;border-top:1px solid var(--fio)}
+.placar p{margin:0 0 6px;color:var(--tinta-2);font-size:14.5px}
+.placar strong{color:var(--tinta);font-variant-numeric:tabular-nums}
+.barra{height:6px;background:var(--fio);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.barra i{display:block;height:100%;width:0;background:var(--certo);transition:width .3s}
+.ferramentas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn.menu-btn{display:none}
+main{padding:0 clamp(18px,5vw,72px) 110px;min-width:0}
+section{padding-top:76px;max-width:42rem;margin-inline:auto;scroll-margin-top:12px}
+.largo{width:min(60rem,calc(100vw - 268px - 2*clamp(18px,5vw,72px)));position:relative;left:50%;transform:translateX(-50%)}
+
+/* ---------- tipografia ---------- */
+h1,h2,h3,h4{font-family:var(--serif);margin:0;font-variation-settings:"opsz" 72;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(48px,7.4vw,112px);line-height:.9;letter-spacing:-.03em}
+h2{font-weight:750;font-size:clamp(34px,4.4vw,54px);line-height:1;letter-spacing:-.02em;margin-bottom:6px}
+.cap-num{display:block;font-family:var(--ui);font-weight:600;font-size:15px;color:var(--tijolo);letter-spacing:.01em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.cap-base{font-family:var(--ui);font-size:15px;color:var(--tinta-2);margin:0 0 26px}
+h3{font-weight:700;font-size:26px;line-height:1.12;margin:44px 0 10px;letter-spacing:-.01em}
+h4{font-weight:700;font-size:20px;line-height:1.2;margin:26px 0 6px;font-variation-settings:"opsz" 24}
+p{margin:0 0 16px;text-wrap:pretty}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin-bottom:6px}
+li::marker{color:var(--tinta-2)}
+strong{font-weight:650}
+.abre{font-size:22px;line-height:1.5;color:var(--tinta-2);max-width:36em}
+.ui{font-family:var(--ui)}
+abbr{text-decoration:none}
+
+/* ---------- lei, notas ---------- */
+blockquote.lei{margin:20px 0 24px;padding:4px 0 4px 22px;border-left:3px solid var(--tinta);font-size:18px;line-height:1.55}
+blockquote.lei p{margin:0 0 8px}
+blockquote.lei p:last-of-type{margin-bottom:0}
+blockquote.lei .inc{padding-left:1.4em}
+blockquote.lei cite{display:block;font-family:var(--ui);font-style:normal;font-size:14.5px;color:var(--tinta-2);margin-top:10px}
+.nota{margin:22px 0;padding:14px 18px 2px;background:var(--folha);border:1px solid var(--fio);border-radius:var(--raio);font-size:17.5px;line-height:1.55}
+.nota-t{display:block;font-family:var(--ui);font-weight:600;font-size:15px;margin-bottom:4px}
+.nota.alerta{border-color:var(--tijolo);box-shadow:inset 4px 0 0 var(--tijolo)}
+.nota.alerta .nota-t{color:var(--tijolo)}
+.nota.doutrina .nota-t{color:var(--f1)}
+.nota.juris{box-shadow:inset 4px 0 0 var(--f2)}
+.nota.juris .nota-t{color:var(--f2)}
+
+/* ---------- tabelas ---------- */
+.tabela-wrap{overflow-x:auto;margin:22px 0 26px;border:1px solid var(--fio);border-radius:var(--raio);background:var(--folha)}
+table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:15.5px;line-height:1.4}
+caption{text-align:left;padding:12px 14px 4px;font-weight:600;font-size:15px;color:var(--tinta-2)}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--fio)}
+thead th{border-top:0;background:var(--folha-2);font-weight:600}
+tbody th{font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--tinta);background:var(--tinta);color:var(--papel);border-radius:var(--raio);font-family:var(--ui);font-weight:600;font-size:15.5px;line-height:1.2;touch-action:manipulation}
+.btn:hover:not(:disabled){background:var(--tijolo);border-color:var(--tijolo)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--tinta);border-color:var(--fio-forte)}
+.btn.sec:hover:not(:disabled){border-color:var(--tinta);background:var(--folha)}
+.btn.pq{min-height:34px;padding:5px 11px;font-size:14.5px}
+.btn-texto{background:none;border:0;padding:4px 0;color:var(--tinta-2);font-family:var(--ui);font-size:14.5px;text-decoration:underline;text-underline-offset:.2em}
+.btn-texto:hover{color:var(--tinta)}
+.btn-texto[aria-pressed="true"]{font-weight:700;color:var(--tinta);text-decoration-thickness:2px}
+button,summary,label,select{touch-action:manipulation}
+
+/* ---------- abertura e régua ---------- */
+.abertura{padding-top:clamp(40px,8vh,88px);max-width:60rem}
+.abertura h1{max-width:11ch}
+.abertura .abre{margin-top:26px}
+.regua-demo{margin:42px 0 8px}
+.regua{position:relative;height:96px;font-family:var(--ui);font-size:14px}
+.regua .eixo{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--tinta)}
+.regua .tick{position:absolute;top:36px;width:1px;height:18px;background:var(--tinta)}
+.regua .tick.menor{top:40px;height:10px;background:var(--fio-forte)}
+.regua .rot{position:absolute;top:62px;transform:translateX(-50%);color:var(--tinta-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.regua .rot.ext{color:var(--tinta);font-weight:600}
+.regua .rot.ext.ini{transform:none}
+.regua .rot.ext.fim{transform:translateX(-100%)}
+.regua .marcador{position:absolute;top:0;transform:translateX(-50%);transition:left .9s cubic-bezier(.6,.05,.2,1)}
+.regua .marcador b{display:block;padding:3px 9px;border-radius:99px;background:var(--tinta);color:var(--papel);font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .4s}
+.regua .marcador i{display:block;width:2px;height:16px;margin:0 auto;background:var(--tinta);transition:background .4s}
+.regua .marcador.fora b{outline:2px dashed var(--tijolo);outline-offset:2px}
+.regua .faixa{position:absolute;top:43px;height:4px;transition:left .9s cubic-bezier(.6,.05,.2,1),width .9s cubic-bezier(.6,.05,.2,1)}
+.regua-legenda{font-family:var(--ui);font-size:15px;color:var(--tinta-2);min-height:1.5em;margin:4px 0 0}
+.fases-chave{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--ui);font-size:14.5px;margin-top:6px;color:var(--tinta-2)}
+.fases-chave span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.c1{color:var(--f1)} .c2{color:var(--f2)} .c3{color:var(--f3)}
+
+/* ---------- teste de intuição ---------- */
+.intuicao{margin-top:46px;padding:22px 24px 18px;background:var(--folha);border:1px solid var(--fio);border-radius:var(--raio)}
+.intuicao h2{font-size:30px;margin-bottom:4px}
+.intuicao .conta{font-family:var(--ui);font-size:14.5px;color:var(--tinta-2);margin:0 0 12px}
+.intuicao .caso{font-size:21px;line-height:1.45;margin:0 0 16px}
+.opcoes-int{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.retorno{font-size:17.5px;line-height:1.55;border-left:3px solid var(--fio-forte);padding:2px 0 2px 14px;margin:8px 0 14px}
+.retorno.ok{border-color:var(--certo)} .retorno.no{border-color:var(--errado)}
+.retorno .veredito{font-family:var(--ui);font-weight:600;display:block;margin-bottom:2px}
+.retorno.ok .veredito{color:var(--certo)} .retorno.no .veredito{color:var(--errado)}
+.int-final{font-size:19px}
+
+/* ---------- pare e responda ---------- */
+.pare{margin:30px 0;padding:16px 20px;border:1px dashed var(--fio-forte);border-radius:var(--raio)}
+.pare .pare-t{font-family:var(--ui);font-weight:600;font-size:15px;color:var(--tinta-2);display:block;margin-bottom:6px}
+.pare p{margin-bottom:10px}
+.pare details summary{font-family:var(--ui);font-weight:600;font-size:15.5px;cursor:pointer;color:var(--tijolo);width:max-content}
+.pare details[open] summary{margin-bottom:8px}
+
+/* ---------- fases da dosimetria ---------- */
+.fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0;border:1px solid var(--fio);border-radius:var(--raio);background:var(--folha);overflow:hidden}
+.fase{padding:18px 18px 8px;border-top:5px solid}
+.fase + .fase{border-left:1px solid var(--fio)}
+.fase.f1{border-top-color:var(--f1)} .fase.f2{border-top-color:var(--f2)} .fase.f3{border-top-color:var(--f3)}
+.fase h4{margin:0 0 2px;font-size:21px}
+.fase .fase-n{font-family:var(--ui);font-weight:600;font-size:14.5px}
+.fase.f1 .fase-n{color:var(--f1)} .fase.f2 .fase-n{color:var(--f2)} .fase.f3 .fase-n{color:var(--f3)}
+.fase p,.fase li{font-size:16.5px;line-height:1.5}
+.fase ul{padding-left:18px}
+
+/* ---------- simulador ---------- */
+.sim{margin:28px 0;background:var(--folha);border:1px solid var(--fio);border-radius:var(--raio);font-family:var(--ui);font-size:15.5px;line-height:1.4}
+.sim-topo{padding:20px 22px 8px;border-bottom:1px solid var(--fio)}
+.sim-topo h3{margin:0 0 4px;font-size:26px}
+.sim-topo p{font-family:var(--serif);font-size:17px;color:var(--tinta-2);margin:0 0 10px}
+.sim-corpo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.sim-entradas{padding:16px 22px 22px;border-right:1px solid var(--fio)}
+.sim-saida{padding:16px 22px 22px;background:var(--papel)}
+.sim fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+.sim legend{font-weight:700;font-size:16px;padding:0;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sim legend .pino{width:10px;height:10px;border-radius:2px;display:inline-block}
+.linha{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--tinta-2)}
+.campo input,.campo select{min-height:38px;padding:6px 9px;border:1px solid var(--fio-forte);border-radius:var(--raio);background:var(--folha);color:var(--tinta);font-size:15.5px;font-variant-numeric:tabular-nums}
+.campo input[type=number]{width:5.2em}
+.campo select{max-width:100%}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:6px 0 8px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.3;padding:4px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--tinta)}
+.contador{display:flex;align-items:center;gap:8px;font-size:15px}
+.contador button{width:34px;height:34px;border:1px solid var(--fio-forte);background:var(--folha);border-radius:var(--raio);font-weight:700;font-size:18px;line-height:1}
+.contador output{min-width:1.6em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.causas{list-style:none;padding:0;margin:6px 0 8px}
+.causas li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--fio);font-variant-numeric:tabular-nums}
+.causas li span{flex:1}
+.ajuda{font-size:14px;color:var(--tinta-2);margin:4px 0 0}
+.passos{list-style:none;padding:0;margin:0 0 14px;counter-reset:p}
+.passos li{position:relative;padding:10px 0 10px 0;border-top:1px solid var(--fio);margin:0}
+.passos li:first-child{border-top:0}
+.passos .p-t{font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.passos .p-t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.passos .p-d{color:var(--tinta-2);font-size:14.5px;margin-top:3px}
+.passos li.f1 .p-t span{color:var(--f1)} .passos li.f2 .p-t span{color:var(--f2)} .passos li.f3 .p-t span{color:var(--f3)}
+.resultado{padding:14px 16px;border:2px solid var(--tinta);border-radius:var(--raio);background:var(--folha);margin-bottom:12px}
+.resultado .r-pena{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1.1;font-variation-settings:"opsz" 72;font-variant-numeric:tabular-nums}
+.resultado dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0;font-size:15px}
+.resultado dt{font-weight:600}
+.resultado dd{margin:0;color:var(--tinta-2)}
+.resultado dd strong{color:var(--tinta)}
+.aviso-sim{font-size:13.5px;color:var(--tinta-2);margin:0}
+
+/* ---------- jurisprudência ---------- */
+.julgados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.julgado{background:var(--folha);border:1px solid var(--fio);border-radius:var(--raio);padding:16px 18px 12px;display:flex;flex-direction:column}
+.julgado h4{margin:0 0 6px;font-size:19px}
+.julgado .teor{font-size:17px;line-height:1.5;margin-bottom:8px}
+.julgado .jn{font-size:15.5px;color:var(--tinta-2);line-height:1.45;margin-bottom:8px}
+.julgado .ref{font-family:var(--ui);font-size:13.5px;color:var(--tinta-2);margin-top:auto;padding-top:8px;border-top:1px solid var(--fio)}
+.etq{display:inline-block;font-family:var(--ui);font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:2px;border:1px solid currentColor}
+.etq.vin{color:var(--tijolo)} .etq.sum{color:var(--f1)} .etq.tese{color:var(--f2)} .etq.sup{color:var(--tinta-2)}
+.filtro-juris{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.filtro-juris button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+
+/* ---------- flashcards ---------- */
+.fc{margin:22px 0;font-family:var(--ui)}
+.fc-topo{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--tinta-2);margin-bottom:10px}
+.fc-topo .barra{flex:1;margin:0}
+.carta{display:block;width:100%;min-height:230px;padding:28px 30px;border:1px solid var(--fio-forte);border-radius:var(--raio);background:var(--folha);text-align:left;font-family:var(--serif);font-size:23px;line-height:1.42;position:relative}
+.carta .lado{position:absolute;top:12px;right:16px;font-family:var(--ui);font-size:13.5px;color:var(--tinta-2)}
+.carta.verso{background:var(--folha-2);font-size:20px}
+.carta .dica{display:block;margin-top:16px;font-family:var(--ui);font-size:14px;color:var(--tinta-2)}
+.fc-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.fc-acoes .esp{flex:1}
+
+/* ---------- questões ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:18px 0 8px;font-family:var(--ui)}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--tinta-2)}
+.filtros select{min-height:38px;padding:6px 9px;border:1px solid var(--fio-forte);border-radius:var(--raio);background:var(--folha);color:var(--tinta);font-size:15px;max-width:15rem}
+.resumo-q{font-family:var(--ui);font-size:14.5px;color:var(--tinta-2);margin:6px 0 16px}
+.questao{background:var(--folha);border:1px solid var(--fio);border-radius:var(--raio);padding:18px 20px 14px;margin-bottom:14px}
+.q-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--ui);font-size:13.5px;color:var(--tinta-2);margin-bottom:8px}
+.q-meta .q-num{color:var(--tinta);font-weight:700}
+.q-enun{font-size:18.5px;line-height:1.55;margin:0 0 12px}
+.q-ops{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.q-op{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;text-align:left;width:100%;padding:9px 12px;border:1px solid var(--fio-forte);border-radius:var(--raio);background:var(--folha);font-family:var(--serif);font-size:17px;line-height:1.45}
+.q-op .l{font-family:var(--ui);font-weight:700;font-size:15px;line-height:1.6}
+.q-op:hover:not([disabled]){border-color:var(--tinta);background:var(--folha-2)}
+.q-op[disabled]{cursor:default}
+.q-op.certa{border-color:var(--certo);background:var(--certo-fundo)}
+.q-op.errada{border-color:var(--errado);background:var(--errado-fundo)}
+.q-op .marca-r{display:block;font-family:var(--ui);font-size:13.5px;font-weight:700;margin-top:2px}
+.q-op.certa .marca-r{color:var(--certo)} .q-op.errada .marca-r{color:var(--errado)}
+.q-ce .q-op .marca-r{display:inline;margin:0 0 0 8px}
+.q-ce{display:flex;gap:8px;margin-bottom:10px}
+.q-ce .q-op{width:auto;grid-template-columns:1fr;font-family:var(--ui);font-weight:600;padding:8px 22px}
+.q-com{font-size:17px;line-height:1.55;border-top:1px solid var(--fio);padding-top:10px;margin-top:4px}
+.q-com .veredito{font-family:var(--ui);font-weight:700;display:block;margin-bottom:4px}
+.q-com.ok .veredito{color:var(--certo)} .q-com.no .veredito{color:var(--errado)}
+.q-com .refs{font-family:var(--ui);font-size:13.5px;color:var(--tinta-2);margin-top:6px}
+.q-com p{margin-bottom:8px}
+.vazio{font-family:var(--ui);color:var(--tinta-2)}
+
+/* ---------- fontes ---------- */
+.fontes{font-family:var(--ui);font-size:15.5px;line-height:1.45;padding-left:20px}
+.fontes li{margin-bottom:8px}
+.fontes a{word-break:break-word}
+
+.rodape{max-width:42rem;margin:80px auto 0;padding-top:18px;border-top:1px solid var(--fio);font-family:var(--ui);font-size:14px;color:var(--tinta-2)}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1100px){
+  .largo{width:auto;left:auto;transform:none}
+}
+@media (max-width: 920px){
+  .pagina{grid-template-columns:1fr}
+  .lateral{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:15;background:var(--papel);height:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility 0s .25s;box-shadow:0 0 0 100vmax rgba(0,0,0,0)}
+  .lateral.aberta{transform:none;visibility:visible;transition:transform .25s;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .btn.menu-btn{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:14;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  section{padding-top:58px}
+  .sim-corpo{grid-template-columns:1fr}
+  .sim-entradas{border-right:0;border-bottom:1px solid var(--fio)}
+}
+@media (max-width: 640px){
+  body{font-size:18px}
+  .campo input,.campo select,.filtros select{font-size:16px}
+  main{padding:0 16px 96px}
+  .fases{grid-template-columns:1fr}
+  .fase + .fase{border-left:0;border-top-width:5px}
+  .julgados{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  .carta{font-size:20px;padding:24px 20px;min-height:210px}
+  .intuicao{padding:18px 16px 14px}
+  .sim-topo,.sim-entradas,.sim-saida{padding-left:16px;padding-right:16px}
+  .regua .rot:not(.ext){display:none}
+  h3{font-size:23px}
+}
+
+/* ---------- impressão / PDF ---------- */
+@media print{
+  :root{--papel:#fff;--folha:#fff;--folha-2:#f1f1ee}
+  body{font-size:11.5pt;line-height:1.45;background:#fff;color:#000}
+  .lateral,.menu-btn,.intuicao,#flashcards,#questoes,.sim,.pare,.pular,.filtro-juris,.regua-demo{display:none!important}
+  .pagina{display:block}
+  main{padding:0}
+  section{padding-top:18pt;max-width:none;break-before:auto}
+  section h2{break-after:avoid}
+  h3,h4{break-after:avoid}
+  .largo{width:auto;left:auto;transform:none}
+  .nota,.julgado,blockquote,.tabela-wrap,.fases{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .fontes a::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  .abertura{padding-top:0}
+  .julgados{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<button class="btn menu-btn" id="menu-btn" type="button" aria-controls="lateral" aria-expanded="false">Sumário</button>
+<div class="pagina">
+<aside class="lateral" id="lateral" aria-label="Sumário e progresso">
+  <p class="marca">Banco de questões</p>
+  <p class="marca-sub">Teoria da pena. Certo ou errado e múltipla escolha, nível concurso.</p>
+  <nav aria-label="Capítulos">
+    <ol id="sumario"></ol>
+  </nav>
+  <div class="placar" aria-live="polite">
+    <p>Questões: <strong id="pl-resp">0</strong> de <strong id="pl-total">0</strong> respondidas</p>
+    <div class="barra" aria-hidden="true"><i id="pl-barra"></i></div>
+    <p>Acertos: <strong id="pl-acertos">0</strong> <span id="pl-pct"></span></p>
+    <p id="pl-cartas-linha">Flashcards que você já sabe: <strong id="pl-cartas">0</strong> de <strong id="pl-cartas-total">0</strong></p>
+    <div class="ferramentas">
+      <button class="btn sec pq" id="tema-btn" type="button">Tema escuro</button>
+      <button class="btn sec pq" id="pdf-btn" type="button">Salvar em PDF</button>
+    </div>
+  </div>
+</aside>
+
+<main id="conteudo" tabindex="-1">
+<section id="inicio" class="abertura" data-titulo="Como usar" data-tipo="extra" data-grupo="Banco">
+  <h1>Banco de questões</h1>
+  <p class="abre">Questões inéditas de teoria da pena, em nível de concurso: certo ou errado no estilo CEBRASPE e múltipla escolha de A a E. Elas complementam as do material de estudo, com mais casos práticos, exceções e as alterações legislativas de 2024 a 2026.</p>
+  <p>Cada questão traz gabarito comentado e a base legal. Filtre por tema, formato, dificuldade ou pelas que você errou, e use a tabela de desempenho para ver onde revisar. As respostas ficam salvas só neste navegador.</p>
+  <div class="nota alerta"><span class="nota-t">Legislação de referência</span><p>As questões seguem o texto vigente em 23/11/2026, conferido no Planalto, e as súmulas e teses conferidas nos sites do STF e do STJ. Isso inclui as novas frações de progressão do art. 112 da LEP (Leis 15.358/2026 e 15.402/2026), as novas penas de furto e roubo (Lei 15.397/2026) e a revisão das Súmulas 545 e 630 do STJ (Tema 1.194). Questões de provas anteriores podem ter gabaritos diferentes por causa dessas mudanças.</p></div>
+</section>
+
+<section id="desempenho-sec" data-titulo="Desempenho por tema" data-tipo="extra" data-grupo="Banco">
+  <h2>Desempenho por tema</h2>
+  <p>Atualiza a cada resposta. Clique no nome do tema para filtrar as questões.</p>
+  <div class="tabela-wrap largo"><table id="desempenho">
+    <thead><tr><th scope="col">Tema</th><th scope="col" class="num">Questões</th><th scope="col" class="num">Respondidas</th><th scope="col" class="num">Acertos</th><th scope="col">Aproveitamento</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section id="questoes" data-titulo="Questões" data-tipo="extra" data-grupo="Banco">
+  <h2>Questões</h2>
+  <div class="filtros">
+    <label>Tema<select id="f-tema"></select></label>
+    <label>Formato<select id="f-formato"><option value="">Todos</option><option value="ce">Certo ou errado</option><option value="me">Múltipla escolha</option></select></label>
+    <label>Dificuldade<select id="f-nivel"><option value="">Todas</option><option value="1">Fácil</option><option value="2">Média</option><option value="3">Difícil</option></select></label>
+    <label>Situação<select id="f-status"><option value="">Todas</option><option value="pend">Não respondidas</option><option value="erro">Que errei</option><option value="acerto">Que acertei</option></select></label>
+    <button type="button" class="btn sec" id="q-embaralhar">Embaralhar</button>
+    <button type="button" class="btn sec" id="q-reset">Apagar respostas</button>
+  </div>
+  <p class="resumo-q" id="q-resumo" role="status"></p>
+  <div id="lista-q"></div>
+</section>
+
+<footer class="rodape">
+  <p>Material de estudo elaborado a partir do texto oficial da legislação (planalto.gov.br) e das súmulas e precedentes conferidos nos sites do STF e do STJ, em 23 de novembro de 2026. Confira sempre a redação vigente antes de provas e peças. Seu progresso fica salvo só neste navegador.</p>
+</footer>
+</main>
+</div>
+
+<script id="dados">
+
+const QUESTOES = [];
+/* Tema: Finalidades e princípios */
+
+QUESTOES.push({id:101, tema:'Finalidades e princípios', tipo:'ce', n:2, c:0,
+e:`De acordo com a Constituição Federal, nenhuma pena passará da pessoa do condenado, mas a obrigação de reparar o dano e a decretação do perdimento de bens podem ser estendidas aos sucessores e contra eles executadas, independentemente do valor do patrimônio transferido.`,
+com:`O erro está na supressão da ressalva final. O art. 5º, XLV, da CF admite a extensão da obrigação de reparar o dano e do perdimento de bens aos sucessores, nos termos da lei, mas somente até o limite do valor do patrimônio transferido. A pena em si (princípio da pessoalidade ou intranscendência) nunca passa da pessoa do condenado.`,
+r:['CF, art. 5º, XLV']});
+
+QUESTOES.push({id:102, tema:'Finalidades e princípios', tipo:'ce', n:1, c:0,
+e:`Por força do art. 5º, XL, da CF e do art. 2º, parágrafo único, do CP, a lei posterior que de qualquer modo favorecer o agente aplica-se aos fatos anteriores, salvo se já decididos por sentença condenatória transitada em julgado.`,
+com:`A ressalva foi inventada. O art. 2º, parágrafo único, do CP determina que a lei posterior mais favorável se aplica aos fatos anteriores "ainda que decididos por sentença condenatória transitada em julgado". A coisa julgada não impede a retroatividade benéfica, que decorre diretamente do art. 5º, XL, da CF.`,
+r:['CF, art. 5º, XL','CP, art. 2º, parágrafo único']});
+
+QUESTOES.push({id:103, tema:'Finalidades e princípios', tipo:'me', n:1, c:3,
+e:`A Constituição Federal determina que a lei regulará a individualização da pena e adotará, entre outras, determinadas espécies de pena, vedando outras. Assinale a alternativa que NÃO corresponde a pena admitida pelo art. 5º, XLVI e XLVII, da CF.`,
+a:[`Perda de bens.`,`Prestação social alternativa.`,`Suspensão ou interdição de direitos.`,`Banimento.`,`Multa.`],
+com:`D) O banimento é pena expressamente vedada pelo art. 5º, XLVII, d, da CF. A, B, C e E) Reproduzem penas arroladas no art. 5º, XLVI: perda de bens (alínea b), prestação social alternativa (alínea d), suspensão ou interdição de direitos (alínea e) e multa (alínea c).`,
+r:['CF, art. 5º, XLVI','CF, art. 5º, XLVII, d']});
+
+QUESTOES.push({id:104, tema:'Finalidades e princípios', tipo:'ce', n:1, c:1,
+e:`A Constituição Federal admite a pena de morte em caso de guerra declarada, nos termos do art. 84, XIX, mas não prevê exceção à proibição das penas de caráter perpétuo, de trabalhos forçados, de banimento e cruéis.`,
+com:`O art. 5º, XLVII, da CF traz uma única ressalva, na alínea a: a pena de morte em caso de guerra declarada. As demais vedações (caráter perpétuo, trabalhos forçados, banimento e penas cruéis) não têm exceção no texto constitucional. Ponto de atenção: a pegadinha comum é estender a ressalva da guerra declarada a outras penas.`,
+r:['CF, art. 5º, XLVII']});
+
+QUESTOES.push({id:105, tema:'Finalidades e princípios', tipo:'ce', n:1, c:0,
+e:`Segundo a Constituição Federal, a pena será cumprida em estabelecimentos distintos, de acordo com a natureza do delito, a idade e a reincidência do apenado.`,
+com:`O art. 5º, XLVIII, da CF fixa como critérios a natureza do delito, a idade e o sexo do apenado. A reincidência não consta do dispositivo. Em harmonia com a regra constitucional, o art. 37 do CP prevê que as mulheres cumprem pena em estabelecimento próprio.`,
+r:['CF, art. 5º, XLVIII','CP, art. 37']});
+
+QUESTOES.push({id:106, tema:'Finalidades e princípios', tipo:'me', n:2, c:2,
+e:`Pedro foi condenado definitivamente por um crime e cumpria a pena quando entrou em vigor lei que deixou de considerar o fato como crime. Considerando o Código Penal, assinale a alternativa correta.`,
+a:[`A execução prossegue, porque a coisa julgada impede a aplicação da lei posterior.`,
+`Cessam a execução e os efeitos penais da sentença, mas a condenação continua a gerar reincidência se Pedro cometer novo crime.`,
+`Cessam a execução e os efeitos penais da sentença condenatória, extinguindo-se a punibilidade pela retroatividade da lei que não mais considera o fato criminoso.`,
+`A pena é reduzida ao mínimo legal cominado ao tempo do fato, mantida a condenação para todos os efeitos.`,
+`Cessa somente a execução da pena privativa de liberdade, permanecendo exigível a multa por ser dívida de valor.`],
+com:`C) Trata-se de abolitio criminis: pelo art. 2º, caput, do CP, ninguém pode ser punido por fato que lei posterior deixa de considerar crime, cessando a execução e os efeitos penais da sentença; o art. 107, III, prevê a extinção da punibilidade. A) A retroatividade benéfica alcança fatos já julgados (art. 2º, parágrafo único). B) A reincidência é efeito penal e também desaparece. D) Não há mera redução de pena, pois o fato deixou de ser crime. E) A multa também é pena e sua execução cessa; o art. 51 apenas disciplina a forma de cobrança.`,
+r:['CP, art. 2º','CP, art. 2º, parágrafo único','CP, art. 107, III','CP, art. 51']});
+
+QUESTOES.push({id:107, tema:'Finalidades e princípios', tipo:'ce', n:2, c:1,
+e:`Segundo a doutrina, a prevenção especial positiva tem por objetivo a ressocialização do condenado, finalidade que se reflete no art. 1º da LEP, segundo o qual a execução penal deve proporcionar condições para a harmônica integração social do condenado e do internado.`,
+com:`A prevenção especial dirige-se ao próprio condenado: na vertente negativa, busca neutralizá-lo; na positiva, ressocializá-lo. O art. 1º da LEP, ao lado do objetivo de efetivar as disposições da sentença, menciona a harmônica integração social do condenado e do internado, o que expressa a finalidade ressocializadora. Ponto de atenção: não confundir com a prevenção geral, que se dirige à coletividade.`,
+r:['LEP, art. 1º','Doutrina']});
+
+QUESTOES.push({id:108, tema:'Finalidades e princípios', tipo:'me', n:3, c:1,
+e:`Fato praticado na vigência da Lei 6.368/1976 foi julgado após a entrada em vigor da Lei 11.343/2006. A defesa pediu a aplicação da pena prevista na lei antiga combinada com a causa de diminuição do art. 33, § 4º, da lei nova. À luz do art. 2º, parágrafo único, do CP e da Súmula 501 do STJ, assinale a alternativa correta.`,
+a:[`O pedido deve ser acolhido, pois a combinação de dispositivos de leis sucessivas é admitida sempre que beneficiar o réu.`,
+`A Lei 11.343/2006 pode retroagir, desde que o resultado da incidência de suas disposições, na íntegra, seja mais favorável ao réu do que o da Lei 6.368/1976, vedada a combinação de leis.`,
+`A Lei 11.343/2006 não pode retroagir em nenhuma hipótese, porque contém dispositivos mais gravosos que a lei anterior.`,
+`Aplica-se necessariamente a lei vigente na data da sentença, seja ela mais ou menos favorável ao réu.`,
+`Cabe ao réu escolher, entre as duas leis, os dispositivos que lhe sejam mais favoráveis em cada fase da dosimetria.`],
+com:`B) É o teor da Súmula 501 do STJ: a retroatividade da Lei 11.343/2006 é cabível se, aplicada na íntegra, for mais favorável, vedada a combinação de leis. A e E) Ambas admitem a combinação de leis, expressamente vedada pela súmula. C) A lei nova pode retroagir se, no conjunto, beneficiar o réu (art. 2º, parágrafo único, do CP). D) O critério não é a data da sentença, e sim a lei mais favorável.`,
+r:['CP, art. 2º, parágrafo único','STJ, Súmula 501']});
+
+QUESTOES.push({id:109, tema:'Finalidades e princípios', tipo:'ce', n:2, c:0,
+e:`Segundo a doutrina, a prevenção geral negativa consiste em reafirmar a vigência da norma violada e reforçar a confiança da coletividade no ordenamento jurídico.`,
+com:`A assertiva descreve a prevenção geral positiva (integradora). A prevenção geral negativa é a intimidação: a ameaça e a aplicação da pena buscam dissuadir a coletividade de cometer crimes. Pegadinha de troca entre as vertentes positiva e negativa da prevenção geral.`,
+r:['Doutrina']});
+
+QUESTOES.push({id:110, tema:'Finalidades e princípios', tipo:'me', n:2, c:4,
+e:`Nos termos do art. 59 do CP, o juiz, atendendo às circunstâncias judiciais, estabelecerá, conforme seja necessário e suficiente para reprovação e prevenção do crime, todos os itens abaixo, EXCETO:`,
+a:[`as penas aplicáveis dentre as cominadas.`,
+`a quantidade de pena aplicável, dentro dos limites previstos.`,
+`o regime inicial de cumprimento da pena privativa de liberdade.`,
+`a substituição da pena privativa de liberdade aplicada por outra espécie de pena, se cabível.`,
+`a fração de cumprimento de pena exigida para a progressão de regime.`],
+com:`E) A fração para a progressão não é fixada pelo juiz com base no art. 59: ela decorre do art. 112 da LEP e é aplicada na execução. A, B, C e D) Reproduzem os incisos I a IV do art. 59 do CP. Ponto de atenção: o art. 59 é a base da individualização judicial e serve não só à pena-base, mas também à escolha do regime e da substituição.`,
+r:['CP, art. 59','LEP, art. 112']});
+
+QUESTOES.push({id:111, tema:'Finalidades e princípios', tipo:'ce', n:3, c:1,
+e:`Segundo a redação vigente do art. 112 da LEP, a fração de 70% exigida do condenado primário por crime hediondo sem resultado morte (inciso V) não se aplica ao condenado cujo fato foi praticado antes da lei que a instituiu, por ser mais gravosa que a regra vigente ao tempo do fato.`,
+com:`A fração do inciso V, na redação da Lei 15.358/2026, é mais severa que a anterior. A lei penal mais gravosa não retroage (CF, art. 5º, XL); se fosse mais benéfica, retroagiria (CP, art. 2º, parágrafo único). Ponto de atenção: o marco é a data do fato, e não a data do pedido de progressão.`,
+r:['CF, art. 5º, XL','CP, art. 2º, parágrafo único','LEP, art. 112, V']});
+
+QUESTOES.push({id:112, tema:'Finalidades e princípios', tipo:'me', n:3, c:3,
+e:`Segundo a doutrina, a individualização da pena (CF, art. 5º, XLVI) se desenvolve em três momentos: legislativo, judicial e executório. Assinale a alternativa correta.`,
+a:[`A individualização legislativa ocorre quando o juiz fixa a pena-base entre os limites mínimo e máximo cominados.`,
+`A individualização executória se esgota na sentença, com a fixação do regime inicial de cumprimento.`,
+`A individualização judicial corresponde à cominação abstrata, pelo legislador, das penas mínima e máxima de cada tipo.`,
+`A individualização executória manifesta-se, por exemplo, na progressão de regime, e o STF apoiou-se no princípio da individualização para declarar inconstitucional o regime integralmente fechado nos crimes hediondos.`,
+`A individualização judicial é dispensada nos crimes hediondos, cujo regime inicial fechado é fixado diretamente pela lei.`],
+com:`D) A progressão de regime é expressão da individualização na fase de execução, e no HC 82.959 o STF reconheceu que o regime integralmente fechado conflitava com o art. 5º, XLVI, da CF. A) Fixar a pena-base é individualização judicial. B) A execução também individualiza (progressão, regressão, remição). C) A cominação abstrata é a individualização legislativa. E) A fixação ex lege do regime inicial fechado foi declarada inconstitucional (HC 111.840 e Tema 972), cabendo ao juiz observar o art. 33 do CP.`,
+r:['CF, art. 5º, XLVI','STF, HC 82.959','STF, HC 111.840','STF, Tema 972','CP, art. 33','Doutrina']});
+
+/* Tema: Espécies e regimes */
+
+QUESTOES.push({id:113, tema:'Espécies e regimes', tipo:'ce', n:1, c:1,
+e:`Segundo o art. 33 do CP, a pena de detenção deve ser cumprida em regime semiaberto ou aberto, salvo necessidade de transferência a regime fechado.`,
+com:`É a literalidade da segunda parte do art. 33, caput, do CP. Por isso não se fixa regime inicial fechado para pena de detenção; o fechado só é alcançado por transferência (regressão). Ponto de atenção: a reclusão admite os três regimes desde o início.`,
+r:['CP, art. 33']});
+
+QUESTOES.push({id:114, tema:'Espécies e regimes', tipo:'me', n:1, c:0,
+e:`Nos termos do art. 33, § 1º, do CP, considera-se regime semiaberto a execução da pena em:`,
+a:[`colônia agrícola, industrial ou estabelecimento similar.`,
+`estabelecimento de segurança máxima ou média.`,
+`casa de albergado ou estabelecimento adequado.`,
+`hospital de custódia e tratamento psiquiátrico.`,
+`residência particular, com monitoração eletrônica.`],
+com:`A) É a definição do art. 33, § 1º, b, do CP. B) Corresponde ao regime fechado (alínea a). C) Corresponde ao regime aberto (alínea c). D) O hospital de custódia recebe, entre outros, o condenado a quem sobrevém doença mental (art. 41 do CP). E) O recolhimento em residência particular é excepcional e restrito ao regime aberto, nas hipóteses do art. 117 da LEP.`,
+r:['CP, art. 33, § 1º','CP, art. 41','LEP, art. 117']});
+
+QUESTOES.push({id:115, tema:'Espécies e regimes', tipo:'ce', n:2, c:0,
+e:`O trabalho externo é inadmissível no regime fechado, sendo permitido apenas a partir do regime semiaberto, no qual também se admite a frequência a cursos supletivos profissionalizantes, de instrução de segundo grau ou superior.`,
+com:`O art. 34, § 3º, do CP admite o trabalho externo no regime fechado, em serviços ou obras públicas. A segunda parte está correta, pois reproduz o art. 35, § 2º, do CP, relativo ao semiaberto. Pegadinha de generalização indevida: o trabalho externo existe nos dois regimes, com amplitude diferente.`,
+r:['CP, art. 34, § 3º','CP, art. 35, § 2º']});
+
+QUESTOES.push({id:116, tema:'Espécies e regimes', tipo:'ce', n:2, c:1,
+e:`O condenado em regime aberto que, podendo, deixa de pagar a multa cumulativamente aplicada será transferido desse regime, hipótese prevista tanto no Código Penal quanto na Lei de Execução Penal.`,
+com:`O art. 36, § 2º, do CP prevê a transferência do regime aberto se o condenado praticar fato definido como crime doloso, frustrar os fins da execução ou, podendo, não pagar a multa cumulativamente aplicada. O art. 118, § 1º, da LEP repete a hipótese. Ponto de atenção: o inadimplemento só gera a transferência quando o condenado tem condições de pagar.`,
+r:['CP, art. 36, § 2º','LEP, art. 118, § 1º']});
+
+QUESTOES.push({id:117, tema:'Espécies e regimes', tipo:'me', n:2, c:2,
+e:`Considerando o art. 33 do CP e a Súmula 269 do STJ, assinale a alternativa que indica corretamente o regime inicial admissível.`,
+a:[`Réu reincidente, condenado a 3 anos de reclusão, com circunstâncias judiciais favoráveis: regime aberto.`,
+`Réu primário, condenado a 9 anos de reclusão, com circunstâncias judiciais favoráveis: regime semiaberto.`,
+`Réu reincidente, condenado a 4 anos de reclusão, com circunstâncias judiciais favoráveis: regime semiaberto.`,
+`Réu primário, condenado a 5 anos de detenção, com circunstâncias judiciais desfavoráveis: regime fechado.`,
+`Réu reincidente, condenado a 7 anos de reclusão, com circunstâncias judiciais favoráveis: regime semiaberto.`],
+com:`C) A Súmula 269 do STJ admite o semiaberto ao reincidente condenado a pena igual ou inferior a 4 anos, se favoráveis as circunstâncias judiciais. A) O regime aberto do art. 33, § 2º, c, exige condenado não reincidente. B) Pena superior a 8 anos impõe o regime fechado (art. 33, § 2º, a). D) A detenção não admite regime inicial fechado (art. 33, caput). E) A Súmula 269 limita-se a penas de até 4 anos; acima disso, o semiaberto do art. 33, § 2º, b, é reservado ao não reincidente.`,
+r:['CP, art. 33','CP, art. 33, § 2º','STJ, Súmula 269']});
+
+QUESTOES.push({id:118, tema:'Espécies e regimes', tipo:'ce', n:2, c:0,
+e:`O condenado não reincidente a pena superior a 4 anos que não exceda 8 deverá, necessariamente, iniciar o cumprimento em regime semiaberto, não podendo o juiz fixar regime diverso.`,
+com:`O erro está em "deverá, necessariamente". O art. 33, § 2º, b, do CP diz que esse condenado "poderá" iniciar no semiaberto, e o § 3º manda observar os critérios do art. 59. Assim, com fundamentação concreta, o juiz pode fixar regime mais grave. Pegadinha de troca de "poderá" por "deverá".`,
+r:['CP, art. 33, § 2º, b','CP, art. 33, § 3º']});
+
+QUESTOES.push({id:119, tema:'Espécies e regimes', tipo:'ce', n:1, c:0,
+e:`Nos termos do art. 42 do CP, computa-se na pena privativa de liberdade o tempo de prisão provisória cumprido no Brasil, mas não o cumprido no estrangeiro.`,
+com:`O art. 42 do CP determina o cômputo, na pena privativa de liberdade e na medida de segurança, do tempo de prisão provisória "no Brasil ou no estrangeiro", além da prisão administrativa e da internação em hospital de custódia. O art. 387, § 2º, do CPP também menciona a prisão no estrangeiro para fins de regime inicial.`,
+r:['CP, art. 42','CPP, art. 387, § 2º']});
+
+QUESTOES.push({id:120, tema:'Espécies e regimes', tipo:'me', n:3, c:1,
+e:`Ana, primária e com circunstâncias judiciais favoráveis, foi condenada a 8 anos e 6 meses de reclusão. Ela permaneceu presa preventivamente por 9 meses durante o processo. Considerando o art. 33, § 2º, do CP e o art. 387, § 2º, do CPP, o regime inicial mais brando admissível é o:`,
+a:[`fechado, porque a detração só pode ser considerada pelo juízo da execução, depois do trânsito em julgado.`,
+`semiaberto, porque, computado o tempo de prisão provisória, restam 7 anos e 9 meses, e Ana não é reincidente.`,
+`fechado, porque a pena aplicada supera 8 anos, o que torna esse regime obrigatório independentemente da prisão provisória.`,
+`aberto, porque o tempo de prisão provisória é abatido da pena e o restante autoriza esse regime.`,
+`semiaberto, porque o tempo de prisão provisória superou 1/6 da pena, como se exige na progressão de regime.`],
+com:`B) Pelo art. 387, § 2º, do CPP, o tempo de prisão provisória é computado para a determinação do regime inicial: 8 anos e 6 meses menos 9 meses resultam em 7 anos e 9 meses, faixa em que o não reincidente pode iniciar no semiaberto (art. 33, § 2º, b, do CP). A) O próprio juiz da sentença deve fazer esse cômputo. C) Ignora a detração para fins de regime. D) O saldo supera 4 anos, o que afasta o aberto (art. 33, § 2º, c). E) Confunde detração com progressão; além disso, 9 meses não chegam a 1/6 da pena (17 meses).`,
+r:['CPP, art. 387, § 2º','CP, art. 33, § 2º','CP, art. 42']});
+
+QUESTOES.push({id:121, tema:'Espécies e regimes', tipo:'ce', n:2, c:1,
+e:`As Súmulas 718 e 719 do STF não impedem a fixação de regime mais severo do que o permitido pela pena aplicada, desde que haja motivação idônea, o que exclui a mera opinião do julgador sobre a gravidade em abstrato do crime.`,
+com:`A Súmula 719 exige motivação idônea para regime mais severo que o permitido pela pena, e a Súmula 718 esclarece que a opinião sobre a gravidade abstrata não é motivação idônea. Assim, o regime mais gravoso é possível com fundamentos concretos, como circunstâncias judiciais negativas (art. 33, § 3º, do CP). Ponto de atenção: a Súmula 440 do STJ segue a mesma lógica.`,
+r:['STF, Súmula 718','STF, Súmula 719','CP, art. 33, § 3º','STJ, Súmula 440']});
+
+QUESTOES.push({id:122, tema:'Espécies e regimes', tipo:'me', n:3, c:0,
+e:`João, primário e com todas as circunstâncias judiciais favoráveis, foi condenado por tráfico de drogas (Lei 11.343/2006, art. 33, caput), sem a causa de diminuição do § 4º, a 5 anos de reclusão. Quanto ao regime inicial, assinale a alternativa correta.`,
+a:[`Deve ser definido pelos parâmetros do art. 33 do CP, sendo admissível o semiaberto, pois é inconstitucional a fixação do regime fechado com base apenas no art. 2º, § 1º, da Lei 8.072/1990.`,
+`Deve ser obrigatoriamente o fechado, porque o art. 2º, § 1º, da Lei 8.072/1990 continua no texto da lei e não foi revogado.`,
+`Deve ser o aberto, porque a declaração de inconstitucionalidade do regime inicial fechado garante o regime mais brando aos crimes equiparados a hediondos.`,
+`Deve ser o fechado, porque a Súmula Vinculante 59 impõe esse regime sempre que não reconhecido o tráfico privilegiado.`,
+`Deve ser o semiaberto, mas apenas depois de cumprida no fechado a fração exigida para os crimes equiparados a hediondos.`],
+com:`A) No HC 111.840 o STF declarou inconstitucional o art. 2º, § 1º, da Lei 8.072/1990, e no Tema 972 fixou que o julgador deve observar o art. 33 do CP; para primário com pena de 5 anos, admite-se o semiaberto (art. 33, § 2º, b). B) O texto permanece na lei, mas é inaplicável. C) A inconstitucionalidade não cria direito automático ao regime mais brando; com 5 anos, o aberto é incabível (art. 33, § 2º, c). D) A SV 59 trata do tráfico privilegiado e nada impõe nos demais casos. E) Mistura regime inicial com progressão.`,
+r:['STF, HC 111.840','STF, Tema 972','Lei 8.072/1990, art. 2º, § 1º','CP, art. 33, § 2º','STF, Súmula Vinculante 59']});
+
+QUESTOES.push({id:123, tema:'Espécies e regimes', tipo:'ce', n:2, c:1,
+e:`Réu primário condenado por tráfico privilegiado (Lei 11.343/2006, art. 33, § 4º), com redução máxima de 2/3 sobre a pena mínima, sem vetores negativos na primeira fase: a pena de 1 ano e 8 meses de reclusão impõe, segundo a Súmula Vinculante 59, o regime aberto e a substituição por restritivas de direitos, observados os requisitos do art. 33, § 2º, c, e do art. 44 do CP.`,
+com:`A conta está certa: 5 anos (60 meses) reduzidos de 2/3 resultam em 20 meses, ou 1 ano e 8 meses. A SV 59 torna impositivos o regime aberto e a substituição quando reconhecido o tráfico privilegiado e ausentes vetores negativos na primeira fase, observados os requisitos do art. 33, § 2º, c, e do art. 44 do CP. Ponto de atenção: a súmula diz que a medida é impositiva, e não mera faculdade do juiz.`,
+r:['STF, Súmula Vinculante 59','Lei 11.343/2006, art. 33, § 4º','CP, art. 33, § 2º, c','CP, art. 44']});
+
+QUESTOES.push({id:124, tema:'Espécies e regimes', tipo:'ce', n:2, c:0,
+e:`O condenado não reincidente a pena de exatamente 8 anos de reclusão deverá iniciar o cumprimento em regime fechado, por força do art. 33, § 2º, a, do CP.`,
+com:`O regime fechado obrigatório do art. 33, § 2º, a, do CP alcança a pena superior a 8 anos. Com pena de exatamente 8 anos, o não reincidente poderá iniciar no semiaberto (alínea b: pena superior a 4 que não exceda a 8), observados os critérios do art. 59 (art. 33, § 3º). Pegadinha de limite numérico.`,
+r:['CP, art. 33, § 2º, a','CP, art. 33, § 2º, b','CP, art. 33, § 3º']});
+
+QUESTOES.push({id:125, tema:'Espécies e regimes', tipo:'me', n:2, c:4,
+e:`Sobre as regras dos regimes de cumprimento previstas nos arts. 34 a 36 do CP, assinale a alternativa correta.`,
+a:[`No regime fechado, o condenado fica sujeito a trabalho no período noturno e a isolamento durante o repouso diurno.`,
+`No regime aberto, o condenado deve trabalhar fora do estabelecimento sob vigilância direta, recolhendo-se apenas nos dias de folga.`,
+`No regime semiaberto, o trabalho em comum é realizado em estabelecimento de segurança máxima ou média.`,
+`O regime aberto baseia-se na disciplina imposta pelo estabelecimento, e não na autodisciplina do condenado.`,
+`O exame criminológico de classificação, previsto para o início do cumprimento em regime fechado, aplica-se também a quem inicia a pena no semiaberto.`],
+com:`E) O art. 35, caput, manda aplicar a norma do art. 34, caput (exame criminológico de classificação), ao condenado que inicia no semiaberto. A) Inverte o art. 34, § 1º: trabalho no período diurno e isolamento no repouso noturno. B) No aberto, o trabalho é fora do estabelecimento e sem vigilância, com recolhimento no período noturno e nos dias de folga (art. 36, § 1º). C) O semiaberto se cumpre em colônia agrícola, industrial ou similar (art. 35, § 1º). D) O art. 36, caput, baseia o aberto na autodisciplina e no senso de responsabilidade.`,
+r:['CP, art. 34','CP, art. 35','CP, art. 36']});
+
+QUESTOES.push({id:126, tema:'Espécies e regimes', tipo:'ce', n:1, c:1,
+e:`O condenado por crime contra a administração pública terá a progressão de regime do cumprimento da pena condicionada à reparação do dano que causou ou à devolução do produto do ilícito praticado, com os acréscimos legais.`,
+com:`É a literalidade do art. 33, § 4º, do CP, incluído pela Lei 10.763/2003. Ponto de atenção: a exigência é alternativa (reparar o dano ou devolver o produto) e soma-se aos requisitos gerais de progressão do art. 112 da LEP.`,
+r:['CP, art. 33, § 4º','LEP, art. 112']});
+
+QUESTOES.push({id:127, tema:'Espécies e regimes', tipo:'me', n:3, c:3,
+e:`Considerando o art. 42 do CP e as regras sobre livramento condicional, assinale a alternativa que indica período que NÃO é descontado da pena privativa de liberdade.`,
+a:[`Tempo de prisão provisória cumprido no estrangeiro.`,
+`Tempo de prisão administrativa.`,
+`Tempo de internação em hospital de custódia e tratamento psiquiátrico.`,
+`Tempo em que o condenado esteve solto em livramento condicional revogado por crime cometido durante a vigência do benefício.`,
+`Tempo de prisão provisória cumprido no Brasil.`],
+com:`D) Pelo art. 88 do CP, revogado o livramento, não se desconta na pena o tempo em que o condenado esteve solto, salvo quando a revogação resulta de condenação por crime anterior ao benefício; no caso, o crime foi cometido durante a vigência do livramento. A, B, C e E) Todos são computados por expressa previsão do art. 42 do CP (detração), que abrange a prisão provisória no Brasil ou no estrangeiro, a prisão administrativa e a internação.`,
+r:['CP, art. 42','CP, art. 88']});
+
+QUESTOES.push({id:128, tema:'Espécies e regimes', tipo:'ce', n:1, c:0,
+e:`Por integrar o próprio cumprimento da pena, o trabalho do preso não é remunerado, embora lhe sejam garantidos os benefícios da Previdência Social.`,
+com:`O art. 39 do CP estabelece que o trabalho do preso será sempre remunerado, sendo-lhe garantidos os benefícios da Previdência Social. O erro está na primeira parte. Ponto de atenção: o art. 40 remete à legislação especial a disciplina dos direitos e deveres do preso.`,
+r:['CP, art. 39','CP, art. 40']});
+
+QUESTOES.push({id:129, tema:'Espécies e regimes', tipo:'me', n:3, c:1,
+e:`Réu reincidente, com pena-base fixada no mínimo legal por serem favoráveis todas as circunstâncias judiciais, foi condenado a 2 anos de reclusão. O juiz fixou o regime inicial fechado, afirmando apenas que o crime é grave por natureza. Assinale a alternativa correta.`,
+a:[`A decisão está correta, porque a reincidência impõe o regime fechado a qualquer pena de reclusão.`,
+`A decisão está incorreta, porque a gravidade abstrata não fundamenta regime mais gravoso, sendo admissível o semiaberto ao reincidente com circunstâncias judiciais favoráveis.`,
+`A decisão está incorreta, devendo ser fixado o regime aberto, porque a pena não excede 4 anos.`,
+`A decisão está correta, porque a Súmula 440 do STJ só veda regime mais gravoso quando o réu é primário.`,
+`A decisão está incorreta, porque a reincidência só pode influir no regime se também valorada como circunstância judicial.`],
+com:`B) Fixada a pena-base no mínimo, é vedado regime mais gravoso que o cabível com base apenas na gravidade abstrata (Súmula 440 do STJ; Súmulas 718 e 719 do STF), e a Súmula 269 do STJ admite o semiaberto ao reincidente com pena de até 4 anos e circunstâncias favoráveis. A) A lei não impõe o fechado ao reincidente em qualquer caso (art. 33, § 2º, do CP). C) O aberto do art. 33, § 2º, c, exige condenado não reincidente. D) A Súmula 440 não distingue primário e reincidente. E) A reincidência influi diretamente no regime pelo art. 33, § 2º, e valorá-la também como circunstância judicial configuraria bis in idem (Súmula 241 do STJ).`,
+r:['STJ, Súmula 440','STF, Súmula 718','STF, Súmula 719','STJ, Súmula 269','CP, art. 33, § 2º','STJ, Súmula 241']});
+
+QUESTOES.push({id:130, tema:'Espécies e regimes', tipo:'me', n:2, c:2,
+e:`Sobre os direitos do preso e as regras gerais de cumprimento da pena, assinale a alternativa INCORRETA.`,
+a:[`As mulheres cumprem pena em estabelecimento próprio, observados os deveres e direitos inerentes à sua condição pessoal.`,
+`O preso conserva todos os direitos não atingidos pela perda da liberdade, impondo-se a todas as autoridades o respeito à sua integridade física e moral.`,
+`O condenado a quem sobrevém doença mental tem a execução da pena privativa de liberdade suspensa, aguardando em liberdade o restabelecimento.`,
+`Às presidiárias serão asseguradas condições para que possam permanecer com seus filhos durante o período de amamentação.`,
+`A legislação especial especificará os deveres e direitos do preso e estabelecerá as infrações disciplinares e as correspondentes sanções.`],
+com:`C) O art. 41 do CP determina que o condenado a quem sobrevém doença mental seja recolhido a hospital de custódia e tratamento psiquiátrico ou, à falta, a outro estabelecimento adequado; não há suspensão com soltura. Pegadinha: a suspensão por doença mental superveniente é prevista para a pena de multa (art. 52 do CP). A) Art. 37 do CP. B) Art. 38 do CP. D) Art. 5º, L, da CF. E) Art. 40 do CP.`,
+r:['CP, art. 41','CP, art. 52','CP, art. 37','CP, art. 38','CF, art. 5º, L','CP, art. 40']});
+
+/* Tema: Execução e progressão */
+
+QUESTOES.push({id:131, tema:'Execução e progressão', tipo:'ce', n:1, c:0,
+e:`Segundo o art. 112, § 6º, da LEP, o cometimento de falta grave durante a execução interrompe o prazo para a progressão de regime, reiniciando-se a contagem do requisito objetivo com base na pena total fixada na sentença.`,
+com:`O § 6º do art. 112 da LEP manda reiniciar a contagem com base na pena remanescente, e não na pena total. A Súmula 534 do STJ também afirma que a falta grave interrompe o prazo, que se reinicia a partir do cometimento da infração. Pegadinha de troca da base de cálculo.`,
+r:['LEP, art. 112, § 6º','STJ, Súmula 534']});
+
+QUESTOES.push({id:132, tema:'Execução e progressão', tipo:'me', n:3, c:0,
+e:`Carlos, primário, foi condenado a 10 anos de reclusão por crime hediondo sem resultado morte, praticado após a entrada em vigor das alterações de 2026 no art. 112 da LEP. Iniciou a pena no regime fechado e, nesse regime, trabalhou 270 dias, com a remição devidamente declarada. Segundo a redação vigente do art. 112 da LEP, e considerando 1 ano = 12 meses e 1 mês = 30 dias, o tempo mínimo de efetiva permanência no regime fechado para que Carlos alcance o requisito objetivo da progressão é de:`,
+a:[`6 anos e 9 meses.`,`7 anos.`,`7 anos e 3 meses.`,`7 anos e 6 meses.`,`7 anos e 9 meses.`],
+com:`A) Para o primário condenado por crime hediondo, o art. 112, V, da LEP exige 70% da pena: 70% de 10 anos são 7 anos. Os 270 dias trabalhados geram 90 dias remidos (1 dia a cada 3 de trabalho, art. 126, § 1º, II), ou 3 meses, e o tempo remido conta como pena cumprida para todos os efeitos (art. 128). Logo, bastam 6 anos e 9 meses de efetiva permanência. B) Ignora a remição. C) Aplica 75%, fração do primário em hediondo com resultado morte (inciso VI, a), e desconta a remição. D) Aplica 75% sem a remição. E) Aplica 80%, fração do reincidente em hediondo (inciso VII), e desconta a remição.`,
+r:['LEP, art. 112, V','LEP, art. 112, VI, a','LEP, art. 112, VII','LEP, art. 126, § 1º, II','LEP, art. 128']});
+
+QUESTOES.push({id:133, tema:'Execução e progressão', tipo:'ce', n:2, c:1,
+e:`Conforme a jurisprudência sumulada do STJ, a prática de falta grave interrompe a contagem do prazo para a progressão de regime, mas não interrompe o prazo para fim de comutação de pena ou indulto.`,
+com:`A Súmula 534 do STJ afirma que a falta grave interrompe a contagem do prazo para a progressão, que se reinicia a partir do cometimento da infração; a Súmula 535 afirma que ela não interrompe o prazo para comutação ou indulto. Ponto de atenção: a Súmula 441 do STJ acrescenta que a falta grave também não interrompe o prazo do livramento condicional.`,
+r:['STJ, Súmula 534','STJ, Súmula 535','STJ, Súmula 441']});
+
+QUESTOES.push({id:134, tema:'Execução e progressão', tipo:'ce', n:2, c:1,
+e:`Segundo a redação vigente do art. 112 da LEP, o condenado reincidente por crime praticado sem violência ou grave ameaça à pessoa, não hediondo nem equiparado, deve cumprir ao menos 20% da pena no regime anterior para progredir.`,
+com:`O art. 112, III, da LEP, na redação da Lei 15.402/2026, exige ao menos 20% da pena do reincidente em crime diverso dos referidos nos incisos I e II, isto é, sem violência ou grave ameaça. Ponto de atenção: o primário nesse tipo de crime segue a regra geral de 1/6 do caput, e o reincidente em crime com violência ou grave ameaça cumpre 30% (incisos II e IV).`,
+r:['LEP, art. 112, III','LEP, art. 112, II','LEP, art. 112, IV']});
+
+QUESTOES.push({id:135, tema:'Execução e progressão', tipo:'me', n:3, c:4,
+e:`Rui, primário, cumpre pena de 12 anos de reclusão por crime praticado sem violência ou grave ameaça, não hediondo, em fato posterior às alterações de 2026 da LEP. Após cumprir exatamente 1 ano no regime fechado, cometeu falta grave, devidamente reconhecida. Segundo a redação vigente do art. 112 da LEP, para progredir ele deverá cumprir, a partir da data da falta, ao menos:`,
+a:[`1 ano, pois falta apenas o saldo do requisito original de 2 anos.`,
+`2 anos, pois a contagem se reinicia sobre a pena total.`,
+`2 anos e 9 meses, pois a falta grave atrai a fração de 25%.`,
+`nenhum período adicional, pois a falta grave não interrompe o prazo para a progressão.`,
+`1 ano e 10 meses, correspondente a 1/6 da pena remanescente.`],
+com:`E) A falta grave interrompe o prazo para a progressão, e o reinício da contagem tem como base a pena remanescente (art. 112, § 6º, da LEP; Súmula 534 do STJ): restam 11 anos (132 meses), e 1/6 disso são 22 meses, ou 1 ano e 10 meses. A) Ignora a interrupção. B) Usa a pena total como base, contra o § 6º. C) A falta grave não altera a fração aplicável; 25% é a fração do primário em crime com violência ou grave ameaça (inciso I). D) Confunde com as Súmulas 441 e 535, que tratam do livramento condicional e da comutação ou indulto.`,
+r:['LEP, art. 112','LEP, art. 112, § 6º','STJ, Súmula 534','LEP, art. 112, I','STJ, Súmula 441','STJ, Súmula 535']});
+
+QUESTOES.push({id:136, tema:'Execução e progressão', tipo:'ce', n:2, c:0,
+e:`Segundo a redação vigente do art. 112 da LEP, o condenado primário por feminicídio deve cumprir ao menos 70% da pena para progredir de regime, sendo-lhe vedado o livramento condicional.`,
+com:`O feminicídio do apenado primário está no art. 112, VI, d, da LEP, incluído pela Lei 15.358/2026, que exige 75% da pena, vedado o livramento condicional. A fração de 70% (inciso V) é a do primário condenado por crime hediondo ou equiparado em geral. Pegadinha de troca de fração; a regra mais grave só vale para fatos posteriores à sua vigência (CF, art. 5º, XL).`,
+r:['LEP, art. 112, VI, d','LEP, art. 112, V','CF, art. 5º, XL']});
+
+QUESTOES.push({id:137, tema:'Execução e progressão', tipo:'ce', n:3, c:0,
+e:`Embora a Súmula Vinculante 63 afaste a natureza hedionda do tráfico privilegiado para fins de progressão de regime, continuam aplicáveis a esse crime os parâmetros mais rigorosos de livramento condicional previstos para os crimes equiparados a hediondos.`,
+com:`A SV 63 afirma que o tráfico privilegiado (art. 33, § 4º, da Lei 11.343/2006) não configura crime hediondo, afastando-se os parâmetros mais rigorosos de progressão de regime e também de livramento condicional. No mesmo sentido, o art. 112, § 5º, da LEP exclui esse crime da categoria de hediondo ou equiparado para fins de progressão. Pegadinha de supressão de parte do enunciado.`,
+r:['STF, Súmula Vinculante 63','LEP, art. 112, § 5º','Lei 11.343/2006, art. 33, § 4º']});
+
+QUESTOES.push({id:138, tema:'Execução e progressão', tipo:'me', n:2, c:1,
+e:`Maria, primária, de bom comportamento carcerário comprovado pelo diretor, mãe de uma criança de 4 anos, foi condenada a 8 anos de reclusão por estelionato, crime não cometido contra filho ou dependente. Ela não integrou organização criminosa. Segundo o art. 112, § 3º, da LEP, preenchidos os demais requisitos legais, Maria poderá progredir após cumprir no regime anterior ao menos:`,
+a:[`8 meses.`,`1 ano.`,`1 ano e 4 meses.`,`1 ano, 7 meses e 6 dias.`,`2 anos.`],
+com:`B) Para a mulher gestante ou mãe ou responsável por crianças ou pessoas com deficiência, o art. 112, § 3º, III, da LEP exige 1/8 da pena, cumulado com os demais requisitos do parágrafo (crime sem violência ou grave ameaça, não cometido contra filho ou dependente, primariedade, bom comportamento e não integração a organização criminosa): 1/8 de 8 anos é 1 ano. A) Não corresponde a nenhuma fração legal. C) Aplica 1/6, regra geral do caput. D) Aplica 20%, fração do reincidente em crime sem violência (inciso III), inaplicável a quem é primária. E) Aplica 25%, fração do primário em crime com violência ou grave ameaça (inciso I). Ponto de atenção: o novo crime doloso ou a falta grave revoga o benefício (§ 4º).`,
+r:['LEP, art. 112, § 3º','LEP, art. 112, § 4º','LEP, art. 112, I','LEP, art. 112, III']});
+
+QUESTOES.push({id:139, tema:'Execução e progressão', tipo:'ce', n:2, c:0,
+e:`Deferida a progressão ao regime semiaberto, se não houver vaga em estabelecimento adequado, o condenado deve aguardar no regime fechado até o surgimento da vaga, já que a Súmula Vinculante 56 não se aplica à progressão.`,
+com:`A SV 56 dispõe que a falta de estabelecimento penal adequado não autoriza a manutenção do condenado em regime prisional mais gravoso, devendo-se observar os parâmetros fixados no RE 641.320/RS. Mantê-lo no fechado por falta de vaga no semiaberto é justamente a situação vedada. Pegadinha de restrição indevida do alcance do enunciado.`,
+r:['STF, Súmula Vinculante 56']});
+
+QUESTOES.push({id:140, tema:'Execução e progressão', tipo:'ce', n:2, c:1,
+e:`Admite-se a progressão de regime antes do trânsito em julgado da sentença condenatória, e o fato de o réu se encontrar em prisão especial não impede essa progressão.`,
+com:`A primeira parte reproduz a Súmula 716 do STF, e a segunda, a Súmula 717 do STF. Ponto de atenção: a progressão antecipada continua sujeita aos requisitos objetivos e subjetivos do art. 112 da LEP.`,
+r:['STF, Súmula 716','STF, Súmula 717','LEP, art. 112']});
+
+QUESTOES.push({id:141, tema:'Execução e progressão', tipo:'me', n:1, c:4,
+e:`Nos termos do art. 118 da LEP, a execução da pena privativa de liberdade ficará sujeita à forma regressiva nas hipóteses abaixo, EXCETO quando o condenado:`,
+a:[`praticar fato definido como crime doloso.`,
+`praticar falta grave.`,
+`sofrer condenação por crime anterior cuja pena, somada ao restante da pena em execução, torne incabível o regime.`,
+`estando no regime aberto, frustrar os fins da execução.`,
+`praticar fato definido como crime culposo.`],
+com:`E) O art. 118, I, da LEP menciona apenas o fato definido como crime doloso; o crime culposo não está entre as hipóteses legais de regressão. A e B) Art. 118, I. C) Art. 118, II, em conexão com o art. 111. D) Art. 118, § 1º. Ponto de atenção: a regressão pode ser para qualquer dos regimes mais rigorosos, e nas hipóteses do inciso I e do § 1º o condenado deve ser ouvido previamente (§ 2º).`,
+r:['LEP, art. 118','LEP, art. 111']});
+
+QUESTOES.push({id:142, tema:'Execução e progressão', tipo:'ce', n:2, c:0,
+e:`Condenado primário por furto simples, em regime semiaberto, com comportamento adequado e 1/6 da pena cumprida, pode obter do juiz da execução autorização de saída temporária para visitar a família durante o feriado de fim de ano.`,
+com:`A Lei 14.843/2024 revogou os incisos I (visita à família) e III (atividades de retorno ao convívio social) do art. 122 da LEP, mantendo a saída temporária apenas para frequência a curso supletivo profissionalizante, de instrução do 2º grau ou superior, na comarca do juízo da execução (inciso II). Pegadinha de atualização legislativa.`,
+r:['LEP, art. 122','LEP, art. 122, II']});
+
+QUESTOES.push({id:143, tema:'Execução e progressão', tipo:'ce', n:2, c:1,
+e:`A permissão de saída, mediante escolta, em razão do falecimento de irmão do preso é concedida pelo diretor do estabelecimento, ao passo que a saída temporária é ato jurisdicional insuscetível de delegação à autoridade administrativa.`,
+com:`O art. 120, I e parágrafo único, da LEP prevê a permissão de saída, com escolta, em caso de falecimento ou doença grave de cônjuge, companheira, ascendente, descendente ou irmão, concedida pelo diretor do estabelecimento. Já a saída temporária depende de ato motivado do juiz da execução (art. 123), e a Súmula 520 do STJ veda sua delegação à autoridade administrativa. Pegadinha clássica de troca de órgão entre os dois institutos.`,
+r:['LEP, art. 120','LEP, art. 123','STJ, Súmula 520']});
+
+QUESTOES.push({id:144, tema:'Execução e progressão', tipo:'me', n:3, c:3,
+e:`Sobre os efeitos da falta grave na execução penal, assinale a alternativa correta.`,
+a:[`Interrompe o prazo para obtenção do livramento condicional.`,
+`Acarreta a perda obrigatória de todo o tempo remido.`,
+`Interrompe o prazo para fim de comutação de pena e indulto.`,
+`Acarreta a revogação automática da saída temporária, cuja recuperação depende, entre outras hipóteses, do cancelamento da punição disciplinar ou da demonstração do merecimento do condenado.`,
+`Quando consistente em fato definido como crime doloso, só pode ser reconhecida após o trânsito em julgado da sentença condenatória.`],
+com:`D) O art. 125 da LEP prevê a revogação automática da saída temporária quando o condenado for punido por falta grave, e seu parágrafo único condiciona a recuperação à absolvição, ao cancelamento da punição ou à demonstração do merecimento. A) A Súmula 441 do STJ diz o contrário. B) O art. 127 da LEP permite revogar até 1/3 do tempo remido, e não a totalidade. C) A Súmula 535 do STJ afasta a interrupção para comutação e indulto. E) A Súmula 526 do STJ dispensa o trânsito em julgado.`,
+r:['LEP, art. 125','STJ, Súmula 441','LEP, art. 127','STJ, Súmula 535','STJ, Súmula 526']});
+
+QUESTOES.push({id:145, tema:'Execução e progressão', tipo:'ce', n:3, c:1,
+e:`O condenado que usufrui livramento condicional pode remir, pela frequência a curso de ensino regular ou de educação profissional, parte do tempo do período de prova, à razão de 1 dia a cada 12 horas de frequência escolar.`,
+com:`O art. 126, § 6º, da LEP permite ao condenado em regime aberto ou semiaberto e ao que usufrui liberdade condicional remir, pela frequência a curso de ensino regular ou de educação profissional, parte do tempo de execução ou do período de prova, observado o inciso I do § 1º (1 dia a cada 12 horas, divididas em no mínimo 3 dias). Ponto de atenção: a remição pelo trabalho é prevista para os regimes fechado e semiaberto (caput e § 1º, II).`,
+r:['LEP, art. 126, § 6º','LEP, art. 126, § 1º']});
+
+QUESTOES.push({id:146, tema:'Execução e progressão', tipo:'me', n:3, c:1,
+e:`Em regime fechado, Lucas trabalhou 150 dias e frequentou 360 horas de atividades de ensino médio, devidamente distribuídas e compatibilizadas com o trabalho, concluindo o ensino médio com certificação do órgão competente. Segundo a LEP, o total de dias a remir é de:`,
+a:[`80 dias.`,`90 dias.`,`106 dias.`,`115 dias.`,`130 dias.`],
+com:`B) Pelo trabalho, 1 dia a cada 3 (art. 126, § 1º, II): 150 dias geram 50. Pelo estudo, 1 dia a cada 12 horas (inciso I): 360 horas geram 30, acrescidos de 1/3 pela conclusão do ensino médio certificada (§ 5º), totalizando 40. A cumulação é admitida (§ 3º): 50 + 40 = 90 dias. A) Esquece o acréscimo de 1/3. C) Aplica o acréscimo de 1/3 também sobre os dias de trabalho (80 + 26, desprezada a fração). D) Calcula o trabalho à razão de 1 dia a cada 2 (75 + 40). E) Calcula o estudo à razão de 1 dia a cada 6 horas (60 + 20 + 50).`,
+r:['LEP, art. 126, § 1º, I','LEP, art. 126, § 1º, II','LEP, art. 126, § 3º','LEP, art. 126, § 5º']});
+
+QUESTOES.push({id:147, tema:'Execução e progressão', tipo:'ce', n:3, c:1,
+e:`O reconhecimento de falta grave decorrente da prática de fato definido como crime doloso no cumprimento da pena dispensa o trânsito em julgado da condenação pelo novo fato, mas exige procedimento administrativo instaurado pelo diretor do estabelecimento, assegurada defesa por advogado constituído ou defensor público nomeado.`,
+com:`A primeira parte corresponde à Súmula 526 do STJ, e a segunda, à Súmula 533 do STJ. Ponto de atenção: a falta grave por crime doloso (art. 52 da LEP) produz efeitos na execução, como a interrupção do prazo de progressão (art. 112, § 6º), sem aguardar o desfecho do processo penal.`,
+r:['STJ, Súmula 526','STJ, Súmula 533','LEP, art. 52','LEP, art. 112, § 6º']});
+
+QUESTOES.push({id:148, tema:'Execução e progressão', tipo:'me', n:2, c:2,
+e:`Sobre a saída temporária, na redação vigente da LEP, assinale a alternativa correta.`,
+a:[`É cabível aos condenados que cumprem pena em regime fechado ou semiaberto.`,
+`É concedida pelo diretor do estabelecimento, ouvido o Ministério Público.`,
+`Depende de comportamento adequado, de cumprimento mínimo de 1/6 da pena, se o condenado for primário, e de 1/4, se reincidente, e de compatibilidade do benefício com os objetivos da pena.`,
+`É vedada a utilização de monitoração eletrônica, pois a saída ocorre sem vigilância direta.`,
+`Tem duração fixa de 7 dias, independentemente da atividade discente a ser cumprida.`],
+com:`C) Reproduz os requisitos do art. 123 da LEP. A) O art. 122 restringe a saída temporária ao regime semiaberto. B) A concessão é por ato motivado do juiz da execução (art. 123), insuscetível de delegação (Súmula 520 do STJ). D) O art. 122, § 1º, admite a monitoração eletrônica quando o juiz da execução assim determinar. E) Pelo art. 122, § 3º, o tempo de saída para curso é o necessário para o cumprimento das atividades discentes.`,
+r:['LEP, art. 123','LEP, art. 122','STJ, Súmula 520','LEP, art. 122, § 1º','LEP, art. 122, § 3º']});
+
+QUESTOES.push({id:149, tema:'Execução e progressão', tipo:'me', n:3, c:0,
+e:`José cumpre pena em regime fechado por crime contra a dignidade sexual e já preencheu o requisito temporal para a progressão. Considerando a LEP vigente, assinale a alternativa correta.`,
+a:[`Ele somente ingressará em regime mais benéfico se os resultados do exame criminológico afirmarem a existência de indícios de que não voltará a cometer crimes da mesma natureza.`,
+`A progressão independe de exame criminológico, que só pode ser determinado em casos excepcionais, segundo a Súmula Vinculante 26.`,
+`A progressão é vedada, devendo a pena ser cumprida integralmente no regime fechado.`,
+`Ele poderá ser transferido diretamente ao regime aberto se tiver cumprido o dobro do requisito temporal.`,
+`Se vier a usufruir benefício que autorize a saída do estabelecimento, a monitoração eletrônica ficará a critério do diretor.`],
+com:`A) É o teor do art. 119-A da LEP, incluído pela Lei 15.280/2025. B) Desde a Lei 14.843/2024, o art. 112, § 1º, exige os resultados do exame criminológico em todos os casos; a SV 26 já admitia sua realização mediante decisão fundamentada. C) A vedação de progressão contraria a individualização da pena (HC 82.959). D) A progressão per saltum é inadmissível (Súmula 491 do STJ). E) O art. 146-E da LEP determina que esse condenado será fiscalizado por monitoração eletrônica ao usufruir de benefício com saída.`,
+r:['LEP, art. 119-A','LEP, art. 112, § 1º','STF, Súmula Vinculante 26','STF, HC 82.959','STJ, Súmula 491','LEP, art. 146-E']});
+
+QUESTOES.push({id:150, tema:'Execução e progressão', tipo:'me', n:1, c:0,
+e:`Segundo o art. 117 da LEP, somente se admite o recolhimento do beneficiário de regime aberto em residência particular nas hipóteses abaixo, EXCETO no caso de:`,
+a:[`condenado maior de 60 anos.`,
+`condenado maior de 70 anos.`,
+`condenado acometido de doença grave.`,
+`condenada com filho menor ou deficiente físico ou mental.`,
+`condenada gestante.`],
+com:`A) O art. 117, I, da LEP fala em condenado maior de 70 anos, e não de 60. B, C, D e E) Reproduzem os incisos I a IV do art. 117. Ponto de atenção: as pessoas referidas no art. 117 podem ser dispensadas do trabalho exigido para o ingresso no regime aberto (art. 114, parágrafo único).`,
+r:['LEP, art. 117','LEP, art. 114, parágrafo único']});
+
+/* Tema: Restritivas de direitos e multa */
+
+QUESTOES.push({id:151, tema:'Restritivas de direitos e multa', tipo:'ce', n:1, c:1,
+e:`A prestação de serviços à comunidade ou a entidades públicas é aplicável às condenações superiores a seis meses de privação da liberdade, e as tarefas devem ser cumpridas à razão de uma hora de tarefa por dia de condenação, fixadas de modo a não prejudicar a jornada normal de trabalho.`,
+com:`A assertiva reproduz o art. 46, caput e § 3º, do CP. Ponto de atenção: a lei fala em condenações "superiores" a seis meses, de modo que a pena de exatamente seis meses não admite a prestação de serviços à comunidade como substitutiva.`,
+r:['CP, art. 46, caput','CP, art. 46, § 3º']});
+
+QUESTOES.push({id:152, tema:'Restritivas de direitos e multa', tipo:'ce', n:1, c:0,
+e:`Se a pena substituída for superior a um ano, é facultado ao condenado cumprir a prestação de serviços à comunidade em menor tempo, nunca inferior a um terço da pena privativa de liberdade fixada.`,
+com:`O erro está na fração. Pelo art. 46, § 4º, do CP, o cumprimento antecipado nunca pode ser inferior à metade da pena privativa de liberdade fixada. Essa é a ressalva a que se refere o art. 55, segundo o qual as restritivas dos incisos III a VI do art. 43 têm, em regra, a mesma duração da pena substituída.`,
+r:['CP, art. 46, § 4º','CP, art. 55','CP, art. 43']});
+
+QUESTOES.push({id:153, tema:'Restritivas de direitos e multa', tipo:'me', n:3, c:1,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Lia, primária e com todas as circunstâncias judiciais favoráveis, foi condenada por furto simples, cometido sem violência ou grave ameaça, à pena de 2 anos e 6 meses de reclusão. O juiz reconheceu presentes os requisitos do art. 44 do CP.`,
+a:[`A pena pode ser substituída por multa ou por uma única pena restritiva de direitos, à escolha do juiz.`,
+`A pena pode ser substituída por uma restritiva de direitos e multa ou por duas restritivas; se uma delas for prestação de serviços à comunidade, Lia poderá cumpri-la em, no mínimo, 1 ano e 3 meses.`,
+`A substituição é vedada, porque a pena aplicada supera 2 anos.`,
+`A pena pode ser substituída por duas restritivas de direitos; se uma delas for prestação de serviços à comunidade, Lia poderá cumpri-la em, no mínimo, 10 meses.`,
+`A pena pode ser substituída por duas restritivas de direitos, mas a prestação de serviços à comunidade terá obrigatoriamente a mesma duração da pena substituída.`],
+com:`B) Correta: pena superior a um ano admite uma restritiva e multa ou duas restritivas (art. 44, § 2º), e, sendo a pena substituída superior a um ano, a prestação de serviços pode ser cumprida em menor tempo, nunca inferior à metade de 30 meses, isto é, 15 meses (art. 46, § 4º). A) Multa ou uma só restritiva é a regra para condenação igual ou inferior a um ano. C) O limite do art. 44, I, é de quatro anos. D) Usou um terço em vez da metade. E) Ignora a ressalva do art. 55, que remete ao art. 46, § 4º.`,
+r:['CP, art. 44, I','CP, art. 44, § 2º','CP, art. 46, § 4º','CP, art. 55']});
+
+QUESTOES.push({id:154, tema:'Restritivas de direitos e multa', tipo:'ce', n:2, c:1,
+e:`Réu não reincidente em crime doloso, com circunstâncias judiciais favoráveis, condenado por crime culposo a 5 anos de detenção, pode ter a pena privativa de liberdade substituída por restritivas de direitos, porque o limite de quatro anos do art. 44, I, do CP não se aplica aos crimes culposos.`,
+com:`O art. 44, I, do CP admite a substituição "qualquer que seja a pena aplicada, se o crime for culposo". A pegadinha clássica é estender aos crimes culposos o teto de quatro anos, que vale só para os dolosos. O art. 54 reforça que as restritivas se aplicam, independentemente de cominação na Parte Especial, nos crimes culposos.`,
+r:['CP, art. 44, I','CP, art. 54']});
+
+QUESTOES.push({id:155, tema:'Restritivas de direitos e multa', tipo:'ce', n:2, c:0,
+e:`Ao condenado reincidente em crime doloso é vedada, em qualquer hipótese, a substituição da pena privativa de liberdade por restritiva de direitos.`,
+com:`Há generalização indevida. Embora o art. 44, II, exija que o réu não seja reincidente em crime doloso, o § 3º do mesmo artigo permite a substituição ao reincidente quando, em face da condenação anterior, a medida for socialmente recomendável e a reincidência não decorrer da prática do mesmo crime.`,
+r:['CP, art. 44, II','CP, art. 44, § 3º']});
+
+QUESTOES.push({id:156, tema:'Restritivas de direitos e multa', tipo:'ce', n:3, c:1,
+e:`Condenado a 1 ano de reclusão, substituída por prestação de serviços à comunidade, cumpriu 350 dias da pena substitutiva e passou a descumpri-la injustificadamente. Convertida a pena, ele deverá cumprir 30 dias de pena privativa de liberdade.`,
+com:`Pela convenção de cálculo, 1 ano corresponde a 360 dias, restando 10 dias. Contudo, o art. 44, § 4º, do CP manda deduzir o tempo cumprido "respeitado o saldo mínimo de trinta dias de detenção ou reclusão", razão pela qual o saldo a executar é de 30 dias. A recusa ou ausência injustificada à prestação de serviços é hipótese de conversão também na LEP.`,
+r:['CP, art. 44, § 4º','LEP, art. 181, § 1º']});
+
+QUESTOES.push({id:157, tema:'Restritivas de direitos e multa', tipo:'me', n:2, c:3,
+e:`Sobre a prestação pecuniária e a perda de bens e valores, assinale a alternativa correta.`,
+a:[`A prestação pecuniária é fixada em dias-multa, entre 10 e 360, e revertida ao fundo penitenciário.`,
+`A perda de bens e valores dá-se, ressalvada a legislação especial, em favor da vítima ou de seus dependentes.`,
+`A prestação pecuniária pode consistir em prestação de outra natureza, independentemente de aceitação do beneficiário.`,
+`O valor pago a título de prestação pecuniária será deduzido do montante de eventual condenação em ação de reparação civil, se coincidentes os beneficiários.`,
+`O teto da perda de bens e valores é o menor valor entre o prejuízo causado e o provento obtido pelo agente ou por terceiro.`],
+com:`D) Correta, nos termos do art. 45, § 1º, do CP. A) Confunde com a multa (art. 49): a prestação pecuniária vai de 1 a 360 salários mínimos e é paga à vítima, a seus dependentes ou a entidade com destinação social. B) A perda de bens é em favor do Fundo Penitenciário Nacional (art. 45, § 3º). C) A prestação de outra natureza depende de aceitação do beneficiário (art. 45, § 2º). E) O teto é o que for maior (art. 45, § 3º).`,
+r:['CP, art. 45, § 1º','CP, art. 45, § 2º','CP, art. 45, § 3º','CP, art. 49']});
+
+QUESTOES.push({id:158, tema:'Restritivas de direitos e multa', tipo:'ce', n:1, c:0,
+e:`A limitação de fim de semana consiste na obrigação de permanecer, aos sábados e domingos, por 8 horas diárias, em casa de albergado ou outro estabelecimento adequado.`,
+com:`O art. 48 do CP fixa 5 horas diárias. A troca costuma vir da LEP, que prevê 8 horas semanais para a prestação de serviços à comunidade (art. 149, § 1º). Durante a permanência podem ser ministrados cursos e palestras ou atribuídas atividades educativas.`,
+r:['CP, art. 48','LEP, art. 149, § 1º']});
+
+QUESTOES.push({id:159, tema:'Restritivas de direitos e multa', tipo:'ce', n:2, c:1,
+e:`A suspensão de autorização ou de habilitação para dirigir veículo, como pena de interdição temporária de direitos, aplica-se aos crimes culposos de trânsito; já a inabilitação para dirigir veículo, como efeito da condenação, pressupõe que o veículo tenha sido utilizado como meio para a prática de crime doloso.`,
+com:`A assertiva distingue corretamente a pena restritiva (art. 47, III, combinado com o art. 57) do efeito extrapenal específico (art. 92, III). A pegadinha usual troca os institutos ou a natureza do crime (culposo na pena, doloso no efeito). Lembre que o efeito do art. 92 não é automático e deve ser motivadamente declarado na sentença (art. 92, § 1º).`,
+r:['CP, art. 47, III','CP, art. 57','CP, art. 92, III','CP, art. 92, § 1º']});
+
+QUESTOES.push({id:160, tema:'Restritivas de direitos e multa', tipo:'me', n:3, c:2,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Marcos, primário e de bons antecedentes, foi condenado por lesão corporal dolosa praticada com violência contra sua companheira, no ambiente doméstico, à pena de 3 meses de detenção.`,
+a:[`A pena pode ser substituída por multa, porque não supera 6 meses (CP, art. 60, § 2º).`,
+`A pena pode ser substituída por prestação pecuniária em favor da vítima, desde que ela concorde.`,
+`É incabível a substituição da pena privativa de liberdade por restritiva de direitos, conforme a Súmula 588 do STJ.`,
+`É cabível a substituição por limitação de fim de semana, já que a prestação de serviços à comunidade exige pena superior a 6 meses.`,
+`É cabível a substituição por restritiva de direitos, pois a pena não supera 4 anos e o réu é primário.`],
+com:`C) Correta: a Súmula 588 do STJ impede a substituição quando há crime ou contravenção contra a mulher com violência ou grave ameaça no ambiente doméstico. A) O art. 17 da Lei 11.340/2006 veda a substituição que implique pagamento isolado de multa. B) O mesmo art. 17 veda a prestação pecuniária. D) A súmula afasta qualquer restritiva, não só a prestação de serviços. E) O art. 44, I, do CP exige crime sem violência ou grave ameaça à pessoa.`,
+r:['STJ, Súmula 588','Lei 11.340/2006, art. 17','CP, art. 44, I','CP, art. 60, § 2º','CP, art. 46, caput']});
+
+QUESTOES.push({id:161, tema:'Restritivas de direitos e multa', tipo:'ce', n:1, c:1,
+e:`Segundo o STJ, a execução da pena restritiva de direitos depende do trânsito em julgado da condenação, o que se harmoniza com a previsão da LEP de que o juiz da execução promoverá a execução após o trânsito em julgado da sentença que a aplicou.`,
+com:`A assertiva reproduz a Súmula 643 do STJ e o art. 147 da LEP. Não confunda com a Súmula 716 do STF, que admite a progressão de regime da pena privativa de liberdade antes do trânsito em julgado.`,
+r:['STJ, Súmula 643','LEP, art. 147','STF, Súmula 716']});
+
+QUESTOES.push({id:162, tema:'Restritivas de direitos e multa', tipo:'ce', n:1, c:0,
+e:`É admissível a fixação de prestação de serviços à comunidade como condição especial ao regime aberto, já que o art. 115 da LEP permite ao juiz estabelecer condições especiais para a concessão desse regime.`,
+com:`A Súmula 493 do STJ declara inadmissível a fixação de pena substitutiva do art. 44 do CP como condição especial ao regime aberto. O art. 115 da LEP autoriza condições especiais, como a monitoração eletrônica, mas não a imposição de pena restritiva como se fosse condição.`,
+r:['STJ, Súmula 493','LEP, art. 115','CP, art. 44']});
+
+QUESTOES.push({id:163, tema:'Restritivas de direitos e multa', tipo:'ce', n:2, c:0,
+e:`Cominadas cumulativamente, em lei especial, penas privativa de liberdade e pecuniária, é admissível substituir a prisão por multa, desde que a pena privativa de liberdade aplicada não seja superior a 6 meses.`,
+com:`A Súmula 171 do STJ diz que, nesse caso, "é defeso a substituição da prisão por multa", sem ressalva quanto à quantidade de pena. A condição de 6 meses vem do art. 60, § 2º, do CP, que não afasta a vedação sumulada para a lei especial com cominação cumulativa.`,
+r:['STJ, Súmula 171','CP, art. 60, § 2º']});
+
+QUESTOES.push({id:164, tema:'Restritivas de direitos e multa', tipo:'me', n:3, c:4,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Pedro, primário, de bons antecedentes, que não se dedica a atividades criminosas nem integra organização criminosa, foi condenado por tráfico de drogas (Lei 11.343/2006, art. 33, caput). Todas as circunstâncias do art. 59 do CP lhe foram favoráveis, a pena-base foi fixada no mínimo legal, não houve agravantes nem atenuantes, e o juiz aplicou a redução do § 4º do art. 33 na fração máxima.`,
+a:[`A pena definitiva é de 1 ano e 8 meses, em regime inicial fechado, por força do art. 2º, § 1º, da Lei 8.072/1990.`,
+`A pena definitiva é de 1 ano e 8 meses, vedada a substituição por restritivas de direitos pelo art. 44 da Lei 11.343/2006.`,
+`A pena definitiva é de 3 anos e 4 meses, em regime aberto, substituída por duas restritivas de direitos.`,
+`A pena definitiva é de 1 ano e 8 meses, substituída por uma única restritiva de direitos ou por multa, à escolha do juiz.`,
+`A pena definitiva é de 1 ano e 8 meses, sendo impositivos o regime aberto e a substituição por restritivas de direitos, observados os requisitos do art. 33, § 2º, c, e do art. 44 do CP.`],
+com:`Cálculo: 5 anos (60 meses) reduzidos de 2/3 resultam em 20 meses, ou 1 ano e 8 meses. E) Correta, conforme a SV 59 do STF. A) O art. 2º, § 1º, da Lei 8.072/1990 foi declarado inconstitucional (HC 111.840; Tema 972). B) A vedação foi declarada inconstitucional no HC 97.256, e a Resolução do Senado 5/2012 suspendeu a expressão do § 4º do art. 33. C) 3 anos e 4 meses decorre de redução de apenas 1/3. D) Pena superior a um ano exige uma restritiva e multa ou duas restritivas (CP, art. 44, § 2º).`,
+r:['Lei 11.343/2006, art. 33, § 4º','STF, Súmula Vinculante 59','STF, HC 97.256','Resolução do Senado 5/2012','STF, HC 111.840','STF, Tema 972','CP, art. 44, § 2º','CP, art. 33, § 2º, c']});
+
+QUESTOES.push({id:165, tema:'Restritivas de direitos e multa', tipo:'me', n:2, c:0,
+e:`Na fixação da pena de multa, o juiz estabeleceu o número máximo de dias-multa e o valor máximo do dia-multa. Depois, considerando que, pela situação econômica do réu, a multa seria ineficaz embora aplicada no máximo, elevou-a na maior proporção permitida pelo CP. Sendo de R$ 1.500,00 o maior salário mínimo mensal vigente ao tempo do fato, o valor da multa, antes da correção monetária, é de`,
+a:[`R$ 8.100.000,00.`,
+`R$ 2.700.000,00.`,
+`R$ 5.400.000,00.`,
+`R$ 1.620.000,00.`,
+`R$ 540.000,00.`],
+com:`A) Correta: 360 dias-multa (art. 49, caput) vezes 5 salários mínimos por dia (art. 49, § 1º) resultam em 1.800 salários mínimos, ou R$ 2.700.000,00, que podem ser triplicados (art. 60, § 1º), chegando a R$ 8.100.000,00. B) Esqueceu o aumento do art. 60, § 1º. C) Aplicou o dobro, e não o triplo. D) Usou um salário mínimo por dia-multa antes de triplicar. E) Usou um salário mínimo por dia-multa e não aplicou o aumento.`,
+r:['CP, art. 49, caput','CP, art. 49, § 1º','CP, art. 60, § 1º']});
+
+QUESTOES.push({id:166, tema:'Restritivas de direitos e multa', tipo:'me', n:2, c:2,
+e:`Acerca da conversão das penas restritivas de direitos em privativa de liberdade, assinale a alternativa correta.`,
+a:[`A prestação de serviços à comunidade será convertida se o condenado sofrer condenação por outro crime a pena privativa de liberdade, ainda que suspensa a sua execução.`,
+`A interdição temporária de direitos será convertida se o condenado praticar falta grave.`,
+`A limitação de fim de semana será convertida se o condenado se recusar a exercer a atividade determinada pelo juiz.`,
+`Sobrevindo condenação a pena privativa de liberdade por outro crime, a conversão é obrigatória, ainda que seja possível cumprir a pena substitutiva anterior.`,
+`Na conversão por descumprimento injustificado, não se deduz o tempo já cumprido da pena restritiva de direitos.`],
+com:`C) Correta, conforme o art. 181, § 2º, da LEP. A) A conversão pressupõe condenação cuja execução não tenha sido suspensa (LEP, art. 181, § 1º, e). B) Para a interdição, a lei prevê o exercício injustificado do direito interditado e as alíneas a e e do § 1º, não a falta grave (LEP, art. 181, § 3º). D) O juiz da execução pode deixar de converter se for possível cumprir a substitutiva (CP, art. 44, § 5º). E) O tempo cumprido é deduzido (CP, art. 44, § 4º).`,
+r:['LEP, art. 181, § 1º','LEP, art. 181, § 2º','LEP, art. 181, § 3º','CP, art. 44, § 4º','CP, art. 44, § 5º']});
+
+QUESTOES.push({id:167, tema:'Restritivas de direitos e multa', tipo:'me', n:2, c:0,
+e:`Sobre a cobrança e a execução da pena de multa, assinale a alternativa INCORRETA.`,
+a:[`O desconto no vencimento ou salário do condenado pode incidir sobre recursos indispensáveis ao sustento dele e de sua família, desde que limitado a um décimo da remuneração.`,
+`A cobrança mediante desconto no vencimento ou salário é possível quando a multa for aplicada isoladamente, cumulativamente com pena restritiva de direitos ou quando concedida a suspensão condicional da pena.`,
+`O desconto mensal tem como limite máximo a quarta parte da remuneração e como mínimo um décimo.`,
+`Se sobrevém ao condenado doença mental, a execução da pena de multa é suspensa.`,
+`A requerimento do condenado e conforme as circunstâncias, o juiz pode permitir que o pagamento se realize em parcelas mensais.`],
+com:`A) Incorreta: o art. 50, § 2º, do CP veda que o desconto incida sobre recursos indispensáveis ao sustento do condenado e de sua família, sem exceção pelo valor. B) Reproduz o art. 50, § 1º. C) Reproduz o art. 168, I, da LEP. D) Reproduz o art. 52 do CP e o art. 167 da LEP. E) Reproduz o art. 50, caput, do CP.`,
+r:['CP, art. 50, caput','CP, art. 50, § 1º','CP, art. 50, § 2º','CP, art. 52','LEP, art. 167','LEP, art. 168, I']});
+
+QUESTOES.push({id:168, tema:'Restritivas de direitos e multa', tipo:'me', n:2, c:3,
+e:`No que se refere às penas restritivas de direitos e à multa no concurso de crimes, assinale a alternativa correta.`,
+a:[`No concurso de crimes, as multas são somadas e reduzidas, se necessário, ao máximo de 360 dias-multa.`,
+`No concurso formal próprio, a multa sofre a mesma exasperação de um sexto até metade aplicada à pena privativa de liberdade.`,
+`Aplicadas penas restritivas de direitos em concurso material, o condenado as cumprirá sempre sucessivamente.`,
+`No concurso material, aplicada pena privativa de liberdade não suspensa por um dos crimes, é incabível, para os demais, a substituição prevista no art. 44 do CP.`,
+`No concurso material, aplicadas penas de reclusão e de detenção, executa-se primeiro a de detenção.`],
+com:`D) Correta, nos termos do art. 69, § 1º, do CP. A e B) No concurso de crimes, as multas são aplicadas distinta e integralmente (art. 72), sem teto conjunto e sem a exasperação do art. 70. C) Cumprem-se simultaneamente as compatíveis entre si e sucessivamente as demais (art. 69, § 2º). E) Executa-se primeiro a reclusão (art. 69, caput), o que está em linha com o art. 76.`,
+r:['CP, art. 69, caput','CP, art. 69, § 1º','CP, art. 69, § 2º','CP, art. 70','CP, art. 72','CP, art. 76']});
+
+/* Tema: Dosimetria */
+
+QUESTOES.push({id:169, tema:'Dosimetria', tipo:'ce', n:1, c:1,
+e:`Pelo critério trifásico do art. 68 do CP, a pena-base é fixada com atenção às circunstâncias judiciais do art. 59; em seguida, são consideradas as circunstâncias atenuantes e agravantes; por último, as causas de diminuição e de aumento.`,
+com:`A assertiva reproduz o art. 68, caput, do CP. A pegadinha usual inverte a segunda e a terceira fases, colocando as causas de aumento e diminuição antes das agravantes e atenuantes.`,
+r:['CP, art. 68, caput','CP, art. 59']});
+
+QUESTOES.push({id:170, tema:'Dosimetria', tipo:'me', n:1, c:0,
+e:`Segundo o art. 59 do CP, o juiz, atendendo às circunstâncias judiciais, estabelecerá, conforme seja necessário e suficiente para reprovação e prevenção do crime, os itens abaixo, EXCETO`,
+a:[`a concessão do livramento condicional.`,
+`as penas aplicáveis dentre as cominadas.`,
+`a quantidade de pena aplicável, dentro dos limites previstos.`,
+`o regime inicial de cumprimento da pena privativa de liberdade.`,
+`a substituição da pena privativa de liberdade aplicada por outra espécie de pena, se cabível.`],
+com:`A) É a exceção: o livramento condicional é concedido pelo juiz da execução, presentes os requisitos do art. 83 do CP (LEP, art. 131), e não integra o art. 59. B, C, D e E) Correspondem, respectivamente, aos incisos I, II, III e IV do art. 59.`,
+r:['CP, art. 59, I a IV','CP, art. 83','LEP, art. 131']});
+
+QUESTOES.push({id:171, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`No concurso de causas de aumento ou de diminuição previstas na Parte Geral do CP, pode o juiz limitar-se a um só aumento ou a uma só diminuição, prevalecendo, todavia, a causa que mais aumente ou diminua.`,
+com:`O art. 68, parágrafo único, do CP refere-se às causas previstas na Parte Especial. Trata-se de troca de expressão. Por isso, uma causa da Parte Geral, como a diminuição da tentativa, não entra nessa faculdade e deve ser aplicada.`,
+r:['CP, art. 68, parágrafo único','CP, art. 14, parágrafo único']});
+
+QUESTOES.push({id:172, tema:'Dosimetria', tipo:'me', n:3, c:4,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Em roubo praticado com uma majorante do § 2º do art. 157 do CP (concurso de pessoas) e com emprego de arma de fogo (art. 157, § 2º-A, I), a pena-base foi fixada no mínimo legal de 6 anos de reclusão, sem agravantes ou atenuantes. Valendo-se da faculdade do parágrafo único do art. 68 do CP, o juiz aplicou uma só causa de aumento. A pena definitiva, corretamente calculada, é de`,
+a:[`8 anos.`,
+`9 anos.`,
+`13 anos e 4 meses.`,
+`12 anos.`,
+`10 anos.`],
+com:`E) Correta: ao aplicar um só aumento, prevalece a causa que mais aumente (art. 68, parágrafo único), isto é, 2/3 do § 2º-A: 72 meses mais 48 meses resultam em 120 meses, ou 10 anos. A) Aplicou 1/3, contrariando a prevalência da causa mais grave. B) Aplicou a metade do § 2º. C) Aplicou as duas causas em cascata, o que o juiz optou por não fazer. D) Somou as frações de 1/3 e 2/3.`,
+r:['CP, art. 68, parágrafo único','CP, art. 157, § 2º','CP, art. 157, § 2º-A, I']});
+
+QUESTOES.push({id:173, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`Em 2024, a Terceira Seção do STJ revisou a Súmula 231 para admitir que a atenuante da confissão espontânea conduza a pena abaixo do mínimo legal na segunda fase da dosimetria.`,
+com:`Em 14/08/2024, no REsp 1.869.764/MS, a Terceira Seção manteve a Súmula 231, invocando o Tema 158 do STF como precedente vinculante: a atenuante genérica não pode conduzir a pena abaixo do mínimo legal. O Tema 190 do STJ, repetitivo afim, também afirma que o critério trifásico não permite extrapolar os marcos abstratos.`,
+r:['STJ, Súmula 231','STF, Tema 158','STJ, Tema 190']});
+
+QUESTOES.push({id:174, tema:'Dosimetria', tipo:'ce', n:3, c:1,
+e:`Em homicídio simples tentado, o juiz fixou a pena-base no mínimo legal de 6 anos de reclusão e reconheceu a atenuante da menoridade relativa. Na terceira fase, aplicou a diminuição máxima da tentativa. A pena definitiva correta é de 2 anos de reclusão.`,
+com:`Na segunda fase, a atenuante não pode levar a pena abaixo de 6 anos (Súmula 231 do STJ; Tema 158 do STF). Na terceira, a redução de 2/3 incide sobre 72 meses e resulta em 24 meses, ou 2 anos. A pegadinha é supor que a Súmula 231 impede também que a causa de diminuição leve a pena abaixo do mínimo, o que não ocorre.`,
+r:['STJ, Súmula 231','STF, Tema 158','CP, art. 65, I','CP, art. 14, parágrafo único','CP, art. 68']});
+
+QUESTOES.push({id:175, tema:'Dosimetria', tipo:'me', n:3, c:2,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Em condenação por homicídio simples consumado (pena de 6 a 20 anos), o juiz fixou a pena-base em 7 anos de reclusão. Na segunda fase, reconheceu a confissão espontânea e adotou a fração de 1/6 para a atenuante. Na terceira fase, reconheceu uma causa de diminuição da Parte Especial, aplicada na fração de 1/6. A pena definitiva é de`,
+a:[`6 anos.`,
+`4 anos, 10 meses e 10 dias.`,
+`5 anos.`,
+`4 anos.`,
+`5 anos e 10 meses.`],
+com:`C) Correta: 84 meses reduzidos de 1/6 dariam 70 meses, abaixo do mínimo; pela Súmula 231 do STJ, a pena intermediária fica em 72 meses; na terceira fase, 72 meses reduzidos de 1/6 resultam em 60 meses, ou 5 anos. A) Deixou de aplicar a causa de diminuição. B) Rompeu o mínimo na segunda fase (70 meses reduzidos de 1/6). D) Somou as duas frações sobre o mínimo. E) Rompeu o mínimo com a atenuante e ignorou a terceira fase.`,
+r:['STJ, Súmula 231','STF, Tema 158','CP, art. 65, III, d','CP, art. 68']});
+
+QUESTOES.push({id:176, tema:'Dosimetria', tipo:'me', n:3, c:1,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Em furto qualificado tentado (art. 155, § 4º, do CP, pena de 2 a 8 anos), a pena-base foi fixada em 3 anos de reclusão. O réu é reincidente, com uma única condenação anterior apta a gerar reincidência, e confessou plenamente a autoria. Na terceira fase, o juiz reduziu a pena de 1/3 pela tentativa. Seguindo a tese do Tema 585 do STJ e adotando 1/6 como fração para cada circunstância legal da segunda fase, a pena definitiva é de`,
+a:[`2 anos e 4 meses.`,
+`2 anos.`,
+`1 ano e 8 meses.`,
+`3 anos.`,
+`1 ano.`],
+com:`B) Correta: o Tema 585 admite a compensação integral entre confissão e reincidência, salvo multirreincidência; a pena intermediária fica em 36 meses, que, reduzidos de 1/3, resultam em 24 meses. A) Fez a reincidência preponderar (42 meses reduzidos de 1/3). C) Aplicou só a atenuante (30 meses reduzidos de 1/3). D) Esqueceu a tentativa. E) Reduziu 2/3, e não 1/3.`,
+r:['STJ, Tema 585','CP, art. 61, I','CP, art. 65, III, d','CP, art. 67','CP, art. 14, parágrafo único','CP, art. 155, § 4º']});
+
+QUESTOES.push({id:177, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`Réu com três condenações anteriores definitivas, todas aptas a gerar reincidência, confessou espontaneamente o crime. Fixada a pena-base em 4 anos, o juiz compensou integralmente a confissão com a reincidência e, na terceira fase, aplicou aumento de 1/3, chegando a 5 anos e 4 meses. Esse procedimento está de acordo com a tese revisada do Tema 585 do STJ.`,
+com:`A conta está certa (48 meses mais 1/3 resultam em 64 meses), mas o erro é jurídico. Na multirreincidência, a tese revisada do Tema 585 manda reconhecer a preponderância da reincidência (CP, art. 67), admitindo apenas compensação proporcional com a confissão, e não integral.`,
+r:['STJ, Tema 585','CP, art. 67','CP, art. 61, I']});
+
+QUESTOES.push({id:178, tema:'Dosimetria', tipo:'ce', n:3, c:1,
+e:`Réu reincidente específico, com uma única condenação anterior, confessou plenamente o crime. Fixada a pena-base em 5 anos e inexistindo outras circunstâncias legais, o juiz compensou integralmente a agravante com a atenuante e, na terceira fase, aplicou causa de aumento de 1/3, fixando a pena definitiva em 6 anos e 8 meses. A dosimetria está correta.`,
+com:`Pelo Tema 585 do STJ, a compensação integral entre confissão e reincidência é possível "seja ela específica ou não", ficando a ressalva apenas para a multirreincidência. A pena intermediária permanece em 60 meses, e o aumento de 1/3 leva a 80 meses, isto é, 6 anos e 8 meses.`,
+r:['STJ, Tema 585','CP, art. 61, I','CP, art. 65, III, d','CP, art. 68']});
+
+QUESTOES.push({id:179, tema:'Dosimetria', tipo:'ce', n:2, c:1,
+e:`Réu com duas condenações definitivas anteriores, distintas e aptas a gerar reincidência, pode ter uma delas valorada como maus antecedentes, na primeira fase, e a outra como agravante da reincidência, na segunda; não se admite, porém, que a condenação não usada para a reincidência sirva para desabonar a personalidade ou a conduta social.`,
+com:`A Súmula 241 do STJ veda que a mesma reincidência seja usada como agravante e como circunstância judicial, mas aqui são condenações diferentes. Pelo Tema 1.077 do STJ, a condenação não usada para a reincidência só pode ser valorada na primeira fase a título de antecedentes, nunca para desabonar personalidade ou conduta social.`,
+r:['STJ, Súmula 241','STJ, Tema 1.077','CP, art. 59','CP, art. 61, I']});
+
+QUESTOES.push({id:180, tema:'Dosimetria', tipo:'ce', n:1, c:0,
+e:`Ações penais em curso não podem ser utilizadas para caracterizar a reincidência, mas, segundo o STJ, podem ser valoradas como maus antecedentes para agravar a pena-base.`,
+com:`A Súmula 444 do STJ veda a utilização de inquéritos policiais e ações penais em curso para agravar a pena-base. A primeira parte está certa, pois a reincidência exige condenação anterior transitada em julgado (CP, art. 63).`,
+r:['STJ, Súmula 444','CP, art. 63','CP, art. 59']});
+
+QUESTOES.push({id:181, tema:'Dosimetria', tipo:'ce', n:1, c:1,
+e:`Segundo o STJ, a folha de antecedentes criminais é documento suficiente para comprovar tanto os maus antecedentes quanto a reincidência.`,
+com:`A assertiva reproduz a Súmula 636 do STJ. Ponto de atenção: a súmula trata da prova; continua indispensável que a condenação anterior tenha transitado em julgado antes do novo crime para gerar reincidência (CP, art. 63).`,
+r:['STJ, Súmula 636','CP, art. 63']});
+
+QUESTOES.push({id:182, tema:'Dosimetria', tipo:'me', n:2, c:4,
+e:`Sobre a primeira fase da dosimetria, assinale a alternativa correta.`,
+a:[`Inquéritos policiais em curso podem justificar a exasperação da pena-base a título de conduta social.`,
+`A mesma condenação anterior pode ser usada como maus antecedentes na primeira fase e como reincidência na segunda, desde que o juiz fundamente.`,
+`A reincidência, por ser circunstância preponderante, é valorada na primeira fase, ao lado dos antecedentes.`,
+`A comprovação dos maus antecedentes exige certidão cartorária do processo anterior, sendo insuficiente a folha de antecedentes.`,
+`Entre as circunstâncias do art. 59 do CP estão a culpabilidade, os antecedentes, a conduta social e a personalidade do agente, bem como os motivos, as circunstâncias e as consequências do crime.`],
+com:`E) Correta: enumera circunstâncias judiciais expressamente previstas no art. 59 do CP. A) A Súmula 444 do STJ veda o uso de inquéritos e ações em curso para agravar a pena-base. B) A Súmula 241 do STJ proíbe esse bis in idem. C) A reincidência é agravante (art. 61, I), aplicada na segunda fase; sua preponderância (art. 67) opera no concurso de agravantes e atenuantes. D) A Súmula 636 do STJ considera suficiente a folha de antecedentes.`,
+r:['CP, art. 59','STJ, Súmula 444','STJ, Súmula 241','CP, art. 61, I','CP, art. 67','STJ, Súmula 636']});
+
+QUESTOES.push({id:183, tema:'Dosimetria', tipo:'ce', n:1, c:0,
+e:`Ressalvado o crime que envolva violência sexual contra a mulher, é circunstância que sempre atenua a pena ser o agente menor de 21 anos na data do fato ou maior de 70 anos na data do fato.`,
+com:`O art. 65, I, do CP considera a idade de 70 anos na data da sentença, e não na data do fato. A menoridade relativa, sim, é aferida na data do fato. Lembre ainda da ressalva introduzida pela Lei 15.160/2025 para crimes que envolvam violência sexual contra a mulher.`,
+r:['CP, art. 65, I']});
+
+QUESTOES.push({id:184, tema:'Dosimetria', tipo:'ce', n:2, c:1,
+e:`Agente com 19 anos na data do fato, condenado por crime que envolveu violência sexual contra a mulher, praticado em 2026, não faz jus à atenuante da menoridade relativa, em razão da ressalva incluída no art. 65, I, do CP pela Lei 15.160/2025.`,
+com:`A redação atual do art. 65, I, termina com "salvo se o crime envolver violência sexual contra a mulher". Como o fato é posterior à lei, a ressalva incide. Para fatos anteriores, a lei mais gravosa não retroage (CF, art. 5º, XL).`,
+r:['CP, art. 65, I','CF, art. 5º, XL']});
+
+QUESTOES.push({id:185, tema:'Dosimetria', tipo:'ce', n:2, c:1,
+e:`Ter o agente cometido o crime nas dependências de instituição de ensino passou a ser circunstância agravante genérica com a Lei 15.159/2025, aplicável quando essa circunstância não constituir nem qualificar o crime.`,
+com:`A Lei 15.159/2025 incluiu a alínea m no art. 61, II, do CP, e o caput do art. 61 ressalva os casos em que a circunstância constitui ou qualifica o crime. A mesma lei incluiu entre os hediondos a lesão corporal gravíssima e a seguida de morte praticadas nas dependências de instituição de ensino. Por ser mais gravosa, a agravante não alcança fatos anteriores (CF, art. 5º, XL).`,
+r:['CP, art. 61, II, m','CP, art. 61, caput','Lei 8.072/1990, art. 1º, I-A, c','CF, art. 5º, XL']});
+
+QUESTOES.push({id:186, tema:'Dosimetria', tipo:'me', n:1, c:1,
+e:`Nos termos do art. 62 do CP, no concurso de pessoas, a pena será ainda agravada em relação ao agente que`,
+a:[`apenas auxilia materialmente os demais agentes, sem dirigir a atividade deles.`,
+`executa o crime, ou nele participa, mediante paga ou promessa de recompensa.`,
+`é instigado a cometer o crime por pessoa sujeita à sua autoridade.`,
+`comete o crime sob coação a que podia resistir.`,
+`participa do crime por motivo de relevante valor moral.`],
+com:`B) Correta: art. 62, IV, do CP. A) O art. 62, I, agrava a pena de quem promove, organiza a cooperação ou dirige a atividade dos demais, não de quem só auxilia. C) Inverte o art. 62, III, que agrava a pena de quem instiga ou determina alguém sujeito à sua autoridade. D) Quem sofre coação resistível tem a pena atenuada (art. 65, III, c); agrava-se a pena de quem coage (art. 62, II). E) É atenuante (art. 65, III, a).`,
+r:['CP, art. 62','CP, art. 65, III, a','CP, art. 65, III, c']});
+
+QUESTOES.push({id:187, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`No concurso de agravantes e atenuantes, a pena deve aproximar-se do limite indicado pelas circunstâncias preponderantes, entendendo-se como tais as que resultam das consequências do crime, da personalidade do agente e da reincidência.`,
+com:`O art. 67 do CP aponta como preponderantes as circunstâncias que resultam dos motivos determinantes do crime, da personalidade do agente e da reincidência. As consequências do crime são circunstância judicial do art. 59, e não critério de preponderância.`,
+r:['CP, art. 67','CP, art. 59']});
+
+QUESTOES.push({id:188, tema:'Dosimetria', tipo:'me', n:1, c:4,
+e:`Constitui circunstância atenuante prevista no art. 65, III, do CP ter o agente`,
+a:[`cometido o crime sob coação irresistível.`,
+`confessado espontaneamente a autoria do crime perante a vítima.`,
+`reparado o dano após o julgamento.`,
+`cometido o crime sob a influência de multidão em tumulto, ainda que o tenha provocado.`,
+`cometido o crime em cumprimento de ordem de autoridade superior.`],
+com:`E) Correta: art. 65, III, c. A) A atenuante trata da coação "a que podia resistir". B) A confissão deve ser feita perante a autoridade (alínea d). C) A reparação deve ocorrer antes do julgamento (alínea b). D) A alínea e exige que o agente não tenha provocado o tumulto.`,
+r:['CP, art. 65, III']});
+
+QUESTOES.push({id:189, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`De acordo com a redação vigente da Súmula 545 do STJ, o réu fará jus à atenuante da confissão espontânea apenas quando a confissão for utilizada para a formação do convencimento do julgador.`,
+com:`Essa era a redação anterior. Revisada em 2025 no julgamento do Tema 1.194, a Súmula 545 passou a dizer que a confissão possibilita a atenuação do art. 65, III, d, "independentemente de ser utilizada na formação do convencimento do julgador".`,
+r:['STJ, Súmula 545','STJ, Tema 1.194','CP, art. 65, III, d']});
+
+QUESTOES.push({id:190, tema:'Dosimetria', tipo:'ce', n:2, c:1,
+e:`Segundo a tese do Tema 1.194 do STJ, a confissão espontânea pode atenuar a pena mesmo que existam outras provas suficientes da autoria; havendo retratação, a atenuante ainda incide se a confissão tiver servido à apuração dos fatos.`,
+com:`A tese afirma que a atenuante incide independentemente de uso no convencimento e mesmo com outras provas suficientes, desde que não haja retratação, exceto se a confissão tiver servido à apuração dos fatos. Atenção à modulação: os efeitos prejudiciais aos réus alcançam apenas fatos posteriores à publicação do acórdão.`,
+r:['STJ, Tema 1.194','CP, art. 65, III, d']});
+
+QUESTOES.push({id:191, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`Conforme a redação atual da Súmula 630 do STJ, no tráfico de drogas, se o acusado admite a posse da droga para uso próprio, mas nega a traficância, não incide a atenuante da confissão espontânea.`,
+com:`A redação revisada em 2025 (Tema 1.194) prevê que, nesse caso, a atenuante incide, mas "em proporção inferior à que seria devida no caso de confissão plena". A redação anterior é que exigia o reconhecimento da traficância.`,
+r:['STJ, Súmula 630','STJ, Tema 1.194','CP, art. 65, III, d']});
+
+QUESTOES.push({id:192, tema:'Dosimetria', tipo:'me', n:3, c:3,
+e:`A respeito da atenuante da confissão espontânea, à luz da tese firmada pelo STJ no Tema 1.194, assinale a alternativa correta.`,
+a:[`A atenuante só incide se a confissão tiver sido utilizada na formação do convencimento do julgador.`,
+`A confissão retratada nunca autoriza a atenuação da pena.`,
+`Se o réu admite o fato, mas alega excludente de ilicitude, a atenuação fica integralmente afastada.`,
+`Quando o fato confessado caracterizar excludente da ilicitude, a atenuação deve ser aplicada em menor proporção e não pode ser considerada preponderante no concurso com agravantes.`,
+`Os efeitos prejudiciais aos réus decorrentes da tese alcançam todos os processos em curso, inclusive por fatos anteriores à publicação do acórdão.`],
+com:`D) Correta: item 2 da tese do Tema 1.194, que repercute no art. 67 do CP. A) Reproduz a redação superada da Súmula 545. B) A confissão retratada ainda atenua se tiver servido à apuração dos fatos. C) A atenuação não é afastada, apenas reduzida. E) A modulação limita os efeitos prejudiciais aos fatos posteriores à publicação do acórdão.`,
+r:['STJ, Tema 1.194','STJ, Súmula 545','CP, art. 65, III, d','CP, art. 67']});
+
+QUESTOES.push({id:193, tema:'Dosimetria', tipo:'ce', n:2, c:0,
+e:`Segundo o STJ, a reincidência específica, por si só, autoriza o agravamento da pena em fração superior a 1/6, dispensada fundamentação adicional baseada em dados concretos.`,
+com:`Pelo Tema 1.172 do STJ, a reincidência específica como único fundamento só justifica fração mais gravosa que 1/6 "em casos excepcionais e mediante detalhada fundamentação baseada em dados concretos do caso". A assertiva inverte a regra.`,
+r:['STJ, Tema 1.172','CP, art. 61, I']});
+
+QUESTOES.push({id:194, tema:'Dosimetria', tipo:'ce', n:3, c:1,
+e:`Condenado anteriormente obteve suspensão condicional da pena, com período de prova de 2 anos iniciado em março de 2018 e encerrado, sem revogação, em março de 2020, quando foi declarada extinta a pena. Se ele cometer novo crime em abril de 2024, não será reincidente.`,
+com:`Pelo art. 64, I, do CP, no prazo de cinco anos é computado o período de prova da suspensão, se não houver revogação. Contado desde março de 2018, o intervalo até abril de 2024 supera cinco anos. A pegadinha é contar apenas a partir da extinção (março de 2020), o que daria pouco mais de quatro anos e levaria à conclusão errada.`,
+r:['CP, art. 64, I','CP, art. 63']});
+
+QUESTOES.push({id:195, tema:'Dosimetria', tipo:'me', n:2, c:1,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Em roubo com duas majorantes do § 2º do art. 157 do CP, a pena-base foi fixada em 6 anos de reclusão, sem circunstâncias legais na segunda fase. Na terceira fase, o juiz elevou a pena de metade, chegando a 9 anos, com a única justificativa de que havia duas majorantes.`,
+a:[`A decisão está correta, pois o número de majorantes basta para justificar a fração máxima.`,
+`A fundamentação é insuficiente, segundo a Súmula 443 do STJ; aplicada a fração mínima de 1/3, a pena seria de 8 anos.`,
+`A decisão está correta, porque o art. 68, parágrafo único, do CP impõe a soma das frações de cada majorante.`,
+`A fundamentação é insuficiente; aplicada a fração de 1/6, a pena seria de 7 anos.`,
+`A pena deveria ser de 10 anos, pois a pluralidade de majorantes impõe o aumento de 2/3.`],
+com:`B) Correta: a Súmula 443 do STJ exige fundamentação concreta e afirma que não basta a mera indicação do número de majorantes; com a fração mínima do § 2º, 72 meses mais 1/3 resultam em 96 meses, ou 8 anos. A) Contraria a súmula. C) O art. 68, parágrafo único, trata da faculdade de aplicar um só aumento, não de somar frações. D) A fração mínima do § 2º é 1/3. E) O aumento de 2/3 é o do § 2º-A, I, não da pluralidade de majorantes do § 2º.`,
+r:['STJ, Súmula 443','CP, art. 68, parágrafo único','CP, art. 157, § 2º','CP, art. 157, § 2º-A, I']});
+
+QUESTOES.push({id:196, tema:'Dosimetria', tipo:'me', n:3, c:0,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Em condenação por tráfico de drogas (Lei 11.343/2006, art. 33, caput, pena de 5 a 15 anos), a pena-base foi fixada em 6 anos de reclusão. O réu confessou plenamente o tráfico, e o juiz adotou a fração de 1/6 para a atenuante. Na terceira fase, reconheceu o tráfico privilegiado e aplicou a redução de metade. A pena definitiva é de`,
+a:[`2 anos e 6 meses.`,
+`3 anos.`,
+`1 ano e 8 meses.`,
+`5 anos.`,
+`2 anos.`],
+com:`A) Correta: 72 meses reduzidos de 1/6 resultam em 60 meses, exatamente o mínimo, sem ofensa à Súmula 231 do STJ; na terceira fase, a metade de 60 meses é 30 meses. B) Ignorou a atenuante. C) Aplicou 2/3 sobre 5 anos, fração diferente da escolhida. D) Ignorou a causa de diminuição do art. 33, § 4º. E) Somou as frações de 1/6 e 1/2 sobre a pena-base.`,
+r:['Lei 11.343/2006, art. 33, § 4º','CP, art. 65, III, d','CP, art. 68','STJ, Súmula 231']});
+
+QUESTOES.push({id:197, tema:'Dosimetria', tipo:'me', n:3, c:3,
+e:`Adotando-se o método sucessivo (cada causa incide sobre o resultado da anterior), e considerando a situação hipotética, assinale a alternativa correta. Em crime cuja pena cominada é de 4 a 12 anos de reclusão, o juiz fixou a pena-base em 6 anos e reconheceu uma agravante, aplicando a fração de 1/6. Na terceira fase, reconheceu uma causa de aumento de metade e a tentativa, com redução de 1/3. A pena definitiva é de`,
+a:[`8 anos e 2 meses.`,
+`10 anos e 6 meses.`,
+`6 anos.`,
+`7 anos.`,
+`4 anos e 8 meses.`],
+com:`D) Correta: pelo método sucessivo indicado no enunciado, 72 meses mais 1/6 resultam em 84; mais metade, 126; menos 1/3, 84 meses, ou 7 anos. A) Compensou as frações (1/2 menos 1/3) e aplicou 1/6 sobre 84 meses. B) Esqueceu a tentativa. C) Esqueceu a agravante. E) Esqueceu a causa de aumento.`,
+r:['Doutrina','CP, art. 68','CP, art. 14, parágrafo único']});
+
+QUESTOES.push({id:198, tema:'Dosimetria', tipo:'me', n:3, c:1,
+e:`Considerando a situação hipotética, assinale a alternativa correta. Fixada a pena intermediária em 6 anos de reclusão, o juiz reconheceu, na terceira fase, duas causas de diminuição previstas na Parte Especial (uma de 1/6 e outra de 1/3) e a tentativa, com redução de metade. Valendo-se da faculdade do art. 68, parágrafo único, do CP, aplicou uma só das diminuições da Parte Especial, aplicando as frações de forma sucessiva. A pena definitiva é de`,
+a:[`3 anos.`,
+`2 anos.`,
+`2 anos e 6 meses.`,
+`4 anos.`,
+`1 ano e 8 meses.`],
+com:`B) Correta: entre as causas da Parte Especial, prevalece a que mais diminui (1/3), e a tentativa, por estar na Parte Geral, incide de qualquer modo: 72 meses menos 1/3 resultam em 48, e a metade de 48 é 24 meses. A) Tratou a tentativa como se integrasse a faculdade e aplicou só ela. C) Escolheu a diminuição menor (1/6). D) Deixou de aplicar a tentativa. E) Aplicou as três diminuições.`,
+r:['CP, art. 68, parágrafo único','CP, art. 14, parágrafo único']});
+
+QUESTOES.push({id:199, tema:'Dosimetria', tipo:'me', n:3, c:4,
+e:`Segundo a doutrina e a jurisprudência sobre os limites de cada fase da dosimetria, considere que a pena provisória da segunda fase não pode ultrapassar o máximo cominado (Tema 190 do STJ) e que as causas de aumento da terceira fase podem ultrapassar esse máximo. Considere, ainda, a situação hipotética. Em crime cuja pena cominada é de 1 a 4 anos de reclusão, o juiz fixou a pena-base no máximo legal de 4 anos, com base em circunstâncias judiciais concretamente desfavoráveis. Na segunda fase, reconheceu a agravante da reincidência e, na terceira, uma causa de aumento de 1/3. A pena definitiva é de`,
+a:[`4 anos.`,
+`6 anos, 2 meses e 20 dias.`,
+`4 anos e 8 meses.`,
+`6 anos.`,
+`5 anos e 4 meses.`],
+com:`E) Correta: na segunda fase, a agravante não pode ultrapassar o máximo cominado (Tema 190 do STJ, em linha com o Tema 158 do STF), e a pena intermediária fica em 48 meses; pela premissa do enunciado, a terceira fase não se submete ao máximo cominado, e 48 meses mais 1/3 resultam em 64 meses. A) Supôs que a terceira fase também é limitada pelo máximo. B) Ultrapassou o máximo na segunda fase (56 meses) e depois aumentou 1/3. C) Ultrapassou o máximo com a agravante e ignorou a terceira fase. D) Somou frações sobre a pena-base.`,
+r:['STJ, Tema 190','STF, Tema 158','CP, art. 61, I','CP, art. 68','Doutrina']});
+
+QUESTOES.push({id:200, tema:'Dosimetria', tipo:'me', n:2, c:2,
+e:`Segundo a doutrina, sobre a distinção entre qualificadoras, causas de aumento e agravantes genéricas, assinale a alternativa correta.`,
+a:[`A qualificadora incide na terceira fase da dosimetria, por fração fixada em lei.`,
+`As agravantes genéricas têm fração de aumento expressamente fixada no CP, de 1/6.`,
+`A qualificadora estabelece novos limites mínimo e máximo de pena, a partir dos quais se fixa a pena-base.`,
+`A causa de aumento é considerada na primeira fase, como circunstância judicial desfavorável.`,
+`A circunstância que qualifica o crime pode ser novamente valorada como agravante genérica, se também estiver prevista no art. 61.`],
+com:`C) Correta: a qualificadora cria novo tipo derivado com novos limites, como o furto qualificado (2 a 8 anos) em relação ao simples (1 a 6 anos), e a pena-base é fixada dentro deles. A) Quem incide na terceira fase por fração é a causa de aumento. B) O CP não fixa fração para agravantes; o art. 68 apenas as situa na segunda fase. D) A causa de aumento é da terceira fase. E) O art. 61, caput, só aplica as agravantes "quando não constituem ou qualificam o crime".`,
+r:['Doutrina','CP, art. 61, caput','CP, art. 68','CP, art. 155, caput','CP, art. 155, § 4º']});
+
+/* Tema: Concurso de crimes e limite de penas */
+
+QUESTOES.push({id:201, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:2,
+e:`Mediante uma só ação, sem desígnios autônomos, o agente praticou dois crimes. Na dosimetria, o juiz fixou para o crime mais grave a pena de 1 ano e para o outro a pena de 1 mês, e aplicou ao concurso formal a fração mínima prevista em lei. Considerando a situação hipotética, a pena definitiva deve ser de`,
+a:[`1 ano, pois no concurso formal próprio aplica-se apenas a pena mais grave, sem aumento.`,`1 ano e 2 meses, resultado do aumento de 1/6 sobre a pena mais grave, sem outro limite.`,`1 ano e 1 mês, pois a pena exasperada não pode exceder a que resultaria da soma das penas.`,`1 ano e 6 meses, pois, havendo dois crimes, o aumento deve ser sempre de metade.`,`1 ano, 3 meses e 5 dias, pois o aumento de 1/6 deve incidir sobre a soma das penas.`],
+com:`A exasperação de 1/6 sobre 1 ano daria 1 ano e 2 meses, mas a soma das penas é de 1 ano e 1 mês; pelo parágrafo único do art. 70, a pena não pode exceder a que seria cabível pelo art. 69 (cúmulo material benéfico). A) ignora o aumento obrigatório ("aumentada, em qualquer caso"). B) esquece o limite do parágrafo único. D) a lei prevê aumento de 1/6 até metade, e o enunciado fixou a fração mínima. E) o aumento incide sobre a pena mais grave, não sobre a soma.`,
+r:['CP, art. 70','CP, art. 69']});
+
+QUESTOES.push({id:202, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:0,
+e:`Com um único disparo, dado com a intenção declarada de atingir duas pessoas determinadas, o agente praticou dois crimes dolosos. O juiz reconheceu desígnios autônomos e fixou, para cada crime, a pena definitiva de 6 anos de reclusão. O réu é primário. Assinale a alternativa que indica corretamente a pena total e o regime inicial.`,
+a:[`12 anos de reclusão, em regime inicial fechado.`,`7 anos de reclusão, em regime inicial semiaberto, pela exasperação de 1/6.`,`9 anos de reclusão, em regime inicial fechado, pela exasperação de metade.`,`12 anos de reclusão, em regime inicial semiaberto, por ser o réu primário.`,`6 anos de reclusão, em regime inicial semiaberto, pela absorção de um crime pelo outro.`],
+com:`Ação dolosa com desígnios autônomos caracteriza o concurso formal impróprio, e as penas aplicam-se cumulativamente, como no art. 69: 6 + 6 = 12 anos. Pena superior a 8 anos impõe o regime inicial fechado (art. 33, § 2º, a). B) e C) aplicam a exasperação do concurso formal próprio. D) a primariedade não afasta o fechado obrigatório acima de 8 anos. E) não há absorção entre crimes autônomos.`,
+r:['CP, art. 70','CP, art. 69','CP, art. 33, § 2º, a']});
+
+QUESTOES.push({id:203, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:3,
+e:`Em continuidade delitiva, o agente praticou cinco furtos simples. Para cada um deles, o juiz fixou a pena de 1 ano e 3 meses de reclusão. Aplicando o critério de fração da Súmula 659 do STJ, a pena privativa de liberdade resultante do crime continuado é de`,
+a:[`1 ano, 5 meses e 15 dias.`,`1 ano e 6 meses.`,`2 anos e 1 mês.`,`1 ano e 8 meses.`,`6 anos e 3 meses.`],
+com:`Penas idênticas: toma-se uma delas (15 meses) e aplica-se o aumento do art. 71; pela Súmula 659, cinco infrações levam à fração de 1/3, ou seja, 15 + 5 = 20 meses (1 ano e 8 meses). A) usou 1/6, fração de duas infrações. B) usou 1/5, fração de três infrações. C) usou 2/3, reservado a sete ou mais infrações. E) somou as penas, como no concurso material.`,
+r:['CP, art. 71','STJ, Súmula 659']});
+
+QUESTOES.push({id:204, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:3, c:0,
+e:`Em continuidade delitiva, o agente praticou dois roubos com grave ameaça contra vítimas diferentes, com penas fixadas em 6 e 7 anos. Pela regra do crime continuado específico, o juiz poderá, fundamentadamente, elevar a pena até 21 anos, triplo da pena mais grave.`,
+com:`A pegadinha está no limite. O art. 71, parágrafo único, permite aumentar até o triplo, mas manda observar o parágrafo único do art. 70: a pena não pode exceder a que resultaria do concurso material. A soma das penas é 13 anos, que é o teto efetivo no caso, e não 21 anos.`,
+r:['CP, art. 71, parágrafo único','CP, art. 70, parágrafo único','CP, art. 69']});
+
+QUESTOES.push({id:205, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:1, c:1,
+e:`No concurso material, aplicadas cumulativamente penas de reclusão e de detenção, executa-se primeiro a de reclusão.`,
+com:`É a letra da parte final do caput do art. 69. A regra conversa com o art. 76, segundo o qual, no concurso de infrações, executa-se primeiramente a pena mais grave. A inversão (executar primeiro a detenção) é a pegadinha comum.`,
+r:['CP, art. 69','CP, art. 76']});
+
+QUESTOES.push({id:206, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:2, c:0,
+e:`No concurso material, ainda que um dos crimes tenha recebido pena privativa de liberdade não suspensa, nada impede que as penas dos demais crimes sejam substituídas por restritivas de direitos, desde que preenchidos os requisitos do art. 44 do CP.`,
+com:`O art. 69, § 1º, dispõe o contrário: se a um dos crimes foi aplicada pena privativa de liberdade não suspensa, é incabível, para os demais, a substituição do art. 44. A ressalva suprimida é a lógica do dispositivo, pois não faz sentido cumprir pena em estabelecimento e, ao mesmo tempo, restritivas incompatíveis.`,
+r:['CP, art. 69, § 1º','CP, art. 44']});
+
+QUESTOES.push({id:207, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:1, c:1,
+e:`No concurso material, quando forem aplicadas penas restritivas de direitos, o condenado cumprirá simultaneamente as que forem compatíveis entre si e sucessivamente as demais.`,
+com:`Reproduz o art. 69, § 2º. Atenção: não há regra de cumprimento sempre sucessivo nem sempre simultâneo; o critério é a compatibilidade entre as restritivas.`,
+r:['CP, art. 69, § 2º']});
+
+QUESTOES.push({id:208, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:1, c:0,
+e:`No concurso material de crimes, as penas de multa não se somam: aplica-se apenas a multa do crime mais grave, aumentada de um sexto até a metade.`,
+com:`O art. 72 determina que, no concurso de crimes, as penas de multa são aplicadas distinta e integralmente. A assertiva troca a regra da multa pela exasperação do concurso formal (art. 70), que se refere às penas privativas de liberdade.`,
+r:['CP, art. 72','CP, art. 70']});
+
+QUESTOES.push({id:209, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:4,
+e:`João é denunciado por dois furtos simples (CP, art. 155, caput, reclusão de 1 a 6 anos, e multa) praticados em continuidade delitiva. Quanto à suspensão condicional do processo (Lei 9.099/1995, art. 89), assinale a alternativa que apresenta a solução e o fundamento corretos.`,
+a:[`Cabe a proposta, pois a pena mínima de cada furto, isoladamente considerada, é igual a 1 ano.`,`Cabe a proposta, pois o aumento do crime continuado não é computado para fins de benefícios processuais.`,`Não cabe a proposta, pois a soma das penas mínimas dos dois furtos alcança 2 anos.`,`Não cabe a proposta, pois a suspensão condicional do processo é vedada em qualquer caso de crime continuado.`,`Não cabe a proposta, pois a pena mínima somada ao aumento mínimo de 1/6 resulta em 1 ano e 2 meses.`],
+com:`Pela Súmula 723 do STF, soma-se a pena mínima da infração mais grave ao aumento mínimo de 1/6; aqui, 1 ano + 2 meses = 1 ano e 2 meses, acima do limite de 1 ano do art. 89. A) e B) desconsideram o aumento, contra a súmula. C) chega à conclusão certa por fundamento errado: no crime continuado não se somam as penas mínimas. D) generaliza; se o resultado não superasse 1 ano, o benefício seria cabível.`,
+r:['STF, Súmula 723','Lei 9.099/1995, art. 89','CP, art. 71']});
+
+QUESTOES.push({id:210, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:2, c:1,
+e:`Sobrevindo condenação por fato posterior ao início do cumprimento da pena, far-se-á nova unificação, desprezando-se, para esse fim, o período de pena já cumprido.`,
+com:`É a letra do art. 75, § 2º. O caput do art. 75 limita o tempo de cumprimento das penas privativas de liberdade a 40 anos (Lei 13.964/2019), e o § 1º manda unificar as penas cuja soma ultrapasse esse limite. O § 2º trata da condenação por fato posterior ao início do cumprimento: faz-se nova unificação, sem considerar a pena já cumprida.`,
+r:['CP, art. 75, § 2º','CP, art. 75, § 1º','CP, art. 75']});
+
+QUESTOES.push({id:211, tema:'Concurso de crimes e limite de penas', tipo:'me', n:2, c:1,
+e:`Pedro foi condenado, em processos diversos, a penas que somam 70 anos de reclusão, unificadas para atender ao limite do art. 75 do CP. Os prazos para livramento condicional e para progressão de regime devem ser calculados`,
+a:[`sobre 40 anos, pois a pena unificada é a base de cálculo de todos os benefícios da execução.`,`sobre 70 anos, pois a pena unificada para atender ao limite legal não é considerada para outros benefícios.`,`sobre 30 anos, pois a Súmula 715 do STF menciona expressamente esse limite de cumprimento.`,`sobre 40 anos para a progressão e sobre 70 anos para o livramento condicional.`,`sobre a média entre a pena total e o limite legal, em atenção à individualização da pena.`],
+com:`A Súmula 715 do STF afirma que a pena unificada não é considerada para a concessão de outros benefícios, como o livramento condicional ou regime mais favorável; os cálculos usam a pena total (70 anos). A) é exatamente o que a súmula rejeita. C) o enunciado fala em 30 anos porque é anterior à Lei 13.964/2019; hoje o limite do art. 75 é de 40 anos, mas a lógica da súmula se mantém. D) cria distinção inexistente. E) não tem base legal.`,
+r:['STF, Súmula 715','CP, art. 75']});
+
+QUESTOES.push({id:212, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:2, c:0,
+e:`Se, por erro no uso dos meios de execução, o agente atinge a pessoa que pretendia ofender e também terceira pessoa, responde pelos dois crimes em concurso material.`,
+com:`No erro na execução com resultado duplo, o art. 73, parte final, manda aplicar a regra do art. 70, isto é, o concurso formal. A troca de concurso formal por material é o erro da assertiva.`,
+r:['CP, art. 73','CP, art. 70']});
+
+QUESTOES.push({id:213, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:2, c:1,
+e:`O agente atira uma pedra para danificar uma vitrine, quebra-a e, por erro na execução, também fere um transeunte. Como o resultado pretendido ocorreu e o resultado diverso é previsto como crime culposo, aplica-se a regra do concurso formal.`,
+com:`É a hipótese do art. 74 (resultado diverso do pretendido): o agente responde por culpa pelo resultado não querido e, se ocorre também o resultado pretendido, aplica-se o art. 70. Não confunda com o art. 73 (aberratio ictus), que trata do erro na execução em que o agente atinge pessoa diversa da pretendida, e não de resultado de natureza diversa.`,
+r:['CP, art. 74','CP, art. 70','CP, art. 73']});
+
+QUESTOES.push({id:214, tema:'Concurso de crimes e limite de penas', tipo:'me', n:2, c:0,
+e:`Segundo a doutrina e o art. 70 do CP, a respeito do concurso formal próprio e do impróprio, assinale a alternativa correta.`,
+a:[`No concurso formal impróprio, a conduta única é dolosa e os crimes resultam de desígnios autônomos, por isso as penas se somam.`,`No concurso formal próprio, adota-se o sistema do cúmulo material, somando-se as penas dos crimes praticados.`,`O concurso formal impróprio exige pluralidade de ações, ao passo que o próprio pressupõe ação única.`,`No concurso formal próprio, a pena mais grave é aumentada de um sexto até dois terços.`,`O concurso formal impróprio pode decorrer de conduta culposa, desde que haja pluralidade de vítimas.`],
+com:`O concurso formal impróprio (ou imperfeito) exige ação dolosa e desígnios autônomos, e as penas aplicam-se cumulativamente. B) o próprio adota a exasperação. C) ambos têm ação única; pluralidade de ações é concurso material ou crime continuado. D) o aumento do art. 70 é de 1/6 até metade; 1/6 a 2/3 é o do art. 71. E) a lei exige ação ou omissão dolosa.`,
+r:['CP, art. 70','CP, art. 71','Doutrina']});
+
+QUESTOES.push({id:215, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:2, c:0,
+e:`O aumento até o triplo previsto para o crime continuado específico alcança crimes dolosos ou culposos, desde que praticados contra vítimas diferentes e com violência ou grave ameaça à pessoa.`,
+com:`O art. 71, parágrafo único, restringe a figura aos crimes dolosos, contra vítimas diferentes, cometidos com violência ou grave ameaça à pessoa. A inclusão dos culposos é o erro; os demais requisitos estão corretos.`,
+r:['CP, art. 71, parágrafo único']});
+
+QUESTOES.push({id:216, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:4,
+e:`No mesmo processo, réu primário, com circunstâncias judiciais favoráveis, foi condenado por dois crimes de espécies diversas, praticados mediante ações distintas e sem relação de continuidade, com penas de 3 anos e de 2 anos e 6 meses de reclusão. Assinale a alternativa correta.`,
+a:[`O regime será fixado separadamente para cada pena, podendo ambas iniciar no aberto, por não excederem 4 anos.`,`As penas serão somadas, totalizando 5 anos e 6 meses, e o regime inicial será obrigatoriamente o fechado.`,`Aplica-se a pena mais grave, de 3 anos, aumentada de um sexto até metade, por haver pluralidade de crimes.`,`As penas serão somadas e executa-se primeiro a de 2 anos e 6 meses, por ser a menos grave.`,`As penas serão somadas, totalizando 5 anos e 6 meses, e o regime inicial, definido pela soma, poderá ser o semiaberto.`],
+com:`Ações distintas e crimes diversos geram concurso material (art. 69): 3 anos + 2 anos e 6 meses = 5 anos e 6 meses. O regime é determinado pelo resultado da soma (LEP, art. 111), e o não reincidente com pena acima de 4 e até 8 anos poderá iniciar no semiaberto (art. 33, § 2º, b). A) contraria o art. 111 da LEP. B) o fechado só é obrigatório acima de 8 anos. C) descreve o concurso formal. D) executa-se primeiro a pena mais grave (art. 76).`,
+r:['CP, art. 69','LEP, art. 111','CP, art. 33, § 2º, b','CP, art. 76']});
+
+QUESTOES.push({id:217, tema:'Concurso de crimes e limite de penas', tipo:'ce', n:1, c:0,
+e:`De acordo com a Súmula 659 do STJ, no crime continuado, a prática de seis infrações justifica o aumento de dois terços.`,
+com:`A Súmula 659 fixa 1/2 para seis infrações; 2/3 fica reservado a sete ou mais. A escala completa: 1/6 para duas, 1/5 para três, 1/4 para quatro, 1/3 para cinco, 1/2 para seis e 2/3 para sete ou mais.`,
+r:['STJ, Súmula 659','CP, art. 71']});
+
+QUESTOES.push({id:218, tema:'Concurso de crimes e limite de penas', tipo:'me', n:3, c:1,
+e:`O réu praticou três estelionatos em continuidade delitiva, cada um com pena fixada em 1 ano e 3 meses de reclusão, e, em contexto totalmente diverso, uma apropriação indébita, com pena fixada em 2 anos de reclusão, em concurso material com aqueles. Aplicando ao crime continuado o critério da Súmula 659 do STJ, a pena privativa de liberdade total é de`,
+a:[`3 anos, 5 meses e 15 dias.`,`3 anos e 6 meses.`,`3 anos e 8 meses.`,`5 anos e 9 meses.`,`1 ano e 6 meses, pois o crime continuado absorve o crime em concurso material.`],
+com:`Três infrações levam à fração de 1/5: 15 meses + 3 meses = 18 meses; somam-se os 24 meses da apropriação indébita (art. 69), totalizando 42 meses, ou 3 anos e 6 meses. A) usou 1/6 (17 meses e 15 dias + 24). C) usou 1/3 (20 + 24). D) somou todas as penas, ignorando a continuidade. E) não há absorção: o crime continuado e o crime autônomo se somam.`,
+r:['CP, art. 71','STJ, Súmula 659','CP, art. 69']});
+
+/* Tema: Sursis e livramento condicional */
+
+QUESTOES.push({id:219, tema:'Sursis e livramento condicional', tipo:'ce', n:2, c:1,
+e:`Condenado com 72 anos de idade, não reincidente em crime doloso, com circunstâncias judiciais favoráveis, recebe pena de 3 anos e 6 meses por crime cometido com grave ameaça, o que torna incabível a substituição por restritivas de direitos. Nesse caso, a execução da pena poderá ser suspensa por 4 a 6 anos.`,
+com:`É o sursis etário (art. 77, § 2º): pena não superior a 4 anos, maior de 70 anos, período de prova de 4 a 6 anos. A grave ameaça impede a substituição (art. 44, I), o que atende ao requisito do art. 77, III. Ponto de atenção: no sursis simples, o limite é de 2 anos de pena e o período, de 2 a 4 anos.`,
+r:['CP, art. 77, § 2º','CP, art. 77, III','CP, art. 44, I']});
+
+QUESTOES.push({id:220, tema:'Sursis e livramento condicional', tipo:'me', n:1, c:3,
+e:`Sobre a suspensão condicional da pena no Código Penal, assinale a alternativa correta.`,
+a:[`A suspensão estende-se às penas restritivas de direitos e à multa.`,`O período de prova do sursis simples é de 1 a 3 anos.`,`O sursis etário alcança pena não superior a 4 anos, com período de prova de 2 a 4 anos.`,`A condenação anterior a pena de multa não impede a concessão do benefício.`,`O reincidente em crime culposo não pode obter o benefício.`],
+com:`D) reproduz o art. 77, § 1º. A) o art. 80 diz o contrário. B) o sursis simples tem período de 2 a 4 anos. C) no sursis etário o período é de 4 a 6 anos. E) só impede o benefício a reincidência em crime doloso (art. 77, I).`,
+r:['CP, art. 77','CP, art. 77, § 1º','CP, art. 77, § 2º','CP, art. 80']});
+
+QUESTOES.push({id:221, tema:'Sursis e livramento condicional', tipo:'ce', n:2, c:0,
+e:`O sursis tem preferência sobre a substituição da pena privativa de liberdade por restritivas de direitos, de modo que, sendo cabível a suspensão condicional, o juiz deixa de aplicar o art. 44 do CP.`,
+com:`É o inverso. O art. 77, III, exige que não seja indicada ou cabível a substituição do art. 44, de modo que o sursis é subsidiário. Primeiro o juiz verifica a substituição; só se ela não couber, examina a suspensão condicional.`,
+r:['CP, art. 77, III','CP, art. 44']});
+
+QUESTOES.push({id:222, tema:'Sursis e livramento condicional', tipo:'me', n:2, c:2,
+e:`Sobre o sursis especial (CP, art. 78, § 2º), assinale a alternativa correta.`,
+a:[`Basta a reparação do dano para que o juiz substitua as condições do primeiro ano.`,`As condições substitutivas são aplicadas alternativamente, à escolha do juiz.`,`Pressupõe reparação do dano, salvo impossibilidade, e circunstâncias do art. 59 inteiramente favoráveis.`,`Impõe, no primeiro ano, prestação de serviços cumulada com limitação de fim de semana.`,`Exige comparecimento pessoal e obrigatório a juízo, bimestralmente.`],
+com:`C) reúne os dois requisitos do art. 78, § 2º. A) omite as circunstâncias do art. 59 inteiramente favoráveis. B) as condições são aplicadas cumulativamente. D) descreve, com erro, o sursis simples, em que prestação de serviços e limitação de fim de semana são alternativas (art. 78, § 1º). E) o comparecimento é mensal.`,
+r:['CP, art. 78, § 2º','CP, art. 78, § 1º']});
+
+QUESTOES.push({id:223, tema:'Sursis e livramento condicional', tipo:'ce', n:1, c:1,
+e:`É causa de revogação obrigatória do sursis o descumprimento, pelo beneficiário, da obrigação de prestar serviços à comunidade ou de submeter-se à limitação de fim de semana no primeiro ano do prazo.`,
+com:`O art. 81, III, prevê a revogação obrigatória ("será revogada") quando o beneficiário descumpre a condição do § 1º do art. 78. O descumprimento de outras condições gera revogação apenas facultativa (art. 81, § 1º).`,
+r:['CP, art. 81, III','CP, art. 78, § 1º','CP, art. 81, § 1º']});
+
+QUESTOES.push({id:224, tema:'Sursis e livramento condicional', tipo:'ce', n:2, c:0,
+e:`Impõe-se a revogação do sursis se, no curso do prazo, o beneficiário for condenado irrecorrivelmente por crime culposo a pena privativa de liberdade.`,
+com:`A revogação obrigatória por condenação exige crime doloso (art. 81, I). A condenação irrecorrível por crime culposo ou contravenção a pena privativa de liberdade ou restritiva de direitos gera revogação facultativa (art. 81, § 1º). A pegadinha é a troca de "deverá" por "poderá".`,
+r:['CP, art. 81, I','CP, art. 81, § 1º']});
+
+QUESTOES.push({id:225, tema:'Sursis e livramento condicional', tipo:'me', n:2, c:0,
+e:`Beneficiado com sursis simples, fixado o período de prova em 2 anos, o condenado é irrecorrivelmente condenado, no curso do prazo, por contravenção penal, a pena privativa de liberdade. Diante disso, o juiz`,
+a:[`poderá, em vez de revogar o benefício, prorrogar o período de prova até 4 anos.`,`deverá revogar o benefício, pois toda condenação a pena privativa de liberdade impõe revogação.`,`poderá prorrogar o período de prova até 6 anos, limite máximo da suspensão.`,`deverá declarar extinta a pena, pois condenação por contravenção é irrelevante para o sursis.`,`poderá converter a pena suspensa em restritiva de direitos, nos termos do art. 44.`],
+com:`Condenação por contravenção é causa de revogação facultativa (art. 81, § 1º), e, quando facultativa, o juiz pode prorrogar o período de prova até o máximo, se este não foi o fixado (art. 81, § 3º); no sursis simples, o máximo é 4 anos. B) a revogação obrigatória por condenação exige crime doloso. C) 6 anos é o máximo do sursis etário ou humanitário. D) a contravenção é relevante. E) não há essa previsão.`,
+r:['CP, art. 81, § 1º','CP, art. 81, § 3º','CP, art. 77']});
+
+QUESTOES.push({id:226, tema:'Sursis e livramento condicional', tipo:'me', n:2, c:1,
+e:`Durante o livramento condicional, o liberado é denunciado por crime cometido na vigência do benefício. O período do livramento termina sem revogação e antes do trânsito em julgado do novo processo. Nesse caso, o juiz`,
+a:[`deverá declarar extinta a pena, pois o livramento não foi revogado até o seu término.`,`não poderá declarar extinta a pena enquanto não passar em julgado a sentença no novo processo.`,`deverá revogar imediatamente o livramento, independentemente do resultado do novo processo.`,`poderá prorrogar o livramento até o dobro do período restante, como ocorre no sursis.`,`deverá revogar o livramento e descontar da pena todo o tempo em que o condenado esteve solto.`],
+com:`O art. 89 impede declarar extinta a pena enquanto não passar em julgado a sentença em processo por crime cometido na vigência do livramento. A) aplica o art. 90 sem a ressalva do art. 89. C) a revogação depende da decisão final (LEP, art. 145, que permite apenas suspender o curso do livramento). D) não há tal prorrogação. E) se a revogação vier por crime cometido durante o benefício, o tempo solto não se desconta (art. 88).`,
+r:['CP, art. 89','CP, art. 90','CP, art. 88','LEP, art. 145']});
+
+QUESTOES.push({id:227, tema:'Sursis e livramento condicional', tipo:'ce', n:3, c:0,
+e:`Expirado sem revogação o período de prova do sursis, a condenação deixa imediatamente de produzir efeitos para fins de reincidência, tal como ocorre na suspensão condicional do processo, em que o juiz declara extinta a punibilidade.`,
+com:`A pegadinha é a troca de instituto. No sursis houve condenação; expirado o prazo, considera-se extinta a pena privativa de liberdade (art. 82), mas a condenação subsiste e gera reincidência por 5 anos, computado o período de prova (art. 64, I). Já na suspensão condicional do processo não há condenação, e o juiz declara extinta a punibilidade (Lei 9.099/1995, art. 89, § 5º).`,
+r:['CP, art. 82','CP, art. 64, I','Lei 9.099/1995, art. 89, § 5º']});
+
+QUESTOES.push({id:228, tema:'Sursis e livramento condicional', tipo:'ce', n:1, c:1,
+e:`Se, intimado pessoalmente ou por edital com prazo de 20 dias, o réu não comparecer injustificadamente à audiência admonitória, a suspensão ficará sem efeito e a pena será executada imediatamente.`,
+com:`É o texto do art. 161 da LEP. A audiência admonitória ocorre após o trânsito em julgado, quando o juiz lê a sentença e adverte o condenado (LEP, art. 160); o prazo do sursis começa a correr dessa audiência (LEP, art. 158).`,
+r:['LEP, art. 161','LEP, art. 160','LEP, art. 158']});
+
+QUESTOES.push({id:229, tema:'Sursis e livramento condicional', tipo:'me', n:2, c:3,
+e:`Assinale a alternativa que distingue corretamente a suspensão condicional da pena (CP, art. 77) da suspensão condicional do processo (Lei 9.099/1995, art. 89).`,
+a:[`A suspensão condicional do processo exige pena máxima cominada não superior a 2 anos.`,`No sursis, o processo é suspenso antes da sentença, mediante proposta do Ministério Público.`,`Durante a suspensão condicional do processo, a prescrição corre normalmente.`,`O sursis pressupõe condenação; a suspensão do processo é proposta ao se oferecer a denúncia.`,`Ambos admitem período de prova de 4 a 6 anos ao maior de 70 anos.`],
+com:`D) o sursis suspende a execução de pena já aplicada, e a suspensão do processo é proposta pelo MP ao oferecer a denúncia, sem condenação. A) o art. 89 usa a pena mínima igual ou inferior a 1 ano; pena máxima até 2 anos define menor potencial ofensivo (art. 61). B) descreve a suspensão do processo, não o sursis. C) não corre a prescrição (art. 89, § 6º). E) o período de 4 a 6 anos é só do sursis etário ou humanitário (CP, art. 77, § 2º).`,
+r:['CP, art. 77','CP, art. 77, § 2º','Lei 9.099/1995, art. 89','Lei 9.099/1995, art. 89, § 6º','Lei 9.099/1995, art. 61']});
+
+QUESTOES.push({id:230, tema:'Sursis e livramento condicional', tipo:'me', n:3, c:4,
+e:`Carlos, não reincidente em crime doloso e de bons antecedentes, cumpre duas penas por crimes comuns, não hediondos nem equiparados, praticados sem violência ou grave ameaça: 1 ano e 6 meses e 4 anos e 6 meses de reclusão. Presentes os demais requisitos legais, quanto ao requisito temporal do livramento condicional, é correto afirmar que o benefício`,
+a:[`não alcança a pena de 1 ano e 6 meses, inferior a 2 anos, e considera apenas a de 4 anos e 6 meses.`,`será cabível após o cumprimento de mais de 3 anos, metade da soma das penas.`,`será cabível após o cumprimento de mais de 4 anos, dois terços da soma das penas.`,`será cabível após o cumprimento de 1 ano, um sexto da soma das penas.`,`será cabível após o cumprimento de mais de 2 anos, pois as penas se somam para o livramento.`],
+com:`O art. 84 manda somar as penas de infrações diversas para efeito do livramento: 6 anos. Não reincidente em crime doloso e de bons antecedentes cumpre mais de 1/3 (art. 83, I), ou seja, mais de 2 anos. A) ignora o art. 84. B) a metade é para o reincidente em crime doloso (art. 83, II). C) 2/3 é para hediondos e equiparados (art. 83, V). D) 1/6 é a fração geral da progressão de regime, não do livramento.`,
+r:['CP, art. 84','CP, art. 83, I','CP, art. 83, II','CP, art. 83, V']});
+
+QUESTOES.push({id:231, tema:'Sursis e livramento condicional', tipo:'ce', n:3, c:1,
+e:`Embora a falta grave não interrompa o prazo para obtenção do livramento condicional, o cometimento de falta grave nos últimos 12 meses impede a concessão do benefício, por ausência de requisito legal.`,
+com:`As duas ideias convivem. A Súmula 441 do STJ afasta a interrupção do prazo, mas o art. 83, III, b, incluído pela Lei 13.964/2019, exige o não cometimento de falta grave nos últimos 12 meses. Não confunda com a progressão, em que a falta grave interrompe o prazo (Súmula 534 do STJ).`,
+r:['STJ, Súmula 441','CP, art. 83, III, b','STJ, Súmula 534']});
+
+QUESTOES.push({id:232, tema:'Sursis e livramento condicional', tipo:'ce', n:2, c:0,
+e:`Segundo a redação vigente do art. 112 da LEP, o condenado primário por crime hediondo com resultado morte pode obter livramento condicional após cumprir mais de dois terços da pena, nos termos do art. 83, V, do CP.`,
+com:`O art. 112, VI, a, da LEP prevê, para o condenado por crime hediondo ou equiparado com resultado morte, se primário, a fração de 75% para progressão, "vedado o livramento condicional". A regra geral de mais de 2/3 do art. 83, V, do CP não se aplica a essa hipótese.`,
+r:['LEP, art. 112, VI, a','CP, art. 83, V']});
+
+QUESTOES.push({id:233, tema:'Sursis e livramento condicional', tipo:'me', n:3, c:2,
+e:`Ana, primária, foi condenada por tráfico de drogas com a causa de diminuição do art. 33, § 4º, da Lei 11.343/2006, crime praticado sem violência ou grave ameaça. Segundo a redação vigente do art. 112 da LEP, para progredir de regime ela deverá cumprir, no mínimo,`,
+a:[`70% da pena, por se tratar de crime equiparado a hediondo.`,`75% da pena, por se tratar de crime equiparado a hediondo.`,`1/6 da pena, regra geral do caput do art. 112 da LEP.`,`25% da pena, fração do primário em crime com violência ou grave ameaça.`,`20% da pena, fração do reincidente em crime sem violência.`],
+com:`O art. 112, § 5º, da LEP e a Súmula Vinculante 63 afastam a hediondez do tráfico privilegiado e, com ela, os parâmetros mais rigorosos de progressão. Para a primária em crime sem violência ou grave ameaça, vale a regra geral do caput: 1/6. A) 70% é do primário em hediondo (inciso V). B) 75% são as hipóteses do inciso VI. D) 25% exige violência ou grave ameaça (inciso I). E) 20% é do reincidente (inciso III).`,
+r:['STF, Súmula Vinculante 63','LEP, art. 112','LEP, art. 112, § 5º','Lei 11.343/2006, art. 33, § 4º','LEP, art. 112, I','LEP, art. 112, III','LEP, art. 112, V','LEP, art. 112, VI']});
+
+QUESTOES.push({id:234, tema:'Sursis e livramento condicional', tipo:'ce', n:1, c:1,
+e:`Revogado o livramento condicional em razão de crime cometido durante sua vigência, o benefício não poderá ser novamente concedido e não se desconta da pena o tempo em que o condenado esteve solto.`,
+com:`É o art. 88. A exceção é a revogação por condenação por crime anterior ao benefício: nesse caso, desconta-se o tempo em que o condenado esteve solto.`,
+r:['CP, art. 88']});
+
+QUESTOES.push({id:235, tema:'Sursis e livramento condicional', tipo:'ce', n:2, c:0,
+e:`Impõe-se a revogação do livramento condicional se o liberado for condenado irrecorrivelmente, por crime cometido durante a vigência do benefício, a pena exclusivamente de multa.`,
+com:`A revogação obrigatória do art. 86 exige condenação a pena privativa de liberdade. Condenação irrecorrível a pena que não seja privativa de liberdade, por crime ou contravenção, autoriza apenas a revogação facultativa (art. 87). Mantido o livramento, o juiz deve advertir o liberado ou agravar as condições (LEP, art. 140, parágrafo único).`,
+r:['CP, art. 86','CP, art. 87','LEP, art. 140, parágrafo único']});
+
+QUESTOES.push({id:236, tema:'Sursis e livramento condicional', tipo:'me', n:1, c:0,
+e:`Nos termos do art. 83 do CP, o juiz poderá conceder livramento condicional ao condenado a pena privativa de liberdade`,
+a:[`igual ou superior a 2 anos, cumprida mais de um terço, se não reincidente em crime doloso e com bons antecedentes.`,`superior a 4 anos, cumprida mais de um terço, se não reincidente em crime doloso e com bons antecedentes.`,`igual ou superior a 2 anos, cumprido mais de um sexto, se não reincidente em crime doloso.`,`igual ou superior a 2 anos, cumpridos mais de dois terços, se reincidente em crime doloso.`,`igual ou superior a 2 anos, dispensada em qualquer caso a reparação do dano.`],
+com:`A) reproduz o caput e o inciso I do art. 83. B) o mínimo de pena é 2 anos. C) 1/6 é fração de progressão, não de livramento. D) ao reincidente em crime doloso exige-se mais da metade (art. 83, II). E) a reparação é requisito, salvo efetiva impossibilidade (art. 83, IV).`,
+r:['CP, art. 83, I','CP, art. 83, II','CP, art. 83, IV']});
+
+/* Tema: Efeitos e reabilitação */
+
+QUESTOES.push({id:237, tema:'Efeitos e reabilitação', tipo:'ce', n:2, c:0,
+e:`Desde a Lei 14.994/2024, os efeitos da condenação previstos no art. 92 do CP, embora não automáticos, dependem de pedido expresso da acusação e de declaração motivada na sentença.`,
+com:`O art. 92, § 1º, afirma que os efeitos não são automáticos e devem ser motivadamente declarados, mas "independem de pedido expresso da acusação". A ressalva é o § 2º, III, que torna automáticos certos efeitos nos crimes contra a mulher por razões da condição do sexo feminino e em crimes do ECA ali listados.`,
+r:['CP, art. 92, § 1º','CP, art. 92, § 2º, III']});
+
+QUESTOES.push({id:238, tema:'Efeitos e reabilitação', tipo:'ce', n:2, c:1,
+e:`Ao condenado por crime praticado contra a mulher por razões da condição do sexo feminino fica vedada a nomeação, designação ou diplomação em cargo, função pública ou mandato eletivo entre o trânsito em julgado e o efetivo cumprimento da pena, efeito que é automático.`,
+com:`Corresponde ao art. 92, § 2º, II, combinado com o inciso III do mesmo parágrafo, que torna automático esse efeito. Ponto de atenção: é exceção à regra geral do § 1º, segundo a qual os efeitos do art. 92 não são automáticos.`,
+r:['CP, art. 92, § 2º, II','CP, art. 92, § 2º, III','CP, art. 92, § 1º']});
+
+QUESTOES.push({id:239, tema:'Efeitos e reabilitação', tipo:'ce', n:3, c:1,
+e:`Na redação dada em 2026 ao § 2º do art. 92 do CP, o condenado pelo crime do art. 241-B, caput, do ECA também se sujeita, de forma automática, aos efeitos de perda de cargo, função ou mandato e de incapacidade para o exercício do poder familiar, da tutela ou da curatela.`,
+com:`A Lei 15.487/2026 deu nova redação ao art. 92, § 2º, que passou a abranger crimes do ECA, entre eles o do art. 241-B, caput. A esses condenados aplicam-se os efeitos dos incisos I e II do caput (§ 2º, I), que são automáticos (§ 2º, III).`,
+r:['CP, art. 92, § 2º, I','CP, art. 92, § 2º, III']});
+
+QUESTOES.push({id:240, tema:'Efeitos e reabilitação', tipo:'me', n:3, c:1,
+e:`Em cada situação abaixo, o juiz declarou motivadamente a perda do cargo, e nenhum dos crimes se enquadra no § 2º do art. 92 do CP. Assinale a alternativa em que o efeito é juridicamente possível.`,
+a:[`Servidor condenado a 3 anos de reclusão por crime sem relação com o cargo.`,`Servidor condenado a 1 ano de detenção por crime com violação de dever para com a Administração Pública.`,`Servidor condenado a exatamente 4 anos de reclusão por crime sem relação com o cargo.`,`Servidor condenado a 10 meses de detenção por crime praticado com abuso de poder.`,`Servidor condenado apenas a pena de multa por crime contra a Administração Pública.`],
+com:`B) o art. 92, I, a, exige pena privativa de liberdade igual ou superior a 1 ano nos crimes com abuso de poder ou violação de dever para com a Administração. A) e C) nos demais casos a pena deve ser superior a 4 anos (art. 92, I, b); exatamente 4 anos não basta. D) 10 meses não alcança 1 ano. E) a lei exige pena privativa de liberdade.`,
+r:['CP, art. 92, I, a','CP, art. 92, I, b']});
+
+QUESTOES.push({id:241, tema:'Efeitos e reabilitação', tipo:'me', n:2, c:4,
+e:`É efeito da condenação previsto no art. 91 do CP`,
+a:[`a perda, em favor da União, de quaisquer instrumentos utilizados na prática do crime.`,`a perda, em favor do Estado onde tramitou a ação, do produto do crime.`,`a inabilitação para dirigir veículo utilizado como meio para a prática de crime culposo.`,`a incapacidade para o poder familiar em qualquer crime praticado contra filho.`,`a perda, em favor da União, ressalvado o lesado ou terceiro de boa-fé, do produto ou proveito do crime.`],
+com:`E) reproduz o art. 91, II, b. A) só se perdem os instrumentos cujo fabrico, alienação, uso, porte ou detenção constitua fato ilícito (art. 91, II, a). B) a perda é em favor da União. C) a inabilitação é efeito do art. 92, III, e exige crime doloso. D) a incapacidade é efeito do art. 92, II, restrito a crimes dolosos sujeitos a reclusão, entre outras hipóteses.`,
+r:['CP, art. 91, II, a','CP, art. 91, II, b','CP, art. 92, II','CP, art. 92, III']});
+
+QUESTOES.push({id:242, tema:'Efeitos e reabilitação', tipo:'ce', n:2, c:0,
+e:`A perda alargada do art. 91-A do CP pode ser decretada de ofício pelo juiz na sentença, desde que a infração tenha pena máxima cominada superior a 6 anos de reclusão.`,
+com:`O requisito de pena está correto, mas o art. 91-A, § 3º, exige que a perda seja requerida expressamente pelo Ministério Público, ao oferecer a denúncia, com indicação da diferença apurada. Na sentença, o juiz declara o valor da diferença e especifica os bens (§ 4º), e o condenado pode demonstrar a origem lícita do patrimônio (§ 2º).`,
+r:['CP, art. 91-A','CP, art. 91-A, § 2º','CP, art. 91-A, § 3º','CP, art. 91-A, § 4º']});
+
+QUESTOES.push({id:243, tema:'Efeitos e reabilitação', tipo:'ce', n:1, c:1,
+e:`Poderá ser decretada a perda de bens ou valores equivalentes ao produto ou proveito do crime quando estes não forem encontrados ou quando se localizarem no exterior.`,
+com:`É a letra do art. 91, § 1º. O § 2º complementa: as medidas assecuratórias podem abranger bens ou valores equivalentes do investigado ou acusado, para posterior decretação da perda.`,
+r:['CP, art. 91, § 1º','CP, art. 91, § 2º']});
+
+QUESTOES.push({id:244, tema:'Efeitos e reabilitação', tipo:'me', n:3, c:3,
+e:`Acerca do inciso IV e dos §§ 3º e 4º do art. 92 do CP, incluídos pela Lei 15.358/2026, assinale a alternativa correta.`,
+a:[`Preveem a suspensão, por 360 dias, do CNPJ de estabelecimento utilizado para qualquer crime patrimonial.`,`Por recaírem sobre pessoa jurídica, esses efeitos dispensam declaração motivada na sentença.`,`Na reincidência, o administrador responsável será interditado para o comércio por 10 anos.`,`Preveem a suspensão, por 180 dias, do CNPJ de estabelecimento usado para os crimes do caput e do § 1º do art. 180.`,`Na reincidência, a inscrição da empresa fica suspensa por mais 180 dias, sem outras consequências.`],
+com:`D) o art. 92, IV, prevê a suspensão, por 180 dias, da eficácia da inscrição no CNPJ do estabelecimento constituído ou utilizado para permitir, facilitar ou ocultar os crimes do caput e do § 1º do art. 180. A) o prazo é de 180 dias e o rol é restrito ao art. 180. B) o § 1º exige declaração motivada para todos os efeitos do art. 92, salvo as hipóteses automáticas do § 2º. C) a interdição do administrador é de 5 anos (§ 4º). E) na reincidência, a empresa é considerada inidônea e a inscrição, inapta (§ 3º).`,
+r:['CP, art. 92, IV','CP, art. 92, § 1º','CP, art. 92, § 3º','CP, art. 92, § 4º','CP, art. 180']});
+
+QUESTOES.push({id:245, tema:'Efeitos e reabilitação', tipo:'ce', n:1, c:1,
+e:`A reabilitação alcança quaisquer penas aplicadas em sentença definitiva, assegurando ao condenado o sigilo dos registros sobre o seu processo e condenação.`,
+com:`É a letra do art. 93, caput. O parágrafo único acrescenta que a reabilitação pode atingir também os efeitos do art. 92, com a ressalva de que é vedada a reintegração na situação anterior nos casos dos incisos I e II.`,
+r:['CP, art. 93']});
+
+QUESTOES.push({id:246, tema:'Efeitos e reabilitação', tipo:'me', n:2, c:0,
+e:`Marcos cumpriu integralmente sua pena, sem sursis nem livramento condicional, e a execução terminou em 10/03/2024. Desde então manteve domicílio no País e bom comportamento. Decorrido que prazo, contado do término da execução, poderá requerer a reabilitação?`,
+a:[`2 anos, desde que presentes os demais requisitos do art. 94 do CP.`,`5 anos, prazo do art. 64, I, aplicável também à reabilitação.`,`1 ano, prazo mínimo de bom comportamento exigido pela lei.`,`Nenhum, pois a reabilitação pode ser requerida logo após o término da execução.`,`4 anos, pois não há período de prova de sursis ou livramento a computar.`],
+com:`A) o art. 94 exige o decurso de 2 anos do dia em que for extinta a pena ou terminar sua execução, além de domicílio no País, bom comportamento e ressarcimento do dano (ou impossibilidade, renúncia ou novação). B) confunde reabilitação com o período depurador da reincidência. C) e D) desconsideram o prazo de 2 anos. E) a ausência de sursis ou livramento só impede computar o período de prova; o prazo continua de 2 anos.`,
+r:['CP, art. 94','CP, art. 64, I']});
+
+QUESTOES.push({id:247, tema:'Efeitos e reabilitação', tipo:'ce', n:2, c:1,
+e:`A reabilitação pode atingir a inabilitação para dirigir veículo imposta como efeito da condenação, mas não permite a reintegração do condenado no cargo público perdido.`,
+com:`O art. 93, parágrafo único, admite que a reabilitação atinja os efeitos do art. 92, vedando a reintegração na situação anterior apenas nos casos dos incisos I (perda de cargo, função ou mandato) e II (incapacidade para o poder familiar, tutela ou curatela). A inabilitação para dirigir está no inciso III, fora da vedação.`,
+r:['CP, art. 93, parágrafo único','CP, art. 92, I','CP, art. 92, II','CP, art. 92, III']});
+
+QUESTOES.push({id:248, tema:'Efeitos e reabilitação', tipo:'ce', n:1, c:0,
+e:`A reabilitação será revogada, de ofício ou a requerimento do Ministério Público, se o reabilitado for condenado, como reincidente, por decisão definitiva, a qualquer pena, inclusive a de multa.`,
+com:`O art. 95 exige condenação, como reincidente, a pena que não seja de multa. Incluir a multa é o erro da assertiva; o restante (de ofício ou a requerimento do MP, decisão definitiva) está correto.`,
+r:['CP, art. 95']});
+
+QUESTOES.push({id:249, tema:'Efeitos e reabilitação', tipo:'me', n:2, c:2,
+e:`Sobre a reabilitação e sua relação com a reincidência, assinale a alternativa correta.`,
+a:[`A reabilitação só pode ser requerida após 5 anos da extinção da pena, prazo igual ao da reincidência.`,`Negada a reabilitação, novo pedido somente poderá ser formulado após 2 anos.`,`Negada a reabilitação, ela poderá ser requerida a qualquer tempo, com pedido instruído com novos elementos.`,`A reabilitação exige domicílio no País durante os 5 anos anteriores ao pedido.`,`A reabilitação dispensa, em qualquer caso, o ressarcimento do dano causado pelo crime.`],
+com:`C) reproduz o art. 94, parágrafo único: negada a reabilitação, o pedido pode ser renovado a qualquer tempo, desde que instruído com novos elementos comprobatórios dos requisitos. A) o prazo da reabilitação é de 2 anos (art. 94), e o prazo de 5 anos do art. 64, I, é o da reincidência. B) a lei não exige prazo para o novo pedido. D) o domicílio no País é exigido no prazo de 2 anos (art. 94, I). E) o ressarcimento é requisito, salvo absoluta impossibilidade, renúncia da vítima ou novação (art. 94, III).`,
+r:['CP, art. 94, parágrafo único','CP, art. 94','CP, art. 94, I','CP, art. 94, III','CP, art. 64, I']});
+
+QUESTOES.push({id:250, tema:'Efeitos e reabilitação', tipo:'me', n:2, c:1,
+e:`Quanto à reparação do dano como consequência da condenação, assinale a alternativa correta.`,
+a:[`A obrigação de indenizar é efeito específico, que depende de declaração motivada na sentença.`,`Na sentença condenatória, o juiz fixará valor mínimo para reparação dos danos sofridos pelo ofendido.`,`O valor pago como prestação pecuniária nunca é deduzido de eventual condenação na esfera civil.`,`A obrigação de reparar o dano extingue-se com a morte do condenado e não alcança os sucessores.`,`O valor mínimo de reparação é fixado pelo juiz da execução, após o trânsito em julgado.`],
+com:`B) é o art. 387, IV, do CPP. A) tornar certa a obrigação de indenizar é efeito do art. 91, I, que não exige declaração. C) o valor é deduzido se coincidentes os beneficiários (CP, art. 45, § 1º). D) a obrigação de reparar pode ser estendida aos sucessores, até o limite do patrimônio transferido (CF, art. 5º, XLV). E) a fixação ocorre na própria sentença condenatória.`,
+r:['CPP, art. 387, IV','CP, art. 91, I','CP, art. 45, § 1º','CF, art. 5º, XLV']});
+
+</script>
+<script>
+/* ===================== utilidades ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(tag, attrs = {}, ...filhos){
+  const e = document.createElement(tag);
+  for (const k in attrs){
+    if (k === 'html') e.innerHTML = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+  }
+  filhos.flat().forEach(f => { if (f != null) e.append(f.nodeType ? f : document.createTextNode(f)); });
+  return e;
+}
+const CHAVE = 'teoria-da-pena-v1';
+const estado = (() => { try { return Object.assign({resp:{}, cartas:{}, tema:null}, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch(e){ return {resp:{}, cartas:{}, tema:null}; } })();
+function salvar(){ try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch(e){} }
+const reduzMov = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===================== pena: dias, frações, formato ===================== */
+/* Convenção didática: 1 ano = 12 meses; 1 mês = 30 dias; frações de dia desprezadas (CP, art. 11). */
+const ANO = 360, MES = 30;
+function dias(a, m = 0, d = 0){ return a * ANO + m * MES + d; }
+function fmt(total){
+  total = Math.floor(total + 1e-9);
+  const a = Math.floor(total / ANO), m = Math.floor((total % ANO) / MES), d = total % MES;
+  const p = [];
+  if (a) p.push(a + (a === 1 ? ' ano' : ' anos'));
+  if (m) p.push(m + (m === 1 ? ' mês' : ' meses'));
+  if (d) p.push(d + (d === 1 ? ' dia' : ' dias'));
+  if (!p.length) return '0';
+  return p.length > 1 ? p.slice(0, -1).join(', ') + ' e ' + p[p.length - 1] : p[0];
+}
+const FRACOES = {'1/6':1/6,'1/5':1/5,'1/4':1/4,'1/3':1/3,'2/5':2/5,'1/2':1/2,'2/3':2/3,'1':1};
+const NOME_FRAC = {'1/6':'um sexto','1/5':'um quinto','1/4':'um quarto','1/3':'um terço','2/5':'dois quintos','1/2':'metade','2/3':'dois terços','1':'o dobro'};
+
+/* ===================== régua ===================== */
+function criarRegua(box){
+  box.innerHTML = '';
+  box.classList.add('regua');
+  const eixo = el('div', {class:'eixo'});
+  const faixa = el('div', {class:'faixa'});
+  const marc = el('div', {class:'marcador', 'aria-hidden':'true'}, el('b'), el('i'));
+  const ticks = el('div');
+  box.append(eixo, ticks, faixa, marc);
+  let ultimo = {min:0, max:1};
+  function pos(v, min, max){
+    // a régua reserva 12% de cada lado para valores fora da escala (3ª fase)
+    const t = (v - min) / (max - min);
+    return 12 + Math.max(-0.14, Math.min(1.14, t)) * 76;
+  }
+  return {
+    escala(min, max){
+      ultimo = {min, max};
+      ticks.innerHTML = '';
+      const passo = (max - min) / ANO > 12 ? 2 * ANO : ANO;
+      for (let v = Math.ceil(min / ANO) * ANO; v <= max + 1; v += passo){
+        if (v === min || v === max) continue;
+        const x = pos(v, min, max);
+        ticks.append(el('span', {class:'tick menor', style:`left:${x}%`}));
+        const t = (v - min) / (max - min);
+        if (t > 0.16 && t < 0.84) ticks.append(el('span', {class:'rot', style:`left:${x}%`}, String(v / ANO)));
+      }
+      [[min,'ini'],[max,'fim']].forEach(([v, c]) => {
+        const x = pos(v, min, max);
+        ticks.append(el('span', {class:'tick', style:`left:${x}%`}), el('span', {class:'rot ext ' + c, style:`left:${x}%`}, (c === 'ini' ? 'mín. ' : 'máx. ') + fmt(v)));
+      });
+      eixo.style.left = pos(min, min, max) + '%';
+      eixo.style.right = (100 - pos(max, min, max)) + '%';
+    },
+    marcar(v, fase){
+      const {min, max} = ultimo;
+      const x = pos(v, min, max);
+      marc.style.left = x + '%';
+      $('b', marc).textContent = fmt(v);
+      const cor = fase ? `var(--f${fase})` : 'var(--tinta)';
+      $('b', marc).style.background = cor;
+      $('i', marc).style.background = cor;
+      marc.classList.toggle('fora', v < min || v > max);
+      const x0 = pos(min, min, max);
+      faixa.style.left = Math.min(x0, x) + '%';
+      faixa.style.width = Math.abs(x - x0) + '%';
+      faixa.style.background = cor;
+    }
+  };
+}
+
+/* abertura: um exemplo percorre as três fases uma vez */
+(function(){
+  const box = $('#regua-abertura'); if (!box) return;
+  const r = criarRegua(box);
+  const min = dias(6), max = dias(10);
+  r.escala(min, max);
+  const leg = $('#regua-legenda');
+  const etapas = [
+    {v:min, f:0, t:'Roubo (CP, art. 157, caput): desde a Lei 15.397/2026, a lei comina de 6 a 10 anos de reclusão. O juiz parte do mínimo.'},
+    {v:min + 2 * (max - min) / 8, f:1, t:'1ª fase: duas circunstâncias judiciais desfavoráveis (art. 59), a 1/8 do intervalo cada, levam a pena-base a 7 anos, dentro dos limites legais.'},
+    {v:(min + 2 * (max - min) / 8) * (1 + 1/6), f:2, t:'2ª fase: a reincidência (art. 61, I) agrava em 1/6. Agravantes e atenuantes nunca saem dos limites da pena cominada.'},
+    {v:(min + 2 * (max - min) / 8) * (1 + 1/6) * (1 + 2/3), f:3, t:'3ª fase: emprego de arma de fogo (art. 157, § 2º-A, I) aumenta em 2/3. Causas de aumento podem ultrapassar o máximo.'}
+  ];
+  let i = 0, timer;
+  function passo(k, anunciar){ i = k; leg.setAttribute('aria-live', anunciar ? 'polite' : 'off'); r.marcar(etapas[k].v, etapas[k].f); leg.textContent = etapas[k].t; $$('.regua-passo').forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false')); }
+  function rodar(){ clearTimeout(timer); passo(0); if (reduzMov()) { passo(3); return; } const seg = () => { if (i < 3){ timer = setTimeout(() => { passo(i + 1); seg(); }, 2200); } }; seg(); }
+  $$('.regua-passo').forEach((b, j) => b.addEventListener('click', () => { clearTimeout(timer); passo(j, true); }));
+  const rever = $('#regua-rever'); if (rever) rever.addEventListener('click', rodar);
+  // dispara quando a régua aparece na tela
+  if ('IntersectionObserver' in window){
+    passo(0);
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); setTimeout(rodar, 500); } }, {threshold:.6});
+    io.observe(box);
+  } else rodar();
+})();
+
+/* ===================== tema e PDF ===================== */
+(function(){
+  const raiz = document.documentElement, btn = $('#tema-btn');
+  const escuroSistema = () => window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  function aplicar(){
+    if (estado.tema) raiz.setAttribute('data-theme', estado.tema); else raiz.removeAttribute('data-theme');
+    const escuro = estado.tema ? estado.tema === 'dark' : escuroSistema();
+    btn.textContent = escuro ? 'Tema claro' : 'Tema escuro';
+  }
+  btn.addEventListener('click', () => {
+    const escuro = estado.tema ? estado.tema === 'dark' : escuroSistema();
+    estado.tema = escuro ? 'light' : 'dark'; salvar(); aplicar();
+  });
+  aplicar();
+  $('#pdf-btn').addEventListener('click', () => window.print());
+})();
+
+/* ===================== sumário e navegação ===================== */
+(function(){
+  const lista = $('#sumario');
+  let grupoAtual = null;
+  $$('main section[data-titulo]').forEach(s => {
+    const g = s.dataset.grupo;
+    if (g && g !== grupoAtual){ lista.append(el('li', {class:'grupo', role:'presentation'}, g)); grupoAtual = g; }
+    const li = el('li', {class: s.dataset.tipo === 'extra' ? 'extra' : 'cap'}, el('a', {href:'#' + s.id}, el('span', {}, s.dataset.titulo)));
+    lista.append(li);
+  });
+  // números dos capítulos no título
+  let n = 0;
+  $$('main section[data-titulo]').forEach(s => { if (s.dataset.tipo !== 'extra'){ n++; const c = $('.cap-num', s); if (c) c.textContent = 'Capítulo ' + n; } });
+  const lateral = $('#lateral'), mb = $('#menu-btn');
+  function fechar(){ lateral.classList.remove('aberta'); mb.setAttribute('aria-expanded', 'false'); $('main').inert = false; }
+  mb.addEventListener('click', () => { const ab = !lateral.classList.contains('aberta'); lateral.classList.toggle('aberta', ab); mb.setAttribute('aria-expanded', String(ab)); $('main').inert = ab; if (ab) $('a', lateral).focus(); });
+  lateral.addEventListener('click', e => { if (e.target.closest('a')) fechar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lateral.classList.contains('aberta')){ fechar(); mb.focus(); } });
+  if (!('IntersectionObserver' in window)) return;
+  const links = $$('a', lista);
+  const mapa = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ links.forEach(a => a.removeAttribute('aria-current')); const a = mapa.get(e.target.id); if (a) a.setAttribute('aria-current', 'true'); }
+  }), {rootMargin:'-25% 0px -70% 0px'});
+  $$('main section[data-titulo]').forEach(s => io.observe(s));
+})();
+
+/* ===================== teste de intuição ===================== */
+(function(){
+  const box = $('#intuicao'); if (!box || typeof TRIAGEM === 'undefined') return;
+  let i = 0, acertos = 0;
+  const conta = $('.conta', box), caso = $('.caso', box), ops = $('.opcoes-int', box), ret = $('#int-retorno'), prox = $('#int-prox');
+  function mostrar(){
+    const t = TRIAGEM[i];
+    conta.textContent = `Situação ${i + 1} de ${TRIAGEM.length}`;
+    caso.textContent = t.caso; ops.innerHTML = ''; ret.innerHTML = ''; prox.hidden = true;
+    t.ops.forEach((o, k) => ops.append(el('button', {type:'button', class:'btn sec', onclick:() => responder(k)}, o)));
+  }
+  function responder(k){
+    const t = TRIAGEM[i], ok = k === t.c;
+    if (ok) acertos++;
+    $$('button', ops).forEach((b, j) => { b.disabled = true; if (j === t.c) b.classList.remove('sec'); });
+    ret.innerHTML = '';
+    ret.append(el('div', {class:'retorno ' + (ok ? 'ok' : 'no')}, el('span', {class:'veredito'}, ok ? 'Isso mesmo.' : 'Não é bem assim. Resposta: ' + t.ops[t.c] + '.'), el('span', {html:t.e})));
+    prox.hidden = false; prox.textContent = i < TRIAGEM.length - 1 ? 'Próxima situação' : 'Ver resultado'; const rt = $('.retorno', ret); rt.tabIndex = -1; rt.focus();
+  }
+  prox.addEventListener('click', () => {
+    if (i < TRIAGEM.length - 1){ i++; mostrar(); caso.focus(); return; }
+    conta.textContent = 'Resultado'; ops.innerHTML = ''; prox.hidden = true;
+    caso.textContent = `Você acertou ${acertos} de ${TRIAGEM.length}.`;
+    ret.innerHTML = '';
+    ret.append(el('p', {class:'int-final'}, acertos >= TRIAGEM.length - 1 ? 'Boa intuição. O material vai dar nome e fundamento legal ao que você já percebe.' : 'Normal errar aqui: várias regras de pena contrariam o senso comum. Cada uma delas está explicada nos capítulos abaixo.'),
+      el('button', {type:'button', class:'btn sec', onclick:() => { i = 0; acertos = 0; mostrar(); caso.focus(); }}, 'Refazer o teste'));
+  });
+  caso.setAttribute('tabindex', '-1');
+  mostrar();
+})();
+
+/* ===================== simulador de dosimetria ===================== */
+(function(){
+  const raiz = $('#simulador'); if (!raiz) return;
+  const f = id => $('#' + id, raiz);
+  const regua = criarRegua(f('s-regua'));
+  const PRESETS = typeof PRESETS_SIM !== 'undefined' ? PRESETS_SIM : [];
+  const sel = f('s-crime');
+  PRESETS.forEach((p, k) => sel.append(el('option', {value:k}, p.nome)));
+  sel.append(el('option', {value:'livre'}, 'Outro (digite os limites)'));
+  const contadores = {ag:0, at:0};
+  const causas = [];
+  function aplicarPreset(){
+    const p = PRESETS[sel.value]; if (!p) return;
+    f('s-min-a').value = Math.floor(p.min / 12); f('s-min-m').value = p.min % 12;
+    f('s-max-a').value = Math.floor(p.max / 12); f('s-max-m').value = p.max % 12;
+    f('s-especie').value = p.especie; f('s-violencia').checked = !!p.violencia; f('s-culposo').checked = !!p.culposo;
+    raiz.dataset.trafico = p.trafico ? '1' : '';
+  }
+  sel.addEventListener('change', () => { if (sel.value !== 'livre') aplicarPreset(); calcular(); });
+  $$('.contador', raiz).forEach(c => {
+    const k = c.dataset.k, out = $('output', c);
+    $$('button', c).forEach(b => b.addEventListener('click', () => { contadores[k] = Math.max(0, Math.min(6, contadores[k] + Number(b.dataset.d))); out.value = contadores[k]; calcular(); }));
+  });
+  function desenharCausas(){
+    const ul = f('s-causas'); ul.innerHTML = '';
+    if (!causas.length) ul.append(el('li', {}, el('span', {class:'ajuda'}, 'Nenhuma causa adicionada.')));
+    causas.forEach((c, k) => ul.append(el('li', {}, el('span', {}, (c.tipo === '+' ? 'Aumento de ' : 'Diminuição de ') + c.frac),
+      el('button', {type:'button', class:'btn-texto', 'aria-label':`Remover ${c.tipo === '+' ? 'aumento' : 'diminuição'} de ${c.frac}`, onclick:() => { causas.splice(k, 1); desenharCausas(); calcular(); }}, 'remover'))));
+  }
+  f('s-add').addEventListener('click', () => { if (causas.length >= 5){ f('s-causas').append(el('li', {}, el('span', {class:'ajuda'}, 'Máximo de 5 causas no simulador.'))); return; } causas.push({tipo:f('s-c-tipo').value, frac:f('s-c-frac').value}); desenharCausas(); calcular(); });
+  $$('input,select', raiz).forEach(i => { if (i !== sel) i.addEventListener('input', () => { if (i.id && i.id.match(/^s-(min|max)/)){ sel.value = 'livre'; raiz.dataset.trafico = ''; } calcular(); }); });
+
+  function calcular(){
+    $$('input[type=number]', raiz).forEach(i => { const v = +i.value; if (i.value !== '' && (v < +i.min || v > +i.max)) i.value = Math.max(+i.min, Math.min(+i.max, v)); });
+    const min = dias(+f('s-min-a').value || 0, +f('s-min-m').value || 0);
+    const max = dias(+f('s-max-a').value || 0, +f('s-max-m').value || 0);
+    const passos = f('s-passos'); passos.innerHTML = '';
+    const res = f('s-res');
+    if (!(min > 0) || max <= min){ res.innerHTML = '<p>Informe uma pena mínima maior que zero e uma pena máxima maior que a mínima.</p>'; return; }
+    regua.escala(min, max);
+    const add = (cls, titulo, valor, desc) => passos.append(el('li', {class:cls}, el('div', {class:'p-t'}, el('span', {}, titulo), el('b', {}, fmt(valor))), el('div', {class:'p-d', html:desc})));
+    // 1ª fase
+    const n = $$('.s-circ:checked', raiz).length;
+    const crit = f('s-criterio').value;
+    const unid = crit === 'oitavo' ? (max - min) / 8 : min / 6;
+    let base = min + n * unid, tetoBase = false;
+    if (base > max){ base = max; tetoBase = true; }
+    base = Math.floor(base);
+    add('f1', '1ª fase: pena-base', base, n === 0 ? 'Todas as circunstâncias do art. 59 neutras ou favoráveis: pena-base no mínimo legal.' :
+      `${n} circunstância${n > 1 ? 's' : ''} desfavorável${n > 1 ? 'is' : ''} × ${crit === 'oitavo' ? '1/8 do intervalo entre mínimo e máximo' : '1/6 da pena mínima'} (${fmt(unid)} cada).` + (tetoBase ? ' Limitada ao máximo legal (art. 59, II).' : ''));
+    // 2ª fase
+    const liquido = contadores.ag - contadores.at;
+    let inter = Math.floor(base * (1 + liquido / 6)), nota2 = '';
+    if (liquido === 0) nota2 = contadores.ag ? 'Agravantes e atenuantes em igual número se compensam (a compensação é tema de jurisprudência; veja o capítulo de dosimetria).' : 'Sem agravantes nem atenuantes.';
+    else nota2 = `${Math.abs(liquido)} ${liquido > 0 ? 'agravante' : 'atenuante'}${Math.abs(liquido) > 1 ? 's' : ''} líquida${Math.abs(liquido) > 1 ? 's' : ''} × 1/6 da pena-base (fração usual; a lei não fixa o quantum).`;
+    if (inter < min){ inter = min; nota2 += ' A pena não desce abaixo do mínimo nesta fase (STJ, Súmula 231).'; }
+    if (inter > max){ inter = max; nota2 += ' A pena não sobe acima do máximo nesta fase.'; }
+    add('f2', '2ª fase: pena intermediária', inter, nota2);
+    // 3ª fase
+    let def = inter; const txt3 = [];
+    causas.forEach(c => { const fr = FRACOES[c.frac]; def = Math.floor(def * (c.tipo === '+' ? 1 + fr : 1 - fr)); txt3.push(`${c.tipo === '+' ? 'aumento' : 'diminuição'} de ${c.frac} → ${fmt(def)}`); });
+    add('f3', '3ª fase: pena definitiva', def, causas.length ? 'Aplicadas em cascata, uma sobre o resultado da outra: ' + txt3.join('; ') + '. Aqui a pena pode ficar abaixo do mínimo ou acima do máximo.' + (causas.length > 1 ? ' Se forem causas da Parte Especial do mesmo sinal, o juiz pode aplicar só a que mais aumente ou diminua (art. 68, parágrafo único).' : '') : 'Sem causas de aumento ou de diminuição: a pena intermediária torna-se definitiva.');
+    regua.marcar(def, 3);
+    // regime, PRD e sursis
+    const reinc = f('s-reinc').checked, det = f('s-especie').value === 'detencao';
+    const violencia = f('s-violencia').checked, culposo = f('s-culposo').checked, vd = f('s-vd').checked, idoso = f('s-idoso').checked;
+    const detr = dias(+f('s-detr-a').value || 0, +f('s-detr-m').value || 0);
+    const pReg = Math.max(0, def - detr);
+    let regime, motivo;
+    if (pReg > dias(8)){ regime = det ? 'semiaberto' : 'fechado'; motivo = det ? 'pena superior a 8 anos, mas a detenção não admite regime inicial fechado (art. 33, caput)' : 'pena superior a 8 anos (art. 33, § 2º, a)'; }
+    else if (pReg > dias(4)){ if (!reinc){ regime = 'semiaberto'; motivo = 'não reincidente, pena superior a 4 e até 8 anos (art. 33, § 2º, b)'; } else { regime = det ? 'semiaberto' : 'fechado'; motivo = det ? 'reincidente, mas a detenção não começa no fechado' : 'reincidente com pena superior a 4 anos (art. 33, § 2º, b, a contrario)'; } }
+    else { if (!reinc){ regime = 'aberto'; motivo = 'não reincidente, pena até 4 anos (art. 33, § 2º, c)'; } else if (n === 0){ regime = 'semiaberto'; motivo = 'reincidente com pena até 4 anos e circunstâncias judiciais favoráveis (STJ, Súmula 269)'; } else { regime = det ? 'semiaberto' : 'fechado'; motivo = 'reincidente com circunstâncias judiciais desfavoráveis: a Súmula 269 do STJ não se aplica'; } }
+    let obsReg = detr ? ` Considerada a detração de ${fmt(detr)} (CPP, art. 387, § 2º), a pena para fins de regime é de ${fmt(pReg)}.` : '';
+    if (n > 0 && regime !== 'fechado') obsReg += ' Como há circunstância judicial desfavorável, o juiz pode fixar regime mais gravoso, com fundamentação concreta (art. 33, § 3º; STF, Súmula 719).';
+    // PRD: impedimentos objetivos x juízo sobre as circunstâncias (art. 44, III, não inclui as consequências do crime)
+    const n44 = $$('.s-circ:checked', raiz).filter(c => !c.dataset.fora44).length;
+    const prdMotivos = [];
+    if (!culposo){ if (def > dias(4)) prdMotivos.push('pena superior a 4 anos em crime doloso'); if (violencia) prdMotivos.push('crime doloso com violência ou grave ameaça à pessoa'); }
+    if (reinc) prdMotivos.push('reincidência em crime doloso (exceção do art. 44, § 3º, só se a medida for socialmente recomendável e não houver reincidência específica)');
+    if (vd && violencia) prdMotivos.push('violência ou grave ameaça contra a mulher no âmbito doméstico (STJ, Súmula 588)');
+    const prdOk = prdMotivos.length === 0;
+    const prdDuvida = prdOk && n44 > 0;
+    let prdComo = def <= dias(1) ? 'uma pena de multa ou uma restritiva de direitos' : 'uma restritiva de direitos e multa, ou duas restritivas de direitos';
+    if (vd) prdComo += '; na violência doméstica contra a mulher, vedadas a prestação pecuniária e a substituição que implique pagamento isolado de multa (Lei 11.340/2006, art. 17)';
+    // sursis
+    const sursisMotivos = [];
+    const limSursis = idoso ? dias(4) : dias(2);
+    if (def > limSursis) sursisMotivos.push(`pena superior a ${idoso ? '4' : '2'} anos`);
+    if (reinc) sursisMotivos.push('reincidência em crime doloso (art. 77, I)');
+    if (prdOk && !prdDuvida) sursisMotivos.push('a substituição por restritiva de direitos é cabível e tem preferência (art. 77, III)');
+    const sursisOk = sursisMotivos.length === 0;
+    const sursisDuvida = sursisOk && n44 > 0;
+    const trafico = raiz.dataset.trafico === '1';
+    const juizo = art => `<strong>depende de juízo fundamentado</strong>: os requisitos objetivos estão presentes, mas há circunstância judicial desfavorável, o que em regra desaconselha o benefício (${art}).`;
+    clearTimeout(calcular.t); calcular.t = setTimeout(() => { const st = f('s-status'); if (st) st.textContent = `Pena definitiva: ${fmt(def)}. Regime inicial ${regime}.`; }, 600);
+    res.innerHTML = '';
+    res.append(el('div', {class:'resultado'},
+      el('div', {class:'ui', style:'font-size:14px;color:var(--tinta-2)'}, 'Pena definitiva'),
+      el('div', {class:'r-pena'}, fmt(def) + (det ? ' de detenção' : ' de reclusão')),
+      el('dl', {},
+        el('dt', {}, 'Regime inicial'), el('dd', {html:`<strong>${regime}</strong>: ${motivo}.${obsReg}`}),
+        el('dt', {}, 'Substituição'), el('dd', {html: !prdOk ? `<strong>não cabível</strong>: ${prdMotivos.join('; ')}.` : prdDuvida ? juizo('art. 44, III') : `<strong>cabível em tese</strong> (art. 44): por ${prdComo} (§ 2º).`}),
+        el('dt', {}, 'Sursis'), el('dd', {html: (!sursisOk ? `<strong>não cabível</strong>: ${sursisMotivos.join('; ')}.` : sursisDuvida ? juizo('art. 77, II') : `<strong>cabível em tese</strong> (art. 77${idoso ? ', § 2º' : ''}).`) + (trafico && sursisOk ? ' Atenção: o art. 44 da Lei 11.343/2006 ainda declara o tráfico insuscetível de sursis; a declaração de inconstitucionalidade do HC 97.256 alcançou só a vedação das restritivas de direitos.' : '')})
+      )));
+  }
+  desenharCausas();
+  if (PRESETS.length){ sel.value = 0; aplicarPreset(); }
+  calcular();
+})();
+
+/* ===================== jurisprudência ===================== */
+(function(){
+  const box = $('#lista-juris'); if (!box || typeof JURIS === 'undefined') return;
+  const NOMES = {vin:'Súmula vinculante', sum:'Súmula', tese:'Precedente / tese', sup:'Superada ou cancelada'};
+  let filtro = '';
+  function desenhar(){
+    box.innerHTML = '';
+    JURIS.filter(j => !filtro || j.tipo === filtro).forEach(j => box.append(el('article', {class:'julgado'},
+      el('h4', {}, el('span', {class:'etq ' + j.tipo}, NOMES[j.tipo]), j.titulo),
+      el('div', {class:'teor', html:j.teor}),
+      j.nota ? el('div', {class:'jn', html:j.nota}) : null,
+      el('div', {class:'ref'}, j.ref, ' ', j.url ? el('a', {href:j.url, target:'_blank', rel:'noopener', 'aria-label':'Fonte oficial: ' + j.titulo}, 'Fonte oficial') : null))));
+  }
+  const fj = $('#filtro-juris');
+  if (fj){
+    const tipos = [['', 'Todas'], ...Object.entries(NOMES).filter(([k]) => JURIS.some(j => j.tipo === k))];
+    tipos.forEach(([k, nome]) => fj.append(el('button', {type:'button', class:'btn sec pq', 'aria-pressed': k === '' ? 'true' : 'false', onclick:e => { filtro = k; $$('button', fj).forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false')); desenhar(); }}, nome)));
+  }
+  desenhar();
+})();
+
+/* ===================== flashcards ===================== */
+(function(){
+  const carta = $('#carta'); if (!carta || typeof FLASH === 'undefined') return;
+  let fila = [], i = 0, verso = false;
+  function montar(){ fila = FLASH.map((c, k) => k).filter(k => !estado.cartas[k]); if (!fila.length) fila = []; i = 0; verso = false; desenhar(); }
+  function desenhar(){
+    const total = FLASH.length, sabidas = Object.keys(estado.cartas).length;
+    $('#fc-conta').textContent = `${sabidas} de ${total} que você já sabe`;
+    $('#fc-barra').style.width = (100 * sabidas / total) + '%';
+    $('#pl-cartas').textContent = sabidas; $('#pl-cartas-total').textContent = total;
+    if (!fila.length){
+      carta.className = 'carta'; carta.innerHTML = '';
+      carta.append('Você marcou todas as cartas como sabidas. Recomece o baralho para revisar.');
+      $('#fc-pos').textContent = ''; $('#fc-sim').disabled = $('#fc-nao').disabled = true; return;
+    }
+    $('#fc-sim').disabled = $('#fc-nao').disabled = false;
+    const c = FLASH[fila[i]];
+    $('#fc-pos').textContent = `Carta ${i + 1} de ${fila.length}`;
+    carta.className = 'carta' + (verso ? ' verso' : '');
+    carta.innerHTML = '';
+    carta.append(el('span', {class:'lado'}, verso ? 'Resposta' : 'Pergunta'), el('span', {html: verso ? c.v : c.f}), el('span', {class:'dica'}, verso ? 'Clique para ver a pergunta de novo.' : 'Clique ou tecle Espaço para ver a resposta.'));
+  }
+  carta.addEventListener('click', () => { if (!fila.length) return; verso = !verso; desenhar(); });
+  $('#fc-sim').addEventListener('click', () => { estado.cartas[fila[i]] = 1; salvar(); fila.splice(i, 1); if (i >= fila.length) i = 0; verso = false; desenhar(); });
+  $('#fc-nao').addEventListener('click', () => { const k = fila.splice(i, 1)[0]; fila.push(k); if (i >= fila.length) i = 0; verso = false; desenhar(); });
+  $('#fc-emb').addEventListener('click', () => { for (let k = fila.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [fila[k], fila[j]] = [fila[j], fila[k]]; } i = 0; verso = false; desenhar(); });
+  $('#fc-reset').addEventListener('click', () => { if (!confirm('Recomeçar o baralho? As cartas marcadas como sabidas voltam para a fila.')) return; estado.cartas = {}; salvar(); montar(); });
+  montar();
+})();
+
+/* ===================== questões ===================== */
+const LETRAS = 'ABCDE';
+const NIVEL = {1:'fácil', 2:'média', 3:'difícil'};
+function placar(){
+  if (typeof QUESTOES === 'undefined') return;
+  const ids = new Set(QUESTOES.map(q => String(q.id)));
+  const resp = Object.keys(estado.resp).filter(k => ids.has(k));
+  const ac = resp.filter(k => estado.resp[k] === QUESTOES.find(q => String(q.id) === k).c).length;
+  $('#pl-resp').textContent = resp.length; $('#pl-total').textContent = QUESTOES.length;
+  $('#pl-barra').style.width = (QUESTOES.length ? 100 * resp.length / QUESTOES.length : 0) + '%';
+  $('#pl-acertos').textContent = ac; $('#pl-pct').textContent = resp.length ? `(${Math.round(100 * ac / resp.length)}%)` : '';
+  const tb = $('#desempenho tbody');
+  if (tb){
+    tb.innerHTML = '';
+    [...new Set(QUESTOES.map(q => q.tema))].forEach(t => {
+      const qs = QUESTOES.filter(q => q.tema === t);
+      const r = qs.filter(q => estado.resp[q.id] !== undefined), a = r.filter(q => estado.resp[q.id] === q.c);
+      const pct = r.length ? Math.round(100 * a.length / r.length) : null;
+      const barra = el('div', {class:'barra', style:'margin:4px 0 0;max-width:10rem', 'aria-hidden':'true'}, el('i', {style:`width:${pct || 0}%`}));
+      tb.append(el('tr', {},
+        el('th', {scope:'row'}, el('button', {type:'button', class:'btn-texto', style:'color:var(--tinta);text-align:left', onclick:() => { const f = $('#f-tema'); f.value = t; f.dispatchEvent(new Event('change')); $('#questoes').scrollIntoView(); }}, t)),
+        el('td', {class:'num'}, String(qs.length)), el('td', {class:'num'}, String(r.length)), el('td', {class:'num'}, String(a.length)),
+        el('td', {}, pct === null ? 'sem respostas' : pct + '%', barra)));
+    });
+  }
+}
+if (typeof FLASH === 'undefined'){ const l = $('#pl-cartas-linha'); if (l) l.hidden = true; }
+function desenharQuestao(q, num){
+  const box = el('article', {class:'questao', id:'q-' + q.id});
+  box.append(el('div', {class:'q-meta'}, el('span', {class:'q-num'}, 'Questão ' + num), el('span', {}, q.tema), el('span', {}, q.tipo === 'ce' ? 'Certo ou errado' : 'Múltipla escolha'), el('span', {}, 'Dificuldade ' + NIVEL[q.n])));
+  box.append(el('p', {class:'q-enun', html:q.e}));
+  const r = estado.resp[q.id];
+  const respondida = r !== undefined;
+  const opsBox = el('div', {class: q.tipo === 'ce' ? 'q-ce' : 'q-ops', role:'group', 'aria-label':'Alternativas'});
+  const opcoes = q.tipo === 'ce' ? [['Certo', 1], ['Errado', 0]] : q.a.map((t, k) => [t, k]);
+  opcoes.forEach(([t, v], k) => {
+    const b = el('button', {type:'button', class:'q-op', disabled: respondida},
+      q.tipo === 'ce' ? el('span', {}, t) : [el('span', {class:'l'}, LETRAS[k] + ')'), el('span', {html:t})]);
+    if (respondida){
+      if (v === q.c) b.classList.add('certa'); else if (v === r) b.classList.add('errada');
+      const rot = v === q.c && v === r ? '✓ Gabarito, sua resposta' : v === q.c ? '✓ Gabarito' : v === r ? '✗ Sua resposta' : '';
+      if (rot) (q.tipo === 'ce' ? b : b.lastChild).append(el('span', {class:'marca-r'}, rot));
+    }
+    b.addEventListener('click', () => { estado.resp[q.id] = v; salvar(); const novo = desenharQuestao(q, num); box.replaceWith(novo); placar(); const c = $('.q-com', novo); if (c) c.focus(); });
+    opsBox.append(b);
+  });
+  box.append(opsBox);
+  if (respondida){
+    const ok = r === q.c;
+    const gab = q.tipo === 'ce' ? (q.c ? 'Certo' : 'Errado') : 'letra ' + LETRAS[q.c];
+    box.append(el('div', {class:'q-com ' + (ok ? 'ok' : 'no'), tabindex:'-1'},
+      el('span', {class:'veredito'}, (ok ? 'Você acertou. ' : 'Você errou. ') + 'Gabarito: ' + gab + '.'),
+      el('div', {html:q.com}),
+      el('div', {class:'refs'}, 'Base: ' + q.r.join('; ') + '.'),
+      el('button', {type:'button', class:'btn-texto', onclick:() => { delete estado.resp[q.id]; salvar(); box.replaceWith(desenharQuestao(q, num)); placar(); }}, 'Responder de novo')));
+  }
+  return box;
+}
+(function(){
+  const lista = $('#lista-q'); if (!lista || typeof QUESTOES === 'undefined') return;
+  const fT = $('#f-tema'), fF = $('#f-formato'), fN = $('#f-nivel'), fS = $('#f-status');
+  fT.append(el('option', {value:''}, 'Todos'));
+  [...new Set(QUESTOES.map(q => q.tema))].forEach(t => fT.append(el('option', {value:t}, t)));
+  let ordem = QUESTOES.map((q, k) => ({q, num:k + 1}));
+  const emb = $('#q-embaralhar');
+  if (emb) emb.addEventListener('click', () => { for (let k = ordem.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [ordem[k], ordem[j]] = [ordem[j], ordem[k]]; } listar(); });
+  function filtradas(){
+    return ordem.filter(({q}) => {
+      const r = estado.resp[q.id];
+      if (fT.value && q.tema !== fT.value) return false;
+      if (fF.value && q.tipo !== fF.value) return false;
+      if (fN.value && String(q.n) !== fN.value) return false;
+      if (fS.value === 'pend' && r !== undefined) return false;
+      if (fS.value === 'erro' && (r === undefined || r === q.c)) return false;
+      if (fS.value === 'acerto' && r !== q.c) return false;
+      return true;
+    });
+  }
+  function listar(){
+    lista.innerHTML = '';
+    const fl = filtradas();
+    if (!fl.length) lista.append(el('p', {class:'vazio'}, 'Nenhuma questão com esses filtros. Mude a seleção acima.'));
+    fl.forEach(({q, num}) => lista.append(desenharQuestao(q, num)));
+    $('#q-resumo').textContent = `Mostrando ${fl.length} de ${QUESTOES.length} questões.`;
+  }
+  [fT, fF, fN, fS].forEach(s => s.addEventListener('change', listar));
+  $('#q-reset').addEventListener('click', () => { if (confirm('Apagar todas as suas respostas? Isso não pode ser desfeito.')){ estado.resp = {}; salvar(); listar(); placar(); } });
+  listar(); placar();
+})();
+
+</script>
+</body>
+</html>
