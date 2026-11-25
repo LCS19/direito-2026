@@ -321,59 +321,152 @@ details.prever summary:hover{text-decoration:underline;text-underline-offset:3px
 .pdf-dica{margin:8px 0 0;font-size:13px;color:var(--tinta-suave);line-height:1.35}
 .so-impressao{display:none}
 
-/* impressão e PDF: só o conteúdo, com margem larga à direita para anotações */
-@page{size:A4;margin:16mm 52mm 18mm 16mm}
+/* artigos explicados (ELI5) */
+.eli5-indice{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 20px}
+.eli5-indice a{font-family:var(--ui);font-size:14px;font-weight:600;padding:5px 11px;border:1px solid var(--linha-ctrl);border-radius:999px;background:var(--superficie);color:var(--tinta);text-decoration:none;font-variant-numeric:tabular-nums}
+.eli5-indice a:hover{background:var(--superficie-2)}
+.eli5-indice a:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.eli5-lista{display:grid;gap:8px;margin:0 0 24px}
+details.eli5{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);min-width:0;scroll-margin-top:16px}
+details.eli5[open]{border-color:var(--tinta-suave)}
+details.eli5 summary{display:grid;grid-template-columns:110px 1fr;gap:2px 16px;align-items:baseline;padding:14px 18px;cursor:pointer;list-style:none;font-family:var(--ui)}
+details.eli5 summary::-webkit-details-marker{display:none}
+details.eli5 summary:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+details.eli5 summary:hover .eli5-nome{text-decoration:underline;text-underline-offset:3px}
+.eli5-num{grid-row:1 / span 2;font-family:var(--titulo);font-stretch:75%;font-weight:800;font-size:26px;line-height:1.1;white-space:nowrap}
+.eli5-nome{font-weight:650;font-size:18px;line-height:1.3}
+.eli5-ideia{font-family:var(--texto);font-size:16px;line-height:1.45;color:var(--tinta-suave)}
+.eli5-partes{list-style:none;margin:0;padding:0 18px 8px}
+.eli5-partes li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}
+.eli5-rot{font-family:var(--ui);font-weight:700;font-size:14px;color:var(--tinta-suave);padding-top:3px}
+.eli5-par{min-width:0}
+.eli5-lei{margin:0 0 8px;padding-left:12px;border-left:3px solid var(--linha-ctrl);font-size:15.5px;line-height:1.5;color:var(--tinta-suave);font-style:italic;max-width:68ch}
+.eli5-simples{margin:0;font-size:17px;line-height:1.6;max-width:68ch}
+@media (max-width:640px){
+  details.eli5 summary,.eli5-partes li{grid-template-columns:1fr;gap:4px}
+  .eli5-num{grid-row:auto}
+  .eli5-partes{padding:0 14px 8px}
+}
+
+/* impressão e PDF: modelo de material de revisão (capa com sumário, capítulos, coluna de anotações) */
+.art,.par{font:inherit;color:inherit}
+@page{size:A4;margin:18mm 64mm 20mm 17mm;background:#F6F0E4;
+  @top-right-corner{content:"ANOTAÇÕES";font:600 6.5pt/1 'Segoe UI',Archivo,sans-serif;letter-spacing:.24em;color:#A89C88;text-align:left;vertical-align:bottom;padding:0 0 3mm 7mm}
+  @right-middle{content:"";border-left:.75pt dashed #C9BCA5;margin-left:4mm}
+  @bottom-left{content:"Extinção do processo e sentença · " counter(page);font:400 7.5pt/1 'Segoe UI',Archivo,sans-serif;color:#8A7F70;text-align:left;vertical-align:top;padding-top:6mm}
+}
+@page :first{margin:18mm 17mm 20mm 17mm;
+  @top-right-corner{content:""} @right-middle{content:"";border:0} @bottom-left{content:""}}
 @media print{
-  :root:root:root{--fundo:#fff;--superficie:#fff;--superficie-2:#f4f4f4;--tinta:#111;--tinta-suave:#444;--linha:#999;--linha-ctrl:#777;
-    --sem:#7a4300;--sem-fundo:#fff;--sem-traco:#a8701a;--com:#1f3577;--com-fundo:#fff;--com-traco:#5068b8;color-scheme:light}
-  html{font-size:100%}
-  body{background:#fff;color:#111;font-size:10.5pt;line-height:1.5}
-  .lateral,.apoio,.pular,.triagem,#flashcards,#questoes,.tema-btn,.pdf-btn,.pdf-dica{display:none!important}
+  :root:root:root{--fundo:#F6F0E4;--superficie:#FAF6EE;--superficie-2:#EFE6D4;--tinta:#2B2620;--tinta-suave:#6B6257;--linha:#D9CDB6;--linha-ctrl:#A89C88;
+    --sem:#8A5410;--sem-fundo:#F3E6CF;--sem-traco:#A8701A;--com:#2F4A93;--com-fundo:#E3E8F3;--com-traco:#5068B8;color-scheme:light}
+  html{font-size:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#F6F0E4;color:#2B2620;font:10.5pt/1.55 Cambria,Literata,Georgia,serif}
+  .lateral,.apoio,.pular,#inicio,#flashcards,#questoes,.tema-btn,.pdf-btn,.pdf-dica{display:none!important}
   .so-impressao{display:block}
   .pagina{display:block}
-  main{padding:0}
-  section{max-width:none;margin:0;padding-top:0}
-  section + section{margin-top:22pt}
-  #inicio{padding-top:0}
-  h1{font-size:30pt;line-height:1;margin-bottom:8pt}
-  .chamada{font-size:11.5pt;max-width:none;margin-top:6pt}
-  .trilho{max-width:105mm;margin-top:10pt}
-  .trilho-legenda{font-size:9pt}
-  h2{font-size:19pt;margin:0 0 8pt;padding-top:8pt;border-top:1.5pt solid #111;break-after:avoid}
-  h3{font-size:12.5pt;margin:14pt 0 5pt;break-after:avoid}
-  h4{font-size:11pt;break-after:avoid}
-  p,li{orphans:3;widows:3}
+  main{padding:0;counter-reset:cap}
+  section{max-width:none;margin:0;padding:0}
+  .largo{margin-left:0;margin-right:0;width:auto;max-width:none}
+  p,li{text-align:justify;hyphens:auto;orphans:3;widows:3}
   a{color:inherit;text-decoration:none}
-  blockquote.lei{background:none;border-left:2.5pt solid #111;padding:4pt 0 4pt 10pt;font-size:9.5pt;break-inside:avoid}
-  blockquote.lei.sem{border-left-color:#a8701a} blockquote.lei.com{border-left-color:#5068b8}
-  .nota{background:none;border:.75pt solid #777;font-size:9.5pt;padding:7pt 9pt;break-inside:avoid}
-  details.prever{border:.75pt dashed #555;padding:0 9pt;break-inside:avoid}
-  details.prever summary{list-style:none;font-size:10pt;padding:7pt 0}
+  *{box-shadow:none!important}
+  h2,h3,h4,summary,th,.etq,.cap-sub,.capa{font-family:'Segoe UI',Archivo,sans-serif}
+
+  /* capa */
+  .capa{padding-top:6mm;break-after:page}
+  .capa-kicker{font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:#6B6257;margin:0 0 9pt}
+  .capa-titulo{font-size:33pt;font-weight:700;line-height:1.08;letter-spacing:-.015em;color:#2B2620;margin:0;text-align:left}
+  .capa-sub{font:400 12pt/1.4 Cambria,Literata,serif;color:#6B6257;margin:9pt 0 0;text-align:left}
+  .capa-fio{width:32mm;height:2pt;background:#C25A2C;margin:10mm 0 8mm}
+  .capa-sumario{list-style:none;margin:0;padding:0;max-width:125mm}
+  .capa-sumario li{display:flex;align-items:baseline;border-bottom:.5pt solid #DDD2BF;padding:3.6pt 0;font-size:9.5pt;text-align:left;color:#2B2620}
+  .capa-sumario .n{flex:0 0 10mm;color:#6B6257}
+  .capa-sumario .t{flex:1}
+  .capa-sumario .a{font-size:7.5pt;color:#8A7F70;text-align:right;padding-left:8pt}
+  .capa-legenda{max-width:125mm;margin-top:9mm;break-inside:avoid;border-top:.5pt solid #D9CDB6;padding-top:8pt;font-size:7.5pt;line-height:1.5;color:#2B2620}
+  .capa-legenda .cl-tit{font-weight:700;font-size:8pt;margin:0 0 6pt;text-align:left}
+  .cl-grade{display:grid;grid-template-columns:1fr 1fr;gap:5pt 14pt}
+  .cl-grade > span{display:block;text-align:left}
+  .cl-q{display:inline-block;width:7pt;height:7pt;margin-right:5pt;vertical-align:-.5pt}
+  .cl-base{color:#8A7F70;margin:9pt 0 0}
+
+  /* capítulos */
+  section.capitulo{counter-increment:cap;break-before:page}
+  section.capitulo > h2::before{content:"Capítulo " counter(cap);display:block;font:600 8pt/1.6 'Segoe UI',Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6B6257;margin-bottom:4pt}
+  h2{font-size:21pt;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0;padding:0 0 6pt;border:0;border-bottom:1.5pt solid #2B2620;break-after:avoid}
+  .cap-sub{font-size:8pt;line-height:1.4;color:#6B6257;margin:5pt 0 15pt;text-align:left}
+  h3{font-size:12.5pt;font-weight:700;line-height:1.25;margin:16pt 0 5pt;break-after:avoid}
+  h4{font-size:10.5pt;font-weight:700;margin:12pt 0 4pt;break-after:avoid}
+
+  /* selo de artigo */
+  .art{font:600 6.8pt/1 'Segoe UI',Archivo,sans-serif;color:#2F5E93;background:#DCE6F2;border-radius:2pt;padding:1.6pt 3.6pt;margin:0 1pt;letter-spacing:0;vertical-align:1pt;white-space:nowrap}
+  h3 .art{font-size:7pt;vertical-align:2pt}
+  .par{display:none}
+
+  /* caixas por tipo */
+  .nota,p.t-aula,blockquote.lei,.julgado{border:0;border-left:2.5pt solid;border-radius:0 2pt 2pt 0;padding:8pt 11pt;margin:10pt 0;font-size:10pt;break-inside:avoid}
+  .nota{background:#F5E1D4;border-left-color:#C25A2C}
+  .nota p{margin:0}
+  .nota > strong:first-child,p.t-aula > strong:first-child{display:block;font:700 7pt/1.3 'Segoe UI',Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#B8501F;margin-bottom:3pt;text-align:left}
+  .nota.t-aula,p.t-aula{background:#E9E2EE;border-left-color:#7A5C93}
+  .nota.t-aula > strong:first-child,p.t-aula > strong:first-child{color:#6A4C85}
+  .nota.t-lei{background:#EEE6D6;border-left-color:#8A6A1E}
+  .nota.t-lei > strong:first-child{color:#7A5C16}
+  blockquote.lei{background:#EEE6D6;border-left-color:#8A6A1E;font-size:9.5pt}
+  blockquote.lei.sem{border-left-color:#A8701A} blockquote.lei.com{border-left-color:#5068B8}
+  blockquote.lei p{margin:0 0 3pt}
+  blockquote.lei cite{display:block;font:700 7pt/1.3 'Segoe UI',Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#7A5C16;margin-top:4pt}
+  .julgados{display:block}
+  .julgado{background:#E1EADF;border-left-color:#4E7A55;font-size:9.5pt}
+  .julgado h3{font-size:10pt;margin:0 0 3pt;color:#2E5437}
+  .julgado .ref{font-size:7.5pt;color:#5C6B5E}
+  .julgado .ref a{display:none}
+  details.prever{background:#EFE6D4;border:.75pt dashed #A89C88;border-radius:2pt;padding:0 11pt 8pt;margin:10pt 0;break-inside:avoid}
+  details.prever summary{list-style:none;font-weight:700;font-size:9.5pt;padding:8pt 0 4pt}
   details.prever summary::-webkit-details-marker{display:none}
   details.prever > div{font-size:9.5pt}
+
+  /* incisos */
   .incisos{display:block;margin:8pt 0}
-  .incisos details{border:0;border-top:.75pt solid #999;border-radius:0;background:none;padding:6pt 0}
+  .incisos details{border:0;border-top:.5pt solid #D9CDB6;border-radius:0;background:none;padding:7pt 0;break-inside:avoid}
   .incisos summary{display:block;padding:0;list-style:none}
   .incisos summary::-webkit-details-marker{display:none}
-  .incisos .num{display:inline;font-size:13pt;margin-right:6pt}
-  .incisos .nome{display:inline;font-size:11pt}
-  .incisos .sinais{display:flex;margin-top:3pt}
+  .incisos .num{display:inline;font-size:12pt;font-weight:700;margin-right:6pt}
+  .grupo-sem .num{color:#A8701A} .grupo-com .num{color:#3F57A6}
+  .incisos .nome{display:inline;font-size:10.5pt;font-weight:700}
+  .incisos .sinais{display:flex;gap:4pt;margin-top:3pt}
   .incisos .corpo{padding:3pt 0 0;font-size:10pt}
-  .etq{border:.5pt solid #777;background:none!important;font-size:8pt;padding:0 5pt}
-  .rolagem{overflow:visible;border:0;margin:8pt 0;background:none}
-  table{min-width:0;font-size:8.8pt;line-height:1.35;border:.75pt solid #777}
-  th,td{padding:4pt 6pt;border-bottom:.5pt solid #999}
-  thead th{background:#eee;font-size:8.8pt}
+  .etq{font-size:6.8pt;font-weight:600;border:0;background:#EFE6D4!important;color:#5C5345;padding:1.5pt 5pt;border-radius:2pt}
+
+  /* tabelas */
+  .rolagem{overflow:visible;border:0;margin:10pt 0;background:none}
+  table{width:100%;min-width:0;border-collapse:collapse;font:9pt/1.4 Cambria,Literata,serif;background:#FAF6EE;border:.75pt solid #D9CDB6}
   thead{display:table-header-group}
+  thead th{background:#3A322A!important;color:#fff!important;font-size:8pt;font-weight:600;padding:5pt 7pt;border:0;text-align:left}
+  thead th.c-sem{border-bottom:2pt solid #C9923F} thead th.c-com{border-bottom:2pt solid #8095D6}
+  tbody th{background:#EFE6D4;font-size:8.5pt;font-weight:600;color:#2B2620}
+  th,td{padding:5pt 7pt;border-bottom:.5pt solid #D9CDB6;vertical-align:top;text-align:left}
+  td{font-family:Cambria,Literata,Georgia,serif!important}
+  th{font-family:'Segoe UI',Archivo,sans-serif!important}
   tr{break-inside:avoid}
-  .julgados{display:block}
-  .julgado{border:0;border-top:.5pt solid #999;border-radius:0;background:none;padding:6pt 0;font-size:9.5pt;break-inside:avoid}
-  .julgado h3{font-size:10.5pt;margin:0 0 3pt}
-  .julgado .ref{font-size:8pt}
-  .julgado .ref a{display:none}
-  .fontes li{font-size:9pt}
-  footer{margin-top:16pt;font-size:8pt}
-  *{box-shadow:none!important}
+
+  .eli5-indice{display:none!important}
+  .eli5-lista{display:block}
+  details.eli5{background:none;border:0;border-radius:0;margin:0 0 16pt}
+  details.eli5 summary{display:block;padding:0 0 4pt;border-bottom:.75pt solid #2B2620;list-style:none;break-after:avoid}
+  details.eli5 summary::-webkit-details-marker{display:none}
+  .eli5-num{display:inline;font-family:'Segoe UI',Archivo,sans-serif;font-size:13pt;font-weight:700;font-stretch:normal;margin-right:6pt}
+  .eli5-nome{display:inline;font-family:'Segoe UI',Archivo,sans-serif;font-size:11pt;font-weight:700}
+  .eli5-ideia{display:block;font:italic 9.5pt/1.4 Cambria,Literata,serif;color:#6B6257;margin-top:2pt;text-align:left}
+  .eli5-partes{padding:0}
+  .eli5-partes li{display:grid;grid-template-columns:17mm 1fr;gap:0 8pt;padding:6pt 0;border-top:.5pt solid #D9CDB6;break-inside:avoid}
+  .eli5-partes li:first-child{border-top:0}
+  .eli5-rot{font-family:'Segoe UI',Archivo,sans-serif;font-size:8pt;font-weight:700;color:#6B6257;padding-top:1.5pt}
+  .eli5-lei{font-size:9pt;line-height:1.45;border-left:1.5pt solid #8A6A1E;padding-left:7pt;margin:0 0 4pt;color:#5C5345;max-width:none}
+  .eli5-simples{font-size:10pt;max-width:none}
+  .fontes li{font-size:9pt;text-align:left}
+  footer{margin-top:16pt;font-size:8pt;color:#6B6257}
 }
 </style>
 </head>
@@ -399,6 +492,7 @@ details.prever summary:hover{text-decoration:underline;text-underline-offset:3px
     <a href="#congruencia">Limites: congruência</a>
     <a href="#efeitos">Efeitos, hipoteca e remessa</a>
     <div class="grupo">Apoio</div>
+    <a href="#artigos">Artigos explicados</a>
     <a href="#jurisprudencia">Jurisprudência</a>
     <div class="grupo">Prática</div>
     <a href="#flashcards">Flashcards</a>
@@ -419,6 +513,26 @@ details.prever summary:hover{text-decoration:underline;text-underline-offset:3px
 <main id="conteudo">
 
 <!-- ============ ABERTURA ============ -->
+<div class="capa so-impressao" aria-hidden="true">
+  <p class="capa-kicker">Direito processual civil · Material de estudo</p>
+  <p class="capa-titulo">Extinção do processo<br>e sentença</p>
+  <p class="capa-sub">Código de Processo Civil, arts. 316–317 e 485–502</p>
+  <div class="capa-fio"></div>
+  <ol class="capa-sumario" id="capa-sumario"></ol>
+  <div class="capa-legenda">
+    <p class="cl-tit">Como ler este material</p>
+    <div class="cl-grade">
+      <span><span class="art">art. 485</span> artigo do CPC (salvo indicação)</span>
+      <span><i class="cl-q" style="background:#C25A2C"></i>Atenção: pontos que as provas cobram</span>
+      <span><i class="cl-q" style="background:#7A5C93"></i>Na aula: slides e livro-base</span>
+      <span><i class="cl-q" style="background:#4E7A55"></i>Jurisprudência (STF/STJ)</span>
+      <span><i class="cl-q" style="background:#8A6A1E"></i>Texto de lei e atualizações</span>
+      <span><i class="cl-q" style="border:.75pt dashed #A89C88"></i>Coluna à direita: espaço para anotações</span>
+    </div>
+    <p class="cl-base">Base: legislação brasileira (CPC/2015 e CC/2002 conforme texto compilado do Planalto), súmulas e teses do STF e do STJ. Confira sempre a redação vigente no seu Vade Mecum.</p>
+  </div>
+</div>
+
 <section id="inicio">
   <h1>Todo processo acaba. A&nbsp;pergunta é como.</h1>
   <p class="so-impressao">Extinção do processo e sentença. Processo civil brasileiro, CPC/2015. Material de estudo: versão para impressão e anotações.</p>
@@ -925,6 +1039,14 @@ details.prever summary:hover{text-decoration:underline;text-underline-offset:3px
       <p>No segundo, em regra sim: a Súmula 490 do STJ afasta a dispensa para sentenças ilíquidas. O professor propõe discutir a orientação do STJ, já sob o CPC/2015, que dispensaria a remessa quando o proveito econômico é mensurável por simples cálculo e claramente inferior ao limite. Os próprios slides marcam esse ponto como “a conferir”, e eu não o conferi na fonte.</p>
     </div>
   </details>
+</section>
+
+<!-- ============ ARTIGOS EXPLICADOS ============ -->
+<section id="artigos">
+  <h2>Artigos explicados de forma simples</h2>
+  <p>Aqui cada artigo do tema aparece desmontado: o caput, cada inciso, cada parágrafo. Em cima vem o texto da lei, conferido na publicação oficial do Planalto. Embaixo, o que ele quer dizer em palavras simples. Use esta seção para entender a ideia e volte aos capítulos para as exceções, a jurisprudência e as divergências.</p>
+  <nav class="eli5-indice" id="indice-artigos" aria-label="Ir para o artigo"></nav>
+  <div class="eli5-lista" id="lista-artigos"></div>
 </section>
 
 <!-- ============ JURISPRUDÊNCIA ============ -->
@@ -1471,6 +1593,68 @@ $('#tema-btn').addEventListener('click', () => {
   try { if (new URLSearchParams(location.search).has('imprimir')) addEventListener('load', () => { document.querySelectorAll('details').forEach(d => d.open = true); }); } catch(e){}
 })();
 
+/* PDF: sumário, subtítulos dos capítulos, caixas por tipo e selos de artigo (estilizados só na impressão) */
+const CAPITULOS = [
+  ['panorama','arts. 316–317','CPC, arts. 316 e 317 · Dois tipos de sentença · Quando vem a sentença terminativa'],
+  ['art485','art. 485','CPC, art. 485 · Os dez incisos e os parágrafos · Desistência e renúncia · Legitimidade e interesse'],
+  ['art487','art. 487','CPC, art. 487 · Julgamento e autocomposição · Prescrição e decadência'],
+  ['classificacao','conteúdo da sentença','Declaratória, constitutiva e condenatória · Natureza e função da sentença definitiva'],
+  ['repropositura','arts. 486 e 502','CPC, arts. 486 e 502 · Perempção · Coisa julgada formal e material · Quem paga'],
+  ['primazia','arts. 4º, 6º, 317 e 488','CPC, arts. 4º, 6º, 317 e 488 · Onde a primazia aparece'],
+  ['recursos','arts. 485, § 7º, e 1.009–1.015','Apelação e juízo de retratação · Causa madura · Decisão parcial e agravo de instrumento'],
+  ['comparativo','pares que se confundem','Os dois finais lado a lado · Pares que as provas gostam de trocar'],
+  ['estrutura','arts. 489–491 e 497–501','CPC, arts. 489 a 491 e 497 a 501 · Elementos · Fundamentação · Liquidez · Tutela específica'],
+  ['congruencia','arts. 141 e 490–492','CPC, arts. 141 e 490 a 492 · Sentenças extra, ultra e citra petita'],
+  ['efeitos','arts. 494–496 e 501','CPC, arts. 494 a 496 e 501 · Efeitos da sentença · Hipoteca judiciária · Remessa necessária'],
+  ['artigos','arts. 203 a 502','Os artigos do tema, parte por parte, em linguagem simples'],
+  ['jurisprudencia','súmulas e teses','Súmulas, teses e enunciados conferidos em fontes oficiais'],
+  ['fontes','','Legislação, jurisprudência e doutrina utilizadas']
+];
+function marcarArtigos(raiz){
+  const N = '\\d{1,3}(?:\\.\\d{3})?º?(?:-[A-Z])?';
+  const EXT = `(?:,\\s(?:§§?\\s\\d+º?|[IVXL]+(?![A-Za-zÀ-ú])(?:,\\s[a-z](?![a-zà-ú]))?|caput|parágrafo único)|,?\\s(?:e|a)\\s(?:§§?\\s\\d+º?|${N}(?![\\d.]\\d)))`;
+  const fonte = `(\\()?(\\barts?\\.\\s${N}(?:${EXT})*)(\\))?`;
+  const teste = new RegExp(fonte), pular = 'script,style,svg,button,cite,h2,.cap-sub,.art,.capa,.triagem,#questoes,#flashcards';
+  const nos = [], w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode; if (teste.test(n.data) && !n.parentElement.closest(pular)) nos.push(n); }
+  nos.forEach(n => {
+    const re = new RegExp(fonte, 'g'), frag = document.createDocumentFragment(); let ult = 0, m;
+    while ((m = re.exec(n.data))) {
+      frag.append(n.data.slice(ult, m.index));
+      const par = m[1] && m[3], span = (c, t) => { const e = document.createElement('span'); e.className = c; e.textContent = t; return e; };
+      if (par) frag.append(span('par','('), span('art', m[2]), span('par',')'));
+      else { if (m[1]) frag.append('('); frag.append(span('art', m[2])); if (m[3]) frag.append(')'); }
+      ult = re.lastIndex;
+    }
+    frag.append(n.data.slice(ult));
+    n.replaceWith(frag);
+  });
+}
+addEventListener('load', () => {
+  const sumario = document.getElementById('capa-sumario');
+  CAPITULOS.forEach(([id, faixa, sub], i) => {
+    const sec = document.getElementById(id), h2 = sec && sec.querySelector('h2');
+    if (!h2) return;
+    sec.classList.add('capitulo');
+    const p = document.createElement('p'); p.className = 'cap-sub so-impressao'; p.setAttribute('aria-hidden','true'); p.textContent = sub; h2.after(p);
+    if (sumario) {
+      const li = document.createElement('li');
+      [['n', String(i + 1)], ['t', h2.textContent.trim()], ['a', faixa]].forEach(([c, t]) => { const e = document.createElement('span'); e.className = c; e.textContent = t; li.append(e); });
+      sumario.append(li);
+    }
+  });
+  document.querySelectorAll('main .nota').forEach(n => {
+    const t = (n.querySelector('strong') || {}).textContent || '';
+    if (/^(Na aula|Alinhado aos slides)/.test(t)) n.classList.add('t-aula');
+    else if (/^Atualização/.test(t)) n.classList.add('t-lei');
+  });
+  document.querySelectorAll('main p').forEach(p => {
+    const f = p.firstElementChild;
+    if (f && f.tagName === 'STRONG' && p.firstChild === f && /^Na aula/.test(f.textContent) && !p.closest('.nota')) p.classList.add('t-aula');
+  });
+  try { marcarArtigos(document.querySelector('main')); } catch (e) {}
+});
+
 /* incisos */
 function montarIncisos(alvo, dados, classeEtq){
   const box = $(alvo);
@@ -1482,6 +1666,261 @@ function montarIncisos(alvo, dados, classeEtq){
 }
 montarIncisos('#lista-485', INCISOS_485, 'sem');
 montarIncisos('#lista-487', INCISOS_487, 'com');
+
+/* artigos explicados de forma simples: texto literal do CPC (Planalto) + explicação parte por parte */
+const ARTIGOS = [
+  {n:'203', nome:'Os três tipos de pronunciamento do juiz', ideia:'O juiz fala no processo de três jeitos, e o nome de cada fala depende do que ela faz.', partes:[
+    {r:'Caput', l:`Os pronunciamentos do juiz consistirão em sentenças, decisões interlocutórias e despachos.`,
+     s:`Tudo o que o juiz diz no processo cabe em três caixas: sentença, decisão interlocutória e despacho. Saber a caixa importa porque cada uma tem o seu recurso, e uma delas não tem nenhum.`},
+    {r:'§ 1º', l:`Ressalvadas as disposições expressas dos procedimentos especiais, sentença é o pronunciamento por meio do qual o juiz, com fundamento nos arts. 485 e 487, põe fim à fase cognitiva do procedimento comum, bem como extingue a execução.`,
+     s:`Sentença é a fala que encerra uma etapa inteira. Ela se apoia no art. 485 (sem resolver o mérito) ou no art. 487 (resolvendo o mérito) e fecha a fase em que o juiz descobre quem tem razão, a fase cognitiva. Também é sentença o ato que encerra a execução. Procedimentos especiais podem ter regra própria.`},
+    {r:'§ 2º', l:`Decisão interlocutória é todo pronunciamento judicial de natureza decisória que não se enquadre no § 1º.`,
+     s:`Decisão interlocutória é a decisão tomada no meio do caminho: o juiz resolve uma questão e o processo segue. A definição é por exclusão: se o ato decide algo e não é sentença, é interlocutória. Exemplo: conceder uma liminar.`},
+    {r:'§ 3º', l:`São despachos todos os demais pronunciamentos do juiz praticados no processo, de ofício ou a requerimento da parte.`,
+     s:`Despacho é o ato que só movimenta o processo, sem decidir nada que prejudique alguém. Exemplo: “intime-se o autor para se manifestar”. Contra despacho não cabe recurso (art. 1.001).`},
+    {r:'§ 4º', l:`Os atos meramente ordinatórios, como a juntada e a vista obrigatória, independem de despacho, devendo ser praticados de ofício pelo servidor e revistos pelo juiz quando necessário.`,
+     s:`Algumas tarefas são tão burocráticas que dispensam o juiz, como juntar uma petição aos autos ou abrir vista obrigatória. O servidor faz por conta própria, e o juiz revisa se for preciso.`}
+  ]},
+  {n:'316', nome:'Como o processo termina', ideia:'O processo só termina com uma sentença.', partes:[
+    {r:'Caput', l:`A extinção do processo dar-se-á por sentença.`,
+     s:`O processo não acaba sozinho, nem porque as partes perderam o interesse. Quem põe o ponto final é o juiz, e o ato que faz isso se chama sentença. Até o acordo entre as partes precisa ser homologado por sentença para encerrar o processo.`}
+  ]},
+  {n:'317', nome:'Chance de corrigir antes de extinguir', ideia:'Antes de encerrar o processo por um defeito, o juiz avisa e dá chance de consertar.', partes:[
+    {r:'Caput', l:`Antes de proferir decisão sem resolução de mérito, o juiz deverá conceder à parte oportunidade para, se possível, corrigir o vício.`,
+     s:`Pense numa prova entregue sem o nome. Em vez de zerar a nota, o professor devolve e pede que o aluno escreva o nome. O art. 317 manda o juiz agir assim: se o processo tem um defeito (vício) que levaria à extinção sem mérito, ele primeiro aponta o problema e dá a chance de corrigir. O “se possível” existe porque alguns defeitos não têm conserto, como a coisa julgada. É uma das bases da primazia do julgamento de mérito.`}
+  ]},
+  {n:'354', nome:'Extinção no julgamento conforme o estado do processo', ideia:'Se o caso já cai no art. 485 ou nos incisos II e III do art. 487, o juiz sentencia sem esperar a fase de provas.', partes:[
+    {r:'Caput', l:`Ocorrendo qualquer das hipóteses previstas nos arts. 485 e 487, incisos II e III, o juiz proferirá sentença.`,
+     s:`Depois da fase de defesa, o juiz examina o processo e pergunta: já dá para encerrar? Se houver um motivo do art. 485 (um defeito processual) ou do art. 487, II (prescrição ou decadência) ou III (reconhecimento do pedido, acordo ou renúncia), ele profere sentença logo, sem abrir a fase de provas.`},
+    {r:'Parágrafo único', l:`A decisão a que se refere o caput pode dizer respeito a apenas parcela do processo, caso em que será impugnável por agravo de instrumento.`,
+     s:`Às vezes o motivo atinge só um pedaço do processo. Exemplo: um dos dois réus é parte ilegítima. O juiz exclui só aquele pedaço e o resto continua. Como o processo não acabou, esse ato não é sentença, e o recurso é o agravo de instrumento.`}
+  ]},
+  {n:'356', nome:'Julgamento antecipado parcial do mérito', ideia:'O juiz pode julgar um pedido agora e deixar os outros para depois.', partes:[
+    {r:'Caput', l:`O juiz decidirá parcialmente o mérito quando um ou mais dos pedidos formulados ou parcela deles:`,
+     s:`Quando o autor faz vários pedidos, ou um pedido que pode ser dividido, nem todos precisam esperar o fim do processo. Se uma parte já está pronta, o juiz deve julgá-la desde logo. Os incisos dizem quando a parte está pronta.`},
+    {r:'I', l:`mostrar-se incontroverso;`,
+     s:`Pronta porque ninguém discorda dela. Exemplo: o autor cobra 100, o réu admite dever 60 e discute só os outros 40. Os 60 podem ser julgados já.`},
+    {r:'II', l:`estiver em condições de imediato julgamento, nos termos do art. 355.`,
+     s:`Pronta porque não precisa de mais provas, ou porque o réu foi revel, os fatos contados pelo autor passaram a ser presumidos verdadeiros (art. 344) e ninguém pediu prova (art. 349). São os mesmos casos do julgamento antecipado do art. 355, aplicados a uma parte do processo.`},
+    {r:'§ 1º', l:`A decisão que julgar parcialmente o mérito poderá reconhecer a existência de obrigação líquida ou ilíquida.`,
+     s:`Essa decisão pode reconhecer uma dívida já com valor definido (líquida) ou ainda sem valor definido (ilíquida), que depois será calculado.`},
+    {r:'§ 2º', l:`A parte poderá liquidar ou executar, desde logo, a obrigação reconhecida na decisão que julgar parcialmente o mérito, independentemente de caução, ainda que haja recurso contra essa interposto.`,
+     s:`Quem ganhou essa parte não precisa esperar: pode calcular o valor ou cobrar desde logo, sem oferecer garantia (caução), mesmo que a outra parte tenha recorrido.`},
+    {r:'§ 3º', l:`Na hipótese do § 2º, se houver trânsito em julgado da decisão, a execução será definitiva.`,
+     s:`Quando não couber mais recurso contra essa decisão parcial, a cobrança deixa de ser provisória e passa a ser definitiva.`},
+    {r:'§ 4º', l:`A liquidação e o cumprimento da decisão que julgar parcialmente o mérito poderão ser processados em autos suplementares, a requerimento da parte ou a critério do juiz.`,
+     s:`Para não tumultuar o processo principal, o cálculo e a cobrança dessa parte podem correr em autos separados, se a parte pedir ou o juiz decidir.`},
+    {r:'§ 5º', l:`A decisão proferida com base neste artigo é impugnável por agravo de instrumento.`,
+     s:`Como o processo continua, essa decisão não é sentença, mesmo julgando mérito. Por isso o recurso é o agravo de instrumento, e não a apelação.`}
+  ]},
+  {n:'485', nome:'Extinção sem resolução de mérito', ideia:'A lista dos casos em que o juiz encerra o processo sem dizer quem tem razão.', partes:[
+    {r:'Caput', l:`O juiz não resolverá o mérito quando:`,
+     s:`O mérito é a pergunta principal do processo: o autor tem o direito que pede? Este artigo lista os casos em que o juiz para antes de responder. O processo acaba, mas a briga, em regra, fica em aberto, e o autor pode tentar de novo (art. 486).`},
+    {r:'I', l:`indeferir a petição inicial;`,
+     s:`A petição inicial é o pedido que abre o processo. Se ela tem um defeito grave que o autor não corrigiu no prazo de emenda (art. 321), o juiz a indefere, nos casos do art. 330. Exemplo: o autor não diz o que quer.`},
+    {r:'II', l:`o processo ficar parado durante mais de 1 (um) ano por negligência das partes;`,
+     s:`O processo ficou parado mais de um ano porque nem o autor nem o réu fizeram o que deviam. É como uma partida abandonada pelos dois times.`},
+    {r:'III', l:`por não promover os atos e as diligências que lhe incumbir, o autor abandonar a causa por mais de 30 (trinta) dias;`,
+     s:`Aqui o culpado é só o autor: ele deixou de fazer o que lhe cabia, como pagar uma despesa ou informar o endereço do réu, e sumiu por mais de 30 dias.`},
+    {r:'IV', l:`verificar a ausência de pressupostos de constituição e de desenvolvimento válido e regular do processo;`,
+     s:`Pressupostos processuais são as peças obrigatórias para o processo existir e andar direito: um juiz com jurisdição, partes com capacidade, advogado habilitado, citação válida, entre outras. Se falta uma peça que não pode ser reposta, o processo não segue.`},
+    {r:'V', l:`reconhecer a existência de perempção, de litispendência ou de coisa julgada;`,
+     s:`Três formas de repetir o que não pode ser repetido. Perempção: o autor já abandonou a mesma ação três vezes (art. 486, § 3º). Litispendência: a mesma ação já está correndo em outro processo. Coisa julgada: a mesma ação já foi julgada em definitivo. “Mesma ação” é a que tem as mesmas partes, a mesma causa de pedir e o mesmo pedido (art. 337, § 2º).`},
+    {r:'VI', l:`verificar ausência de legitimidade ou de interesse processual;`,
+     s:`Legitimidade: a pessoa certa precisa estar no processo. Se eu cobro de João uma dívida que é de Pedro, João não é a parte certa. Interesse: o processo precisa ser necessário e útil. Em regra, se ninguém resistiu ao seu direito, você não precisa do juiz. A exceção são os casos em que a lei exige o processo, como a anulação de casamento.`},
+    {r:'VII', l:`acolher a alegação de existência de convenção de arbitragem ou quando o juízo arbitral reconhecer sua competência;`,
+     s:`As partes combinaram, por contrato, que um árbitro, e não o juiz, resolveria a briga. Se o réu alegar esse combinado, o juiz o respeita e sai de cena. O mesmo vale se o próprio árbitro já declarou que o caso é dele. O juiz não reconhece a convenção por conta própria: depende de alegação (art. 337, § 5º).`},
+    {r:'VIII', l:`homologar a desistência da ação;`,
+     s:`O autor pode desistir do processo. Desistir da ação é diferente de abrir mão do direito: ele apenas para por agora e pode voltar depois. O juiz homologa (confirma) a desistência e encerra o processo.`},
+    {r:'IX', l:`em caso de morte da parte, a ação for considerada intransmissível por disposição legal; e`,
+     s:`Alguns direitos são tão pessoais que acabam com a pessoa, e a lei não deixa os herdeiros continuarem a ação. O exemplo clássico dos livros é o divórcio, que só os cônjuges podem pedir (CC, art. 1.582). Cuidado: o STJ, desde 2024, admite decretar o divórcio depois da morte quando o falecido já tinha manifestado em vida a vontade de se divorciar. Nesse caso, a ação não se extingue.`},
+    {r:'X', l:`nos demais casos prescritos neste Código.`,
+     s:`A lista não é fechada. Outros artigos do CPC também mandam extinguir sem mérito. Exemplo: o autor que não corrige a falta de capacidade processual no prazo dado pelo juiz (art. 76, § 1º, I).`},
+    {r:'§ 1º', l:`Nas hipóteses descritas nos incisos II e III, a parte será intimada pessoalmente para suprir a falta no prazo de 5 (cinco) dias.`,
+     s:`Antes de encerrar por abandono (incisos II e III), o juiz avisa a própria parte, pessoalmente, e não só o advogado. Ela tem 5 dias para retomar o processo. Isso protege a parte de um advogado desatento.`},
+    {r:'§ 2º', l:`No caso do § 1º, quanto ao inciso II, as partes pagarão proporcionalmente as custas, e, quanto ao inciso III, o autor será condenado ao pagamento das despesas e dos honorários de advogado.`,
+     s:`Quem paga a conta? Se os dois abandonaram (inciso II), dividem as custas. Se só o autor abandonou (inciso III), ele paga as despesas e os honorários do advogado do réu.`},
+    {r:'§ 3º', l:`O juiz conhecerá de ofício da matéria constante dos incisos IV, V, VI e IX, em qualquer tempo e grau de jurisdição, enquanto não ocorrer o trânsito em julgado.`,
+     s:`Alguns problemas são tão sérios que o juiz deve agir por conta própria (de ofício), mesmo sem reclamação: falta de pressupostos (IV), perempção, litispendência e coisa julgada (V), falta de legitimidade ou de interesse (VI) e ação intransmissível (IX). Ele pode fazer isso a qualquer momento e em qualquer instância, até o processo transitar em julgado.`},
+    {r:'§ 4º', l:`Oferecida a contestação, o autor não poderá, sem o consentimento do réu, desistir da ação.`,
+     s:`Depois que o réu apresentou defesa, o autor não pode desistir sozinho: precisa da concordância do réu. Faz sentido, porque o réu já gastou com a defesa e pode preferir uma sentença que encerre a briga de vez.`},
+    {r:'§ 5º', l:`A desistência da ação pode ser apresentada até a sentença.`,
+     s:`A desistência tem prazo: pode ser feita até a sentença. Depois dela, o que resta é outro caminho, como desistir do recurso ou renunciar ao direito.`},
+    {r:'§ 6º', l:`Oferecida a contestação, a extinção do processo por abandono da causa pelo autor depende de requerimento do réu.`,
+     s:`Se o réu já contestou, o juiz não pode extinguir por abandono do autor por conta própria: precisa que o réu peça. O réu pode preferir que o processo continue até uma sentença de mérito. A Súmula 240 do STJ diz o mesmo.`},
+    {r:'§ 7º', l:`Interposta a apelação em qualquer dos casos de que tratam os incisos deste artigo, o juiz terá 5 (cinco) dias para retratar-se.`,
+     s:`Se a parte apela de qualquer sentença deste artigo, o juiz ganha uma segunda chance: em 5 dias, pode voltar atrás (retratar-se) e mandar o processo seguir.`}
+  ]},
+  {n:'486', nome:'Propor a ação de novo', ideia:'A sentença sem mérito, em regra, não impede de tentar outra vez.', partes:[
+    {r:'Caput', l:`O pronunciamento judicial que não resolve o mérito não obsta a que a parte proponha de novo a ação.`,
+     s:`Como o juiz não respondeu à pergunta principal, a porta continua aberta: o autor pode propor a mesma ação outra vez.`},
+    {r:'§ 1º', l:`No caso de extinção em razão de litispendência e nos casos dos incisos I, IV, VI e VII do art. 485, a propositura da nova ação depende da correção do vício que levou à sentença sem resolução do mérito.`,
+     s:`Não adianta repetir o mesmo erro. Se o processo acabou por litispendência, petição inicial indeferida (I), falta de pressupostos (IV), ilegitimidade ou falta de interesse (VI) ou convenção de arbitragem (VII), a nova ação só é admitida se o defeito tiver sido corrigido.`},
+    {r:'§ 2º', l:`A petição inicial, todavia, não será despachada sem a prova do pagamento ou do depósito das custas e dos honorários de advogado.`,
+     s:`A conta antiga vem antes: a nova petição inicial só anda se o autor provar que pagou ou depositou as custas e os honorários do processo anterior.`},
+    {r:'§ 3º', l:`Se o autor der causa, por 3 (três) vezes, a sentença fundada em abandono da causa, não poderá propor nova ação contra o réu com o mesmo objeto, ficando-lhe ressalvada, entretanto, a possibilidade de alegar em defesa o seu direito.`,
+     s:`Três abandonos e o autor perde a chance de propor a ação: é a perempção. O direito não desaparece. Se um dia o réu o processar, o autor ainda pode usá-lo como defesa.`}
+  ]},
+  {n:'487', nome:'Resolução de mérito', ideia:'A lista dos casos em que a pergunta principal do processo recebe resposta.', partes:[
+    {r:'Caput', l:`Haverá resolução de mérito quando o juiz:`,
+     s:`Aqui o mérito é resolvido: a briga fica decidida. Quando não couber mais recurso, a decisão faz coisa julgada material e não pode ser discutida de novo (art. 502).`},
+    {r:'I', l:`acolher ou rejeitar o pedido formulado na ação ou na reconvenção;`,
+     s:`O caso típico: o juiz analisa e diz sim (procedente) ou não (improcedente) ao pedido do autor. Vale também para a reconvenção, que é o pedido que o réu faz contra o autor no mesmo processo.`},
+    {r:'II', l:`decidir, de ofício ou a requerimento, sobre a ocorrência de decadência ou prescrição;`,
+     s:`Prescrição e decadência são prazos que, vencidos, fazem perder a pretensão ou o próprio direito. Exemplo: quem deixa passar o prazo legal para cobrar uma dívida perde a pretensão de cobrá-la. O juiz pode reconhecê-las por conta própria ou a pedido, e isso conta como julgamento de mérito. A exceção é a decadência combinada em contrato, que depende de alegação da parte (CC, art. 211).`},
+    {r:'III', l:`homologar:`,
+     s:`Aqui quem resolve a briga são as próprias partes. O juiz confere se o ato é regular e o homologa, dando a ele força de sentença. São três as formas:`},
+    {r:'III, a', l:`o reconhecimento da procedência do pedido formulado na ação ou na reconvenção;`,
+     s:`O réu admite que o autor tem razão: “pode ficar com o carro, ele é seu”. Na reconvenção, quem reconhece é o autor.`},
+    {r:'III, b', l:`a transação;`,
+     s:`Transação é o acordo: cada lado cede um pouco e os dois fecham um meio-termo.`},
+    {r:'III, c', l:`a renúncia à pretensão formulada na ação ou na reconvenção.`,
+     s:`O autor abre mão do direito que pedia. Ao contrário da desistência (art. 485, VIII), ele não pode voltar depois, porque a renúncia resolve o mérito.`},
+    {r:'Parágrafo único', l:`Ressalvada a hipótese do § 1º do art. 332, a prescrição e a decadência não serão reconhecidas sem que antes seja dada às partes oportunidade de manifestar-se.`,
+     s:`Antes de declarar a prescrição ou a decadência, o juiz deve ouvir as partes, porque alguém pode mostrar que o prazo foi interrompido ou suspenso. A lei ressalva o julgamento liminar de improcedência (art. 332, § 1º), feito antes mesmo de o réu ser citado. Nesse caso, o autor pode apelar e o juiz pode se retratar em 5 dias (art. 332, § 3º).`}
+  ]},
+  {n:'488', nome:'Preferência pelo mérito', ideia:'Se o juiz pode dar a vitória de mérito a quem ganharia com a extinção, deve preferir o mérito.', partes:[
+    {r:'Caput', l:`Desde que possível, o juiz resolverá o mérito sempre que a decisão for favorável à parte a quem aproveitaria eventual pronunciamento nos termos do art. 485.`,
+     s:`Imagine que o réu alega duas coisas: “o autor não tem interesse processual” e “de qualquer forma, a dívida já foi paga”. Se o juiz já está convencido do pagamento, deve julgar improcedente (mérito) em vez de extinguir sem mérito. O réu sai mais protegido, porque a decisão de mérito faz coisa julgada material e o autor não pode repetir a ação. “Desde que possível” quer dizer que o processo precisa estar pronto para esse julgamento.`}
+  ]},
+  {n:'489', nome:'Elementos e fundamentação da sentença', ideia:'Toda sentença tem três partes, e a do meio, a fundamentação, tem regras de qualidade.', partes:[
+    {r:'Caput', l:`São elementos essenciais da sentença:`,
+     s:`A sentença tem um esqueleto obrigatório de três partes. Se falta uma delas, a sentença tem um defeito grave.`},
+    {r:'I', l:`o relatório, que conterá os nomes das partes, a identificação do caso, com a suma do pedido e da contestação, e o registro das principais ocorrências havidas no andamento do processo;`,
+     s:`Relatório: o resumo da história. Quem são as partes, o que o autor pediu, o que o réu respondeu e o que de importante aconteceu no processo. Mostra que o juiz conhece o caso que vai julgar.`},
+    {r:'II', l:`os fundamentos, em que o juiz analisará as questões de fato e de direito;`,
+     s:`Fundamentos: o porquê. O juiz analisa os fatos (o que aconteceu) e o direito (que regra se aplica) e explica como chegou à conclusão. Decisão sem fundamentação é nula (CF, art. 93, IX).`},
+    {r:'III', l:`o dispositivo, em que o juiz resolverá as questões principais que as partes lhe submeterem.`,
+     s:`Dispositivo: a conclusão. É onde o juiz diz o resultado, por exemplo “julgo procedente o pedido”. Em regra, só essa parte faz coisa julgada: os motivos, por mais importantes que sejam, não fazem (art. 504). A exceção é a questão prejudicial decidida expressamente, quando preenchidos os requisitos do art. 503, § 1º.`},
+    {r:'§ 1º', l:`Não se considera fundamentada qualquer decisão judicial, seja ela interlocutória, sentença ou acórdão, que:`,
+     s:`Fundamentar não é só escrever bastante. Este parágrafo lista os falsos fundamentos: se uma decisão de qualquer tipo fizer uma destas coisas, considera-se que ela não foi fundamentada.`},
+    {r:'§ 1º, I', l:`se limitar à indicação, à reprodução ou à paráfrase de ato normativo, sem explicar sua relação com a causa ou a questão decidida;`,
+     s:`Copiar a lei sem ligá-la ao caso. Exemplo: “nos termos do art. 186 do Código Civil, julgo procedente”. Por que o art. 186 se aplica aqui? Faltou explicar.`},
+    {r:'§ 1º, II', l:`empregar conceitos jurídicos indeterminados, sem explicar o motivo concreto de sua incidência no caso;`,
+     s:`Usar expressões vagas sem dizer por que se aplicam. Exemplo: “por razões de interesse público”. Qual interesse, e por que ele pesa neste caso?`},
+    {r:'§ 1º, III', l:`invocar motivos que se prestariam a justificar qualquer outra decisão;`,
+     s:`Usar uma justificativa que serve para qualquer caso. Exemplo: “presentes os requisitos legais, defiro”. Se a frase cabe em qualquer processo, ela não explica este.`},
+    {r:'§ 1º, IV', l:`não enfrentar todos os argumentos deduzidos no processo capazes de, em tese, infirmar a conclusão adotada pelo julgador;`,
+     s:`Ignorar um argumento importante. O juiz não precisa responder a tudo, mas precisa enfrentar os argumentos que, se acolhidos, poderiam mudar o resultado.`},
+    {r:'§ 1º, V', l:`se limitar a invocar precedente ou enunciado de súmula, sem identificar seus fundamentos determinantes nem demonstrar que o caso sob julgamento se ajusta àqueles fundamentos;`,
+     s:`Citar um precedente ou uma súmula sem mostrar por que serve ao caso. O juiz precisa apontar as razões que levaram àquela tese e mostrar que o caso atual tem as mesmas características.`},
+    {r:'§ 1º, VI', l:`deixar de seguir enunciado de súmula, jurisprudência ou precedente invocado pela parte, sem demonstrar a existência de distinção no caso em julgamento ou a superação do entendimento.`,
+     s:`Ignorar a súmula ou o precedente que a parte apresentou. Para não segui-lo, o juiz precisa mostrar que o caso é diferente (distinção) ou que o entendimento já mudou (superação).`},
+    {r:'§ 2º', l:`No caso de colisão entre normas, o juiz deve justificar o objeto e os critérios gerais da ponderação efetuada, enunciando as razões que autorizam a interferência na norma afastada e as premissas fáticas que fundamentam a conclusão.`,
+     s:`Às vezes duas normas válidas apontam para lados opostos, como a liberdade de imprensa e a privacidade. Para decidir qual prevalece, o juiz precisa explicar o critério usado, por que uma delas cedeu e em que fatos se apoiou.`},
+    {r:'§ 3º', l:`A decisão judicial deve ser interpretada a partir da conjugação de todos os seus elementos e em conformidade com o princípio da boa-fé.`,
+     s:`A decisão deve ser lida como um todo, e não por uma frase solta, e de boa-fé. Se o dispositivo parece dizer uma coisa, mas a fundamentação deixa claro o sentido, vale o sentido do conjunto.`}
+  ]},
+  {n:'490', nome:'O juiz responde aos pedidos', ideia:'O juiz diz sim, não ou “em parte” a cada pedido.', partes:[
+    {r:'Caput', l:`O juiz resolverá o mérito acolhendo ou rejeitando, no todo ou em parte, os pedidos formulados pelas partes.`,
+     s:`O juiz deve responder a cada pedido, acolhendo ou rejeitando, no todo ou em parte. Exemplo: o autor pede 10 mil e prova só 6 mil, então o pedido é procedente em parte. Deixar um pedido sem resposta torna a sentença citra petita.`}
+  ]},
+  {n:'491', nome:'Sentença líquida nas ações de cobrança', ideia:'Na ação para receber dinheiro, a sentença já deve dizer o valor e como calculá-lo.', partes:[
+    {r:'Caput', l:`Na ação relativa à obrigação de pagar quantia, ainda que formulado pedido genérico, a decisão definirá desde logo a extensão da obrigação, o índice de correção monetária, a taxa de juros, o termo inicial de ambos e a periodicidade da capitalização dos juros, se for o caso, salvo quando:`,
+     s:`Quando a ação é para receber dinheiro, a sentença deve dizer desde logo quanto é devido e como fazer a conta: qual índice de correção monetária, qual taxa de juros, a partir de quando correm e, se houver, de quanto em quanto tempo os juros se capitalizam. Vale mesmo que o autor tenha feito pedido genérico, sem valor exato. Assim se evita uma etapa extra só para calcular.`},
+    {r:'I', l:`não for possível determinar, de modo definitivo, o montante devido;`,
+     s:`Primeira exceção: ainda não dá para saber o valor exato. Exemplo: o prejuízo continua acontecendo.`},
+    {r:'II', l:`a apuração do valor devido depender da produção de prova de realização demorada ou excessivamente dispendiosa, assim reconhecida na sentença.`,
+     s:`Segunda exceção: descobrir o valor exigiria uma prova muito demorada ou cara, e o juiz diz isso na sentença. A conta fica para depois.`},
+    {r:'§ 1º', l:`Nos casos previstos neste artigo, seguir-se-á a apuração do valor devido por liquidação.`,
+     s:`Nessas exceções, o valor é apurado numa etapa própria, chamada liquidação.`},
+    {r:'§ 2º', l:`O disposto no caput também se aplica quando o acórdão alterar a sentença.`,
+     s:`A regra vale também para o tribunal: se ele mudar a sentença, também deve definir o valor e os critérios da conta.`}
+  ]},
+  {n:'492', nome:'Os limites do pedido', ideia:'O juiz não pode dar coisa diferente nem mais do que foi pedido.', partes:[
+    {r:'Caput', l:`É vedado ao juiz proferir decisão de natureza diversa da pedida, bem como condenar a parte em quantidade superior ou em objeto diverso do que lhe foi demandado.`,
+     s:`O pedido é a moldura do julgamento. O juiz não pode dar algo de natureza diferente (o autor pediu indenização e o juiz anula o contrato), condenar em quantidade maior (pediu 10 mil e o juiz concede 15 mil) nem em objeto diferente (pediu um carro e o juiz concede uma moto). Fora da moldura, a sentença é extra petita ou ultra petita.`},
+    {r:'Parágrafo único', l:`A decisão deve ser certa, ainda que resolva relação jurídica condicional.`,
+     s:`A decisão precisa dizer com clareza o que foi decidido, mesmo quando o direito discutido depende de uma condição. O juiz não pode deixar o resultado em aberto, como em “condeno, se depois ficar provado que...”.`}
+  ]},
+  {n:'493', nome:'Fato novo durante o processo', ideia:'O que acontece depois do início da ação e muda o direito deve ser levado em conta.', partes:[
+    {r:'Caput', l:`Se, depois da propositura da ação, algum fato constitutivo, modificativo ou extintivo do direito influir no julgamento do mérito, caberá ao juiz tomá-lo em consideração, de ofício ou a requerimento da parte, no momento de proferir a decisão.`,
+     s:`O processo leva tempo, e a vida continua. Se, depois do início da ação, acontece algo que cria, muda ou extingue o direito discutido, o juiz deve considerar esse fato ao decidir, por conta própria ou a pedido. Exemplo: numa cobrança, o devedor paga a dívida durante o processo.`},
+    {r:'Parágrafo único', l:`Se constatar de ofício o fato novo, o juiz ouvirá as partes sobre ele antes de decidir.`,
+     s:`Se o juiz descobrir o fato novo por conta própria, ouve as partes antes de decidir, para ninguém ser surpreendido (art. 10).`}
+  ]},
+  {n:'494', nome:'Depois da publicação', ideia:'Publicada a sentença, ela só muda por dois caminhos.', partes:[
+    {r:'Caput', l:`Publicada a sentença, o juiz só poderá alterá-la:`,
+     s:`Depois de publicar a sentença, o juiz não pode mais mudar de ideia. Ele só pode alterá-la nos dois casos abaixo. A lei prevê ainda casos de retratação depois da apelação, como os dos arts. 331, 332, § 3º, e 485, § 7º.`},
+    {r:'I', l:`para corrigir-lhe, de ofício ou a requerimento da parte, inexatidões materiais ou erros de cálculo;`,
+     s:`Corrigir erro de digitação ou de conta, que não muda o julgamento. Exemplo: o nome do autor saiu errado, ou a soma deu 1.100 em vez de 1.000. Pode ser feito por conta própria ou a pedido.`},
+    {r:'II', l:`por meio de embargos de declaração.`,
+     s:`Pelos embargos de declaração, o recurso usado quando a decisão é obscura, contraditória, omissa ou tem erro material (art. 1.022).`}
+  ]},
+  {n:'495', nome:'Hipoteca judiciária', ideia:'A sentença que condena a pagar dinheiro permite reservar imóveis do devedor como garantia.', partes:[
+    {r:'Caput', l:`A decisão que condenar o réu ao pagamento de prestação consistente em dinheiro e a que determinar a conversão de prestação de fazer, de não fazer ou de dar coisa em prestação pecuniária valerão como título constitutivo de hipoteca judiciária.`,
+     s:`Hipoteca é uma garantia sobre um imóvel: se a dívida não for paga, o imóvel responde por ela. A sentença que condena a pagar dinheiro, ou que transforma uma obrigação de fazer, de não fazer ou de entregar coisa em dinheiro, já serve de título para registrar essa garantia sobre imóveis do devedor.`},
+    {r:'§ 1º', l:`A decisão produz a hipoteca judiciária:`,
+     s:`A garantia vale mesmo nas situações abaixo.`},
+    {r:'§ 1º, I', l:`embora a condenação seja genérica;`,
+     s:`Mesmo que a condenação ainda não tenha valor definido.`},
+    {r:'§ 1º, II', l:`ainda que o credor possa promover o cumprimento provisório da sentença ou esteja pendente arresto sobre bem do devedor;`,
+     s:`Mesmo que o credor já possa cobrar provisoriamente ou que já exista arresto (um bloqueio) sobre bem do devedor.`},
+    {r:'§ 1º, III', l:`mesmo que impugnada por recurso dotado de efeito suspensivo.`,
+     s:`Mesmo que a parte tenha recorrido e o recurso suspenda os efeitos da sentença.`},
+    {r:'§ 2º', l:`A hipoteca judiciária poderá ser realizada mediante apresentação de cópia da sentença perante o cartório de registro imobiliário, independentemente de ordem judicial, de declaração expressa do juiz ou de demonstração de urgência.`,
+     s:`Basta levar uma cópia da sentença ao cartório de registro de imóveis. Não precisa de ordem do juiz, de autorização expressa nem de provar urgência.`},
+    {r:'§ 3º', l:`No prazo de até 15 (quinze) dias da data de realização da hipoteca, a parte informá-la-á ao juízo da causa, que determinará a intimação da outra parte para que tome ciência do ato.`,
+     s:`Feito o registro, o credor tem até 15 dias para informar o juiz, que manda avisar a outra parte.`},
+    {r:'§ 4º', l:`A hipoteca judiciária, uma vez constituída, implicará, para o credor hipotecário, o direito de preferência, quanto ao pagamento, em relação a outros credores, observada a prioridade no registro.`,
+     s:`A vantagem: na hora de receber, o credor com hipoteca passa na frente dos outros credores, respeitada a ordem de quem registrou primeiro.`},
+    {r:'§ 5º', l:`Sobrevindo a reforma ou a invalidação da decisão que impôs o pagamento de quantia, a parte responderá, independentemente de culpa, pelos danos que a outra parte tiver sofrido em razão da constituição da garantia, devendo o valor da indenização ser liquidado e executado nos próprios autos.`,
+     s:`O risco fica com quem usou a garantia: se a sentença for reformada ou anulada, ele indeniza os prejuízos que causou ao outro, mesmo sem culpa. O valor é apurado e cobrado no próprio processo.`}
+  ]},
+  {n:'496', nome:'Remessa necessária', ideia:'Certas sentenças contra o Poder Público só produzem efeito depois que o tribunal confere.', partes:[
+    {r:'Caput', l:`Está sujeita ao duplo grau de jurisdição, não produzindo efeito senão depois de confirmada pelo tribunal, a sentença:`,
+     s:`Quando o Poder Público perde nos casos abaixo, a sentença sobe ao tribunal para revisão mesmo que ninguém recorra. É a remessa necessária. Enquanto o tribunal não confirmar, a sentença não produz efeito.`},
+    {r:'I', l:`proferida contra a União, os Estados, o Distrito Federal, os Municípios e suas respectivas autarquias e fundações de direito público;`,
+     s:`Sentenças contra a União, os Estados, o Distrito Federal, os Municípios e suas autarquias e fundações públicas. Empresas públicas e sociedades de economia mista ficam de fora.`},
+    {r:'II', l:`que julgar procedentes, no todo ou em parte, os embargos à execução fiscal.`,
+     s:`Sentenças que acolhem, no todo ou em parte, a defesa do devedor (embargos) numa execução fiscal, ou seja, quando o Poder Público perde na cobrança da sua dívida ativa.`},
+    {r:'§ 1º', l:`Nos casos previstos neste artigo, não interposta a apelação no prazo legal, o juiz ordenará a remessa dos autos ao tribunal, e, se não o fizer, o presidente do respectivo tribunal avocá-los-á.`,
+     s:`Se ninguém apelar no prazo, o juiz manda o processo ao tribunal. Se ele não mandar, o presidente do tribunal chama o processo para lá (avoca).`},
+    {r:'§ 2º', l:`Em qualquer dos casos referidos no § 1º, o tribunal julgará a remessa necessária.`,
+     s:`Chegando lá, o tribunal julga a remessa, isto é, revisa a sentença.`},
+    {r:'§ 3º', l:`Não se aplica o disposto neste artigo quando a condenação ou o proveito econômico obtido na causa for de valor certo e líquido inferior a:`,
+     s:`Causas de valor menor dispensam a remessa, desde que o valor seja certo e líquido. O limite depende do tamanho do ente público.`},
+    {r:'§ 3º, I', l:`1.000 (mil) salários-mínimos para a União e as respectivas autarquias e fundações de direito público;`,
+     s:`União e suas autarquias e fundações: menos de 1.000 salários-mínimos.`},
+    {r:'§ 3º, II', l:`500 (quinhentos) salários-mínimos para os Estados, o Distrito Federal, as respectivas autarquias e fundações de direito público e os Municípios que constituam capitais dos Estados;`,
+     s:`Estados, Distrito Federal, suas autarquias e fundações, e Municípios que são capitais: menos de 500 salários-mínimos.`},
+    {r:'§ 3º, III', l:`100 (cem) salários-mínimos para todos os demais Municípios e respectivas autarquias e fundações de direito público.`,
+     s:`Demais Municípios e suas autarquias e fundações: menos de 100 salários-mínimos.`},
+    {r:'§ 4º', l:`Também não se aplica o disposto neste artigo quando a sentença estiver fundada em:`,
+     s:`Também não há remessa quando a sentença segue um entendimento já consolidado, porque a chance de o tribunal mudá-la é pequena.`},
+    {r:'§ 4º, I', l:`súmula de tribunal superior;`,
+     s:`Súmula de tribunal superior, como o STF ou o STJ.`},
+    {r:'§ 4º, II', l:`acórdão proferido pelo Supremo Tribunal Federal ou pelo Superior Tribunal de Justiça em julgamento de recursos repetitivos;`,
+     s:`Tese fixada pelo STF ou pelo STJ no julgamento de recursos repetitivos.`},
+    {r:'§ 4º, III', l:`entendimento firmado em incidente de resolução de demandas repetitivas ou de assunção de competência;`,
+     s:`Tese fixada em incidente de resolução de demandas repetitivas (IRDR) ou em incidente de assunção de competência (IAC).`},
+    {r:'§ 4º, IV', l:`entendimento coincidente com orientação vinculante firmada no âmbito administrativo do próprio ente público, consolidada em manifestação, parecer ou súmula administrativa.`,
+     s:`Orientação do próprio ente público, firmada na via administrativa em parecer, manifestação ou súmula administrativa. Se o próprio Poder Público já concorda com a tese, não faz sentido revisar.`}
+  ]},
+  {n:'501', nome:'Sentença que vale como declaração de vontade', ideia:'Se alguém se recusa a declarar o que prometeu, a sentença declara por ele.', partes:[
+    {r:'Caput', l:`Na ação que tenha por objeto a emissão de declaração de vontade, a sentença que julgar procedente o pedido, uma vez transitada em julgado, produzirá todos os efeitos da declaração não emitida.`,
+     s:`Exemplo: o vendedor prometeu assinar a escritura do imóvel, recebeu o preço e se recusa a assinar. O comprador vai à Justiça. Se ganhar, a sentença, depois do trânsito em julgado, vale como se o vendedor tivesse assinado: produz todos os efeitos da declaração que ele não quis dar.`}
+  ]},
+  {n:'502', nome:'Coisa julgada material', ideia:'Decidido o mérito e esgotados os recursos, o assunto fica encerrado.', partes:[
+    {r:'Caput', l:`Denomina-se coisa julgada material a autoridade que torna imutável e indiscutível a decisão de mérito não mais sujeita a recurso.`,
+     s:`Coisa julgada material é o selo de definitivo da decisão de mérito. Quando não cabe mais recurso, a decisão fica imutável (não pode ser mudada) e indiscutível (não pode ser discutida de novo em outro processo). O principal meio de desfazê-la é a ação rescisória, nos casos e no prazo da lei (art. 966). Há poucas exceções, como a falta de citação do réu que ficou revel (art. 525, § 1º, I). A sentença sem mérito não recebe esse selo: faz apenas coisa julgada formal.`}
+  ]}
+];
+function montarArtigos(){
+  const box = $('#lista-artigos'), indice = $('#indice-artigos');
+  if (!box) return;
+  ARTIGOS.forEach(a => {
+    const det = el('details');
+    det.className = 'eli5'; det.id = 'eli5-' + a.n;
+    det.innerHTML = `<summary><span class="eli5-num">Art. ${a.n}</span><span class="eli5-nome">${a.nome}</span><span class="eli5-ideia">${a.ideia}</span></summary><ol class="eli5-partes">${a.partes.map(p => `<li><span class="eli5-rot">${p.r}</span><div class="eli5-par"><p class="eli5-lei">“${p.l}”</p><p class="eli5-simples">${p.s}</p></div></li>`).join('')}</ol>`;
+    box.appendChild(det);
+    const link = el('a'); link.href = '#' + det.id; link.textContent = 'Art. ' + a.n; link.setAttribute('aria-label', 'Artigo ' + a.n + ': ' + a.nome);
+    indice.appendChild(link);
+  });
+  const abrirAlvo = () => { try { const d = location.hash && document.querySelector(location.hash); if (d && d.matches('details.eli5')) d.open = true; } catch(e){} };
+  addEventListener('hashchange', abrirAlvo); abrirAlvo();
+}
+montarArtigos();
 
 /* triagem */
 (function(){
