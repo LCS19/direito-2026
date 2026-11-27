@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classificar sentenças</title>
+<link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+<div class="pagina">
+<nav class="nav-curso nao-imprimir" aria-label="Curso">
+  <a href="../reference/glossario.html">Glossário</a>
+  <a href="../revisao-prova.pdf">Revisão em PDF (cap. 4)</a>
+</nav>
+
+<p class="kicker">Lição 1 · Tipos de sentença</p>
+<h1>Classificar uma sentença em três perguntas</h1>
+<p class="lead">O professor marcou tipos de sentença como “atenção especial”. Esta lição treina um único gesto: diante de qualquer sentença, responder às três perguntas do roteiro, inclusive nos casos com pegadinha.</p>
+
+<h2>O que você precisa saber</h2>
+<div class="caixa"><span class="rot">As três perguntas</span>
+<ol>
+  <li><b>O que ela faz?</b> Certifica, cria ou extingue, impõe prestação, ou chancela um acordo.</li>
+  <li><b>Desde quando produz efeitos?</b> Ex tunc (desde antes) ou ex nunc (daqui para a frente).</li>
+  <li><b>Precisa de cumprimento de sentença?</b></li>
+</ol></div>
+
+<div id="tabela">
+<div class="rolagem">
+<table>
+  <thead><tr><th>Tipo</th><th>O que faz</th><th>Tempo</th><th>Execução</th></tr></thead>
+  <tbody>
+    <tr><td><b>Declaratória</b> <span class="art">art. 19</span></td><td>certifica existência, inexistência ou modo de ser de relação jurídica, ou autenticidade de documento</td><td>ex tunc</td><td>dispensa; vira título se reconhecer obrigação exigível <span class="art">art. 515, I</span></td></tr>
+    <tr><td><b>Constitutiva</b></td><td>cria, modifica ou extingue relação jurídica</td><td>ex nunc; a anulação retroage <span class="art">CC, art. 182</span></td><td>dispensa</td></tr>
+    <tr><td><b>Condenatória</b></td><td>declara o direito e impõe prestação</td><td>ex tunc</td><td>precisa <span class="art">arts. 513 e 523</span>; exceção: declaração de vontade <span class="art">art. 501</span></td></tr>
+    <tr><td><b>Homologatória</b></td><td>chancela a autocomposição <span class="art">art. 487, III</span></td><td>—</td><td>é título executivo <span class="art">art. 515, II</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Três detalhes decidem as questões difíceis: <b>toda improcedência é declaratória negativa</b>; <b>custas e honorários são sempre capítulo condenatório</b>, mesmo numa sentença declaratória ou constitutiva (<span class="art">arts. 82 e 85</span>); e, para Theodoro, as sentenças mandamentais e executivas lato sensu são <b>condenatórias</b> (item 786).</p>
+</div>
+
+<div class="caixa nao-imprimir"><span class="rot">Antes de começar</span>
+<p>Leia a tabela uma vez e esconda-a. Responder de memória é mais difícil, e é exatamente essa dificuldade que fixa o conteúdo para a prova.</p>
+<p><button type="button" id="esconder" style="font:600 15px var(--ui);min-height:44px;padding:10px 14px;border:1px solid var(--ctrl);border-radius:6px;background:var(--sup);color:var(--tinta);cursor:pointer">Esconder a tabela</button></p></div>
+
+<h2>Treino: dez sentenças</h2>
+<p>Cada pergunta aceita uma escolha; a explicação aparece logo em seguida, com o artigo.</p>
+<div id="quiz"></div>
+
+<h2>Depois do treino</h2>
+<p>Clique em <b>Copiar resultado</b> no placar e cole na conversa. Com isso eu registro o que você já domina e escolho a próxima lição. Se errar os casos de anulação ou de honorários, a próxima volta a prescrição × decadência e ao <span class="art">art. 240, § 4º</span>.</p>
+<p><b>Fonte primária para ler:</b> os <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" target="_blank" rel="noopener">arts. 19, 20, 501 e 515 do CPC</a>, no Planalto, e os itens 784 a 788 do livro-base (Theodoro Jr., Curso de Direito Processual Civil, v. 1). No seu material, o capítulo 4 da <a href="../revisao-prova.pdf">revisão em PDF</a> e as lâminas 48 a 55 dos slides.</p>
+
+<p class="nota-rodape">Ficou alguma dúvida, ou um caso parecido com algo da sua aula? Pergunte na conversa: eu sou o seu professor nesta revisão e posso explicar de outro jeito, criar mais casos ou corrigir uma discursiva sua.</p>
+</div>
+
+<script src="../assets/quiz.js"></script>
+<script>
+const NAT = ['Declaratória','Constitutiva','Condenatória','Homologatória'];
+const TEMPO = ['Ex tunc','Ex nunc'];
+const EXEC = ['Precisa de cumprimento','Dispensa o cumprimento'];
+const casos = [
+  {caso:'A sentença reconhece que o autor é filho do réu.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:0, explica:'Certifica a existência de uma relação jurídica que já existia (art. 19, I).'},
+    {p:'Desde quando produz efeitos?', opcoes:TEMPO, certa:0, explica:'A declaratória reconhece uma situação anterior: ex tunc.'},
+    {p:'O capítulo principal precisa de cumprimento?', opcoes:EXEC, certa:1, explica:'A certeza jurídica vem da própria sentença; basta averbar no registro civil. Só custas e honorários se executam.'}]},
+  {caso:'O promitente vendedor recebeu todo o preço e se recusa a assinar a escritura. A sentença o condena a outorgá-la.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:2, explica:'Impõe uma prestação: emitir declaração de vontade.'},
+    {p:'Precisa de cumprimento?', opcoes:EXEC, certa:1, explica:'É a exceção do art. 501: transitada em julgado, a sentença produz os efeitos da declaração não emitida. Não há execução.'}]},
+  {caso:'A sentença decreta a dissolução de uma sociedade.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:1, explica:'Extingue uma relação jurídica: constitutiva negativa (desconstitutiva).'},
+    {p:'Desde quando produz efeitos?', opcoes:TEMPO, certa:1, explica:'A regra da constitutiva é ex nunc: a situação nova vale daqui para a frente.'},
+    {p:'Precisa de cumprimento?', opcoes:EXEC, certa:1, explica:'O efeito constitutivo se produz com a própria sentença; não há o que executar.'}]},
+  {caso:'A sentença julga improcedente o pedido de indenização e condena o autor em custas e honorários.', perguntas:[
+    {p:'Qual a natureza do capítulo principal?', opcoes:NAT, certa:0, explica:'Toda improcedência é declaratória negativa: certifica que o direito afirmado não existe.'},
+    {p:'Há algo a executar nessa sentença?', opcoes:['Sim, os honorários','Não, nada mesmo'], certa:0, explica:'Custas e honorários são sempre capítulo condenatório (arts. 82 e 85). O advogado do réu pode executá-los em nome próprio (art. 85, § 14).'}]},
+  {caso:'A sentença anula uma doação feita sob coação.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:1, explica:'Desconstitui o negócio jurídico: constitutiva negativa.'},
+    {p:'Desde quando produz efeitos?', opcoes:TEMPO, certa:0, explica:'Pegadinha: a constitutiva é ex nunc em regra, mas a anulação retroage. As partes voltam ao estado anterior (CC, art. 182).'},
+    {p:'O desfazimento da doação precisa de cumprimento?', opcoes:EXEC, certa:1, explica:'A anulação se produz com a sentença. Pedir a devolução do bem é pretensão condenatória, sujeita a prescrição.'}]},
+  {caso:'O réu reconhece a procedência do pedido de pagar R$ 12 mil, e o juiz homologa.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:3, explica:'Chancela a autocomposição (art. 487, III, a). O juiz verifica a regularidade, não o mérito do ajuste.'},
+    {p:'Se o réu não pagar, como o autor recebe?', opcoes:['Por cumprimento de sentença','Por uma nova ação'], certa:0, explica:'A decisão homologatória de autocomposição é título executivo judicial (art. 515, II): segue-se o cumprimento (art. 523).'}]},
+  {caso:'A sentença condena o réu a entregar ao autor o imóvel que lhe vendeu.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:2, explica:'Declara o direito e impõe prestação de entregar coisa.'},
+    {p:'Precisa de cumprimento?', opcoes:EXEC, certa:0, explica:'Sim: prazo fixado na sentença e, se descumprido, mandado de imissão na posse (arts. 498 e 538).'}]},
+  {caso:'A sentença declara que o réu deve ao autor R$ 15 mil, dívida já vencida e exigível.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:0, explica:'Certifica a existência da relação jurídica de crédito (art. 19, I).'},
+    {p:'Ela serve de título executivo?', opcoes:['Sim, é título executivo','Não, só declara existência'], certa:0, explica:'A decisão que reconhece a exigibilidade de obrigação de pagar é título executivo judicial (art. 515, I), mesmo sendo declaratória.'}]},
+  {caso:'A sentença revisa, para o futuro, o valor de uma cláusula de reajuste contratual.', perguntas:[
+    {p:'O que ela faz?', opcoes:NAT, certa:1, explica:'Modifica a relação jurídica: constitutiva modificativa.'},
+    {p:'Desde quando produz efeitos?', opcoes:TEMPO, certa:1, explica:'A regra da constitutiva é ex nunc; o enunciado diz “para o futuro”.'}]},
+  {caso:'A sentença determina a reintegração do autor na posse do terreno.', perguntas:[
+    {p:'Para Theodoro, qual é a natureza?', opcoes:NAT, certa:2, explica:'Pontes de Miranda a chamaria de executiva lato sensu. Theodoro (item 786) a reconduz à condenatória: muda o procedimento de execução, não a natureza.'},
+    {p:'Precisa de cumprimento?', opcoes:EXEC, certa:0, explica:'Cumpre-se no próprio processo, por mandado: o Estado age no lugar do réu (sub-rogação).'}]}
+];
+Quiz.montar(document.getElementById('quiz'), casos, {titulo:'Lição 1, classificar sentenças'});
+const bt = document.getElementById('esconder'), tab = document.getElementById('tabela');
+bt.addEventListener('click', () => { tab.hidden = !tab.hidden; bt.textContent = tab.hidden ? 'Mostrar a tabela' : 'Esconder a tabela'; });
+</script>
+</body>
+</html>
