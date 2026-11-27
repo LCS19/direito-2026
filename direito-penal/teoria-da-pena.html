@@ -361,20 +361,21 @@ mark.achado{background:var(--f2-fundo);color:inherit;padding:0 1px}
 
 /* ---------- impressão / PDF (modelo: material de revisão com coluna de anotações) ---------- */
 .so-print{display:none}
-@page{size:A4;margin:16mm 56mm 17mm 17mm;background:#F6F0E4;
-  @top-right-corner{content:"ANOTAÇÕES";font:600 6.5pt "Segoe UI",system-ui,sans-serif;letter-spacing:.3em;color:#ABA192;text-align:left;vertical-align:bottom;padding:0 0 3mm 7mm}
-  @right-middle{content:"";border-left:.6pt dashed #C9BDA8;margin-left:5mm}
+@page{size:A4;margin:16mm 10mm 17mm 17mm;background:#F6F0E4;
   @bottom-left{content:"Teoria da Pena · " counter(page);font:7pt "Segoe UI",system-ui,sans-serif;color:#9B9184;vertical-align:top;padding-top:4mm}
 }
-@page :first{margin:20mm 22mm 18mm 22mm;
-  @top-right-corner{content:none} @right-middle{content:none;border:0} @bottom-left{content:none}
-}
+@page :first{@bottom-left{content:none}}
+.notas-col{display:none}
 @media print{
   :root,:root[data-theme]{--papel:#F6F0E4;--folha:#F6F0E4;--folha-2:#EFE6D6;--tinta:#2A2420;--tinta-2:#7D746A;--fio:#DCD0BC;--fio-forte:#9C8F7C;--tijolo:#B5492A;--tijolo-fundo:#F5E0D5;color-scheme:light;
     --p-sans:"Segoe UI",var(--ui),system-ui,sans-serif;--p-serif:Cambria,var(--serif),Georgia,serif;--p-escuro:#3A302A;--p-azul:#2D5F9A;--p-azul-f:#DCE7F4;--p-verde:#3E6E44;--p-verde-f:#E1EBDB;--p-roxo:#644A93;--p-roxo-f:#E7E0F0;--p-ouro:#8A6A1F;--p-bege:#EFE6D6}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#F6F0E4}
   body{background:#F6F0E4;color:var(--tinta);font-family:var(--p-serif);font-size:10.2pt;line-height:1.5;hyphens:auto}
   .so-print{display:block}
+  body{padding-right:46mm!important}
+  .notas-col{display:block;position:fixed;top:0;bottom:0;right:0;width:41mm;border-left:.6pt dashed #C9BDA8;z-index:0}
+  .notas-col span{position:absolute;top:0;left:5mm;font:600 6.5pt var(--p-sans);letter-spacing:.3em;color:#ABA192}
+  main{position:relative;z-index:1}
   .lateral,.menu-btn,.pular,.intuicao,.regua-demo,.sim,.filtro-juris,#flashcards,#questoes,#desempenho-sec,.abertura,.rodape,.btn,.btn-texto{display:none!important}
   .pagina{display:block}
   main{padding:0!important;max-width:none!important}
@@ -445,7 +446,7 @@ mark.achado{background:var(--f2-fundo);color:inherit;padding:0 1px}
   *{box-shadow:none!important;text-shadow:none!important}
 
   /* capa */
-  main > .capa{break-before:auto;break-after:page;display:flex!important;flex-direction:column;min-height:255mm;font-family:var(--p-sans)}
+  main > .capa{break-before:auto;break-after:page;display:flex!important;flex-direction:column;position:relative;z-index:2;min-height:263.5mm;margin-right:-47mm!important;padding:4mm 16mm 0 5mm!important;background:#F6F0E4;font-family:var(--p-sans)}
   .capa-kicker{font:600 7.8pt var(--p-sans);letter-spacing:.32em;text-transform:uppercase;color:var(--tinta-2);margin:14mm 0 7pt}
   .capa h1{font:700 38pt/1.04 var(--p-sans);letter-spacing:-.015em;color:var(--tinta);margin:0 0 7pt}
   .capa-sub{font:400 13pt/1.35 var(--p-serif);color:var(--tinta-2);margin:0;text-align:left}
@@ -502,6 +503,7 @@ mark.achado{background:var(--f2-fundo);color:inherit;padding:0 1px}
 </style>
 </head>
 <body>
+<div class="notas-col" aria-hidden="true"><span>ANOTAÇÕES</span></div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <button class="btn menu-btn" id="menu-btn" type="button" aria-controls="lateral" aria-expanded="false">Sumário</button>
 <div class="pagina">
@@ -518,7 +520,7 @@ mark.achado{background:var(--f2-fundo);color:inherit;padding:0 1px}
     <p id="pl-cartas-linha">Flashcards que você já sabe: <strong id="pl-cartas">0</strong> de <strong id="pl-cartas-total">0</strong></p>
     <div class="ferramentas">
       <button class="btn sec pq" id="tema-btn" type="button">Tema escuro</button>
-      <button class="btn sec pq" id="pdf-btn" type="button">Salvar em PDF</button>
+      <button class="btn sec pq" id="pdf-btn" type="button">Baixar o PDF</button>
     </div>
   </div>
 </aside>
@@ -2416,8 +2418,24 @@ function desenharQuestao(q, num){
   const depois = () => { abertos.forEach(d => d.open = false); abertos = []; document.title = tituloOrig; };
   addEventListener('beforeprint', antes);
   addEventListener('afterprint', depois);
+  /* "Baixar o PDF": entrega o PDF pronto, publicado na mesma pasta do HTML (igual em qualquer navegador e no celular).
+     Sem o arquivo ao lado (ou aberto como arquivo local), cai para a impressão do navegador. */
+  const ARQ_PDF = ehBanco ? 'banco-de-questoes.pdf' : 'teoria-da-pena.pdf';
+  const NOME_PDF = ehBanco ? 'Banco de questões - Teoria da Pena.pdf' : 'Teoria da Pena - material de estudo.pdf';
+  const imprimir = () => { antes(); setTimeout(() => window.print(), 60); };
+  function baixar(bt){
+    if (bt.dataset.ocupado) return; bt.dataset.ocupado = '1';
+    const fim = () => { delete bt.dataset.ocupado; };
+    const reserva = () => { fim(); imprimir(); };
+    if (!window.fetch || location.protocol === 'file:') { reserva(); return; }
+    fetch(ARQ_PDF, {method:'HEAD', cache:'no-store'}).then(r => {
+      if (!r.ok || !/pdf/i.test(r.headers.get('content-type') || '')) throw new Error('sem pdf');
+      const a = document.createElement('a'); a.href = ARQ_PDF; a.download = NOME_PDF;
+      document.body.appendChild(a); a.click(); a.remove(); fim();
+    }).catch(reserva);
+  }
   const b = $('#pdf-btn');
-  if (b){ const nb = b.cloneNode(true); b.replaceWith(nb); nb.addEventListener('click', () => { antes(); requestAnimationFrame(() => print()); }); }
+  if (b){ const nb = b.cloneNode(true); b.replaceWith(nb); nb.addEventListener('click', () => baixar(nb)); }
   try { if (new URLSearchParams(location.search).has('imprimir')) antes(); } catch(e){}
 })();
 

@@ -350,13 +350,10 @@ details.eli5 summary:hover .eli5-nome{text-decoration:underline;text-underline-o
 
 /* impressão e PDF: modelo de material de revisão (capa com sumário, capítulos, coluna de anotações) */
 .art,.par{font:inherit;color:inherit}
-@page{size:A4;margin:18mm 64mm 20mm 17mm;background:#F6F0E4;
-  @top-right-corner{content:"ANOTAÇÕES";font:600 6.5pt/1 'Segoe UI',Archivo,sans-serif;letter-spacing:.24em;color:#A89C88;text-align:left;vertical-align:bottom;padding:0 0 3mm 7mm}
-  @right-middle{content:"";border-left:.75pt dashed #C9BCA5;margin-left:4mm}
+@page{size:A4;margin:18mm 17mm 20mm 17mm;background:#F6F0E4;
   @bottom-left{content:"Extinção do processo e sentença · " counter(page);font:400 7.5pt/1 'Segoe UI',Archivo,sans-serif;color:#8A7F70;text-align:left;vertical-align:top;padding-top:6mm}
 }
-@page :first{margin:18mm 17mm 20mm 17mm;
-  @top-right-corner{content:""} @right-middle{content:"";border:0} @bottom-left{content:""}}
+@page :first{@bottom-left{content:""}}
 @media print{
   :root:root:root{--fundo:#F6F0E4;--superficie:#FAF6EE;--superficie-2:#EFE6D4;--tinta:#2B2620;--tinta-suave:#6B6257;--linha:#D9CDB6;--linha-ctrl:#A89C88;
     --sem:#8A5410;--sem-fundo:#F3E6CF;--sem-traco:#A8701A;--com:#2F4A93;--com-fundo:#E3E8F3;--com-traco:#5068B8;color-scheme:light}
@@ -365,7 +362,9 @@ details.eli5 summary:hover .eli5-nome{text-decoration:underline;text-underline-o
   .lateral,.apoio,.pular,#inicio,#flashcards,#questoes,.tema-btn,.pdf-btn,.pdf-dica{display:none!important}
   .so-impressao{display:block}
   .pagina{display:block}
-  main{padding:0;counter-reset:cap}
+  main{padding:0 51mm 0 0;counter-reset:cap}
+  .notas-col{position:fixed;top:0;bottom:0;right:0;width:45mm;border-left:.75pt dashed #C9BCA5;z-index:0}
+  .notas-col span{position:absolute;top:0;left:4mm;font:600 6.5pt/1.8 'Segoe UI',Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#A89C88}
   section{max-width:none;margin:0;padding:0}
   .largo{margin-left:0;margin-right:0;width:auto;max-width:none}
   p,li{text-align:justify;hyphens:auto;orphans:3;widows:3}
@@ -374,7 +373,7 @@ details.eli5 summary:hover .eli5-nome{text-decoration:underline;text-underline-o
   h2,h3,h4,summary,th,.etq,.cap-sub,.capa{font-family:'Segoe UI',Archivo,sans-serif}
 
   /* capa */
-  .capa{padding-top:6mm;break-after:page}
+  .capa{position:relative;z-index:2;box-sizing:border-box;height:255mm;margin-right:-51mm;padding-top:6mm;background:#F6F0E4;outline:10mm solid #F6F0E4;break-after:page}
   .capa-kicker{font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:#6B6257;margin:0 0 9pt}
   .capa-titulo{font-size:33pt;font-weight:700;line-height:1.08;letter-spacing:-.015em;color:#2B2620;margin:0;text-align:left}
   .capa-sub{font:400 12pt/1.4 Cambria,Literata,serif;color:#6B6257;margin:9pt 0 0;text-align:left}
@@ -505,14 +504,15 @@ details.eli5 summary:hover .eli5-nome{text-decoration:underline;text-underline-o
     <p>Acertos: <strong id="pl-acertos">0</strong> <span id="pl-pct"></span></p>
     <p>Flashcards dominados: <strong id="pl-cartas">0</strong> de <strong id="pl-cartas-total">0</strong></p>
     <button class="tema-btn" id="tema-btn" type="button">Alternar tema claro/escuro</button>
-    <button class="acao sec pdf-btn" id="pdf-btn" type="button">Baixar conteúdo em PDF</button>
-    <p class="pdf-dica">Abre a janela de impressão. Em “Destino”, escolha “Salvar como PDF”. Sai só o conteúdo, com margem para anotações.</p>
+    <button class="acao sec pdf-btn" id="pdf-btn" type="button">Baixar o PDF</button>
+    <p class="pdf-dica">O PDF sai em formato de caderno: só o conteúdo, com coluna à direita para anotações. Se o arquivo do PDF não estiver publicado junto com esta página, o botão abre a impressão do navegador: escolha “Salvar como PDF” e desmarque “Cabeçalhos e rodapés”.</p>
   </div>
 </aside>
 
 <main id="conteudo">
 
 <!-- ============ ABERTURA ============ -->
+<div class="notas-col so-impressao" aria-hidden="true"><span>Anotações</span></div>
 <div class="capa so-impressao" aria-hidden="true">
   <p class="capa-kicker">Direito processual civil · Material de estudo</p>
   <p class="capa-titulo">Extinção do processo<br>e sentença</p>
@@ -1589,7 +1589,21 @@ $('#tema-btn').addEventListener('click', () => {
   const restaurar = () => { fechados.forEach(d => d.open = false); fechados = []; document.title = titulo; };
   addEventListener('beforeprint', abrir);
   addEventListener('afterprint', restaurar);
-  $('#pdf-btn').addEventListener('click', () => { abrir(); requestAnimationFrame(() => print()); });
+  const ARQ_PDF = 'extincao-do-processo-conteudo.pdf';
+  const reserva = () => { abrir(); setTimeout(() => print(), 60); };
+  $('#pdf-btn').addEventListener('click', ev => {
+    const bt = ev.currentTarget;
+    if (bt.dataset.ocupado) return;
+    bt.dataset.ocupado = '1';
+    const fim = () => { delete bt.dataset.ocupado; };
+    if (!window.fetch || location.protocol === 'file:') { reserva(); fim(); return; }
+    fetch(ARQ_PDF, {method:'HEAD', cache:'no-store'}).then(r => {
+      if (!r.ok || !/pdf/i.test(r.headers.get('content-type') || '')) throw new Error('sem pdf');
+      const a = document.createElement('a');
+      a.href = ARQ_PDF; a.download = 'Extinção do processo e sentença - caderno de estudo.pdf';
+      document.body.appendChild(a); a.click(); a.remove(); fim();
+    }).catch(() => { reserva(); fim(); });
+  });
   try { if (new URLSearchParams(location.search).has('imprimir')) addEventListener('load', () => { document.querySelectorAll('details').forEach(d => d.open = true); }); } catch(e){}
 })();
 
